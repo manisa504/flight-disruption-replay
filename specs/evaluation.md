@@ -43,3 +43,13 @@ Reason: the budget for model calls is closed. This was written before any held o
 3. The second result is the paired daily difference between the optimizer and the simple rule, with the same kind of interval.
 4. Perfect foresight and the strict night airport test are diagnostics, as in Gate 2.
 5. Planner settings come from reports/plan_params.json and do not change.
+
+## Weather outlook plan, fixed 2026-12-26 before any score
+1. Training days are January 2024 to September 2025. Test days are October 2025 to September 2026. This replaces the plan to use summer only, because a summer model would be untested in December.
+2. The outlook estimates the share of flown departures at least 15 minutes late, for every reporting airline, at each hub and local hour. Cancelled flights are not in this share.
+3. Forecasts are Open-Meteo day ahead forecasts. Traffic is the usual number of departures in training, because the live page has no live schedule.
+4. The main score is the squared error over single flights. The report also shows the average miss of the hourly share in percentage points.
+5. The outlook is compared with the average rate for that hub and hour, with a rule that adds one thunderstorm term to that rate, and with the same model without weather. The last comparison shows what the weather adds.
+6. Intervals come from a bootstrap over days. The penalty is chosen inside the training months.
+7. The test year is scored once. The model that was scored is the model that goes live.
+8. The held out storm days fall in the test year, so the outlook never trains on them.
