@@ -1,10 +1,10 @@
 # Technical plan: Disruption Replay on Google Cloud
 
 ## Services
-Cloud Storage, Cloud Run services and jobs, BigQuery, Vertex AI with Gemini, Firestore, Identity Aware Proxy, Artifact Registry, Cloud Logging, Terraform.
+Cloud Storage, Cloud Run services and jobs, BigQuery, Firestore, Secret Manager, Identity Aware Proxy, Artifact Registry, Cloud Logging, Terraform.
 
 ## Local work
-Gates 0 to 2 run in DuckDB and need no cloud account. The Google Cloud gate loads the same tables into BigQuery with date partitions and a query cost cap.
+Gates 0 to 5 run on a local computer and need no cloud project. Google Cloud is used for deployment only. The agent calls Gemini through the Gemini API with a key from .env, and the deployed app reads that key from Secret Manager. The Google Cloud gate loads the same tables into BigQuery with date partitions and a query cost cap.
 
 ## Weather outlook
 The live outlook reads the Open-Meteo forecast API. It uses caching, a timeout and a clear failure state. The public Vercel demo shows a saved outlook with its date.

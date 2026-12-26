@@ -67,7 +67,7 @@ GO for Gate 3: Recovery agent.
 
 Read CLAUDE.md, specs/spec.md and the Gate 3 section of specs/tasks.md again. Then complete these tasks in order:
 1. Expose tools for the current state, legal swaps and plan testing.
-2. Build the agent on Vertex AI with a limit on steps.
+2. Build the agent on the Gemini API with a limit on steps and a limit on spending.
 3. Reject invalid proposals in code and log them.
 4. Add the approval step.
 

@@ -29,7 +29,7 @@ Pass when: All baselines run from one command with the same limits.
 
 ## Gate 3: Recovery agent
 1. [x] T301 Expose tools for the current state, legal swaps and plan testing.
-2. [ ] T302 Build the agent on Vertex AI with a limit on steps.
+2. [ ] T302 Build the agent on the Gemini API with a limit on steps and a limit on spending.
 3. [x] T303 Reject invalid proposals in code and log them.
 4. [x] T304 Add the approval step.
 

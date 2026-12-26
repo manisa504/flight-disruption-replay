@@ -67,3 +67,5 @@ The recorded day already includes the airline's own swaps. All four methods are 
 3. Gate 5 is now the live weather outlook. Later gates moved up by one.
 4. FR 03 limits swaps to narrow body aircraft without long gaps. This change was accepted with the GO for Gate 1.
 5. The first video is a generic two minute Blender film with no measured result.
+6. The agent uses the Gemini API with a key. Google Cloud is used for deployment only.
+7. A side study predicts the storm of December 20, 2026 at Portland and Seattle. It is in reports/winter.md and is separate from the scored test.
