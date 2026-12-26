@@ -1,0 +1,16 @@
+[
+  {
+    "id": "DEMO-01",
+    "title": "Late inbound aircraft",
+    "text": "Invented example. Aircraft 1 arrives 95 minutes late and has three more flights today.",
+    "system": "Swap with aircraft 2, which has a 3 hour gap at the same airport.",
+    "decision": "Waiting for controller approval"
+  },
+  {
+    "id": "DEMO-02",
+    "title": "Swap refused",
+    "text": "Invented example. The only free aircraft is a different type.",
+    "system": "Code rejects the swap because the aircraft types differ.",
+    "decision": "No action"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "text": "One storm at one airport can delay flights across the country for the rest of the day.",
+    "seconds": 8
+  },
+  {
+    "text": "Many AI demos promise to fix that. Few of them test the idea on real days.",
+    "seconds": 8
+  },
+  {
+    "text": "Disruption Replay rebuilds real days from federal flight records, hour by hour.",
+    "seconds": 8
+  },
+  {
+    "text": "The agent sees only what was known at that moment. It proposes aircraft swaps, and a person approves them.",
+    "seconds": 9
+  },
+  {
+    "text": "We tested four methods on twenty held out days. The agent changed total delay by {{agent_delay_change}} percent.",
+    "seconds": 10
+  },
+  {
+    "text": "If a simple rule wins, we say so.",
+    "seconds": 4
+  },
+  {
+    "text": "Built on Google Cloud by Manisha Shah. Try the demo, or read the code on GitHub.",
+    "seconds": 8
+  }
+]
