@@ -9,6 +9,7 @@ from disruption_replay.agent import LIMITS_NOTE, MAX_STEPS, Agent, Call, Session
 from disruption_replay.planners import MAX_PER_HOUR, optimizer, replay
 from disruption_replay.review import reviewer
 from disruption_replay.simulator import Swap, simulate
+from disruption_replay.spend import Ledger
 from disruption_replay.view import view_at
 
 
@@ -19,7 +20,7 @@ def scripted(*steps):
             self.left = list(steps)
 
         def send(self, results):
-            return (self.left.pop(0) if self.left else []), 10
+            return (self.left.pop(0) if self.left else []), 10, 0.0
     return Agent(Chat)
 
 
@@ -113,7 +114,7 @@ def test_fr_07_a_person_decides_each_swap(day, answer, applied):
     assert any(x["applied"] for x in out["log"]) is applied
 
 
-def test_gemini_chat_sends_tool_results_back(day):
+def test_gemini_chat_sends_tool_results_back(day, tmp_path):
     pytest.importorskip("google.genai")
     from types import SimpleNamespace
 
@@ -128,7 +129,8 @@ def test_gemini_chat_sends_tool_results_back(day):
         part = types.Part(function_call=types.FunctionCall(name=call[0], args=call[1]))
         return types.GenerateContentResponse(candidates=[types.Candidate(content=types.Content(role="model", parts=[part]))])
     client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
-    agent = Agent(lambda: GeminiChat(client, "test-model"))
+    ledger = Ledger(tmp_path / "spend.json", limit=1.0)
+    agent = Agent(lambda: GeminiChat(client, "gemini-3.8-flash", ledger))
     agent(view_at(day, 720), PARAMS, {})
     assert agent.records[0]["outcome"] == "plan submitted" and [n for n, _ in sent] == [1, 3]
     assert len(sent[0][1].tools[0].function_declarations) == 4

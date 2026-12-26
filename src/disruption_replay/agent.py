@@ -162,14 +162,15 @@ class Agent:
 
     def __call__(self, view, params, used):
         session = Session(view, params, used)
-        record = {"now": view["now"], "steps": 0, "tokens": 0, "outcome": "no legal swap", "calls": []}
+        record = {"now": view["now"], "steps": 0, "tokens": 0, "cost": 0.0, "outcome": "no legal swap", "calls": []}
         if session.options:
             chat, results = self.new_chat(), None
             record["outcome"] = "step limit reached"
             while record["steps"] < self.max_steps and session.plan is None:
-                calls, tokens = chat.send(results)
+                calls, tokens, cost = chat.send(results)
                 record["steps"] += 1
                 record["tokens"] += tokens
+                record["cost"] = round(record["cost"] + cost, 6)
                 if not calls:
                     record["outcome"] = "stopped without a plan"
                     break
@@ -201,12 +202,12 @@ def stored_planner(path):
 class GeminiChat:
     """One Gemini chat on Vertex AI. It uses the signed in Google account and no API key."""
 
-    def __init__(self, client, model):
+    def __init__(self, client, model, ledger):
         from google.genai import types
-        self.types, self.client, self.model = types, client, model
+        self.types, self.client, self.model, self.ledger = types, client, model, ledger
         self.contents = [types.Content(role="user", parts=[types.Part(text="Plan the swaps for this hour.")])]
         self.config = types.GenerateContentConfig(
-            system_instruction=INSTRUCTIONS, temperature=0, seed=0,
+            system_instruction=INSTRUCTIONS, seed=0,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
             tools=[types.Tool(function_declarations=[types.FunctionDeclaration(
                 name=t["name"], description=t["description"], parameters_json_schema=t["parameters"]) for t in TOOLS])])
@@ -216,18 +217,24 @@ class GeminiChat:
         if results:
             self.contents.append(t.Content(role="user", parts=[
                 t.Part.from_function_response(name=n, response={"result": r}) for n, r in results]))
+        self.ledger.check(self.model)
         reply = self.client.models.generate_content(model=self.model, contents=self.contents, config=self.config)
         if reply.candidates and reply.candidates[0].content:
             self.contents.append(reply.candidates[0].content)
         usage = reply.usage_metadata
-        return ([Call(c.name, dict(c.args or {})) for c in reply.function_calls or []],
-                (usage.total_token_count or 0) if usage else 0)
+        read = (usage.prompt_token_count or 0) if usage else 0
+        written = max(0, (usage.total_token_count or 0) - read) if usage else 0
+        cost = self.ledger.add(self.model, read, written)
+        return [Call(c.name, dict(c.args or {})) for c in reply.function_calls or []], read + written, cost
 
 
 def gemini_agent():
     from google import genai
+
+    from .spend import Ledger
     missing = [k for k in ("GOOGLE_CLOUD_PROJECT", "GOOGLE_CLOUD_LOCATION", "GEMINI_MODEL") if not os.getenv(k)]
     if missing:
         raise SystemExit(f"Set {', '.join(missing)} in .env first.")
     client = genai.Client(vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"])
-    return Agent(lambda: GeminiChat(client, os.environ["GEMINI_MODEL"]))
+    ledger = Ledger()
+    return Agent(lambda: GeminiChat(client, os.environ["GEMINI_MODEL"], ledger))
