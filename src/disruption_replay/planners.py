@@ -119,8 +119,12 @@ def tails_of(chains, swap):
     return [t for t, ids in chains.items() if swap.flight_a in ids or swap.flight_b in ids]
 
 
-def replay(day, planner, params, forecasts=None):
-    """Run one planner through the day. Code approves every legal swap, for every method."""
+def replay(day, planner, params, forecasts=None, approve=None):
+    """Run one planner through the day.
+
+    `approve(swap, view)` asks a person about each legal swap. Without it, code approves every
+    legal swap, which is the rule for the scored test.
+    """
     chains, used, log, seconds = day.chains, {}, [], 0.0
     for hour in DECISION_HOURS:
         now = hour * 60
@@ -133,7 +137,10 @@ def replay(day, planner, params, forecasts=None):
             try:
                 if any(used.get(t, 0) >= MAX_PER_AIRCRAFT for t in tails):
                     raise InvalidSwap("aircraft already swapped twice today")
-                chains = apply_swap(day, chains, swap)
+                changed = apply_swap(day, chains, swap)
+                if approve and not approve(swap, view):
+                    raise InvalidSwap("rejected by the person")
+                chains = changed
             except InvalidSwap as reason:
                 log.append({"swap": swap, "applied": False, "reason": str(reason)})
                 continue

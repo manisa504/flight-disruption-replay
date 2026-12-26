@@ -28,10 +28,10 @@ Pass when: The simulator error is published and the leakage test passes.
 Pass when: All baselines run from one command with the same limits.
 
 ## Gate 3: Recovery agent
-1. [ ] T301 Expose tools for the current state, legal swaps and plan testing.
+1. [x] T301 Expose tools for the current state, legal swaps and plan testing.
 2. [ ] T302 Build the agent on Vertex AI with a limit on steps.
-3. [ ] T303 Reject invalid proposals in code and log them.
-4. [ ] T304 Add the approval step.
+3. [x] T303 Reject invalid proposals in code and log them.
+4. [x] T304 Add the approval step.
 
 Pass when: No invalid swap can enter the replay in the test suite.
 
