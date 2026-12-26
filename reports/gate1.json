@@ -1,0 +1,304 @@
+{
+  "carrier": "DL",
+  "days": {
+    "fit": 59,
+    "normal": 33,
+    "development": 10
+  },
+  "turn_cases": {
+    "Airbus A220-100": 693,
+    "Airbus A220-300": 776,
+    "Airbus A319ceo": 704,
+    "Airbus A320ceo": 564,
+    "Airbus A321ceo": 1482,
+    "Airbus A321neo": 584,
+    "Airbus A330-200": 1,
+    "Airbus A330-300": 5,
+    "Airbus A330-900": 7,
+    "Airbus A350-900": 2,
+    "Boeing 717-200": 1726,
+    "Boeing 737-800": 861,
+    "Boeing 737-900ER": 1155,
+    "Boeing 757-200": 565,
+    "Boeing 757-300": 130,
+    "Boeing 767-300": 67,
+    "Boeing 767-400": 6,
+    "all": 9328
+  },
+  "normal": {
+    "flown_flights": 97178,
+    "simulated_flights": 96360,
+    "simulated_pct": 99.16,
+    "largest_rebuild_error": 0.0,
+    "next_flight": {
+      "simulator": {
+        "flights": 8740,
+        "mean_abs": 15.3,
+        "median_abs": 6.8,
+        "p90_abs": 24.0,
+        "bias": -8.3
+      },
+      "assume_on_time": {
+        "flights": 8740,
+        "mean_abs": 60.3,
+        "median_abs": 37.0,
+        "p90_abs": 131.0,
+        "bias": -60.2
+      },
+      "copy_previous_delay": {
+        "flights": 8740,
+        "mean_abs": 28.0,
+        "median_abs": 11.0,
+        "p90_abs": 68.0,
+        "bias": -9.8
+      }
+    },
+    "hour_view": {
+      "14:00": {
+        "simulator": {
+          "flights": 71812,
+          "mean_abs": 21.3,
+          "median_abs": 10.0,
+          "p90_abs": 44.0,
+          "bias": -12.4
+        },
+        "assume_on_time": {
+          "flights": 71812,
+          "mean_abs": 24.3,
+          "median_abs": 14.0,
+          "p90_abs": 43.0,
+          "bias": -5.2
+        },
+        "total_minutes_predicted": 204129,
+        "total_minutes_recorded": 1060199
+      },
+      "16:00": {
+        "simulator": {
+          "flights": 60388,
+          "mean_abs": 21.8,
+          "median_abs": 10.0,
+          "p90_abs": 45.0,
+          "bias": -12.8
+        },
+        "assume_on_time": {
+          "flights": 60388,
+          "mean_abs": 25.7,
+          "median_abs": 15.0,
+          "p90_abs": 47.0,
+          "bias": -6.7
+        },
+        "total_minutes_predicted": 226328,
+        "total_minutes_recorded": 978897
+      },
+      "18:00": {
+        "simulator": {
+          "flights": 48691,
+          "mean_abs": 22.5,
+          "median_abs": 10.0,
+          "p90_abs": 46.0,
+          "bias": -13.2
+        },
+        "assume_on_time": {
+          "flights": 48691,
+          "mean_abs": 27.3,
+          "median_abs": 15.0,
+          "p90_abs": 51.0,
+          "bias": -8.5
+        },
+        "total_minutes_predicted": 237192,
+        "total_minutes_recorded": 872266
+      },
+      "20:00": {
+        "simulator": {
+          "flights": 37577,
+          "mean_abs": 22.9,
+          "median_abs": 11.0,
+          "p90_abs": 47.0,
+          "bias": -13.3
+        },
+        "assume_on_time": {
+          "flights": 37577,
+          "mean_abs": 29.1,
+          "median_abs": 16.0,
+          "p90_abs": 57.0,
+          "bias": -10.6
+        },
+        "total_minutes_predicted": 243672,
+        "total_minutes_recorded": 745895
+      },
+      "22:00": {
+        "simulator": {
+          "flights": 26376,
+          "mean_abs": 22.8,
+          "median_abs": 11.0,
+          "p90_abs": 46.0,
+          "bias": -12.8
+        },
+        "assume_on_time": {
+          "flights": 26376,
+          "mean_abs": 31.0,
+          "median_abs": 16.0,
+          "p90_abs": 63.0,
+          "bias": -12.8
+        },
+        "total_minutes_predicted": 230912,
+        "total_minutes_recorded": 577682
+      }
+    },
+    "airline_label": {
+      "flights": 15245,
+      "mean_abs": 7.7,
+      "median_abs": 0.0,
+      "p90_abs": 13.0,
+      "bias": 2.3,
+      "correlation": 0.733,
+      "simulator_minutes": 315416,
+      "airline_minutes": 280505
+    },
+    "reachable": {
+      "total_minutes": 1145527,
+      "from_aircraft": 326966,
+      "from_aircraft_pct": 28.5,
+      "narrow_body_pct": 27.8
+    },
+    "leakage_test_passed": true
+  },
+  "development": {
+    "flown_flights": 30017,
+    "simulated_flights": 29700,
+    "simulated_pct": 98.94,
+    "largest_rebuild_error": 0.0,
+    "next_flight": {
+      "simulator": {
+        "flights": 4950,
+        "mean_abs": 20.4,
+        "median_abs": 7.2,
+        "p90_abs": 44.2,
+        "bias": -14.0
+      },
+      "assume_on_time": {
+        "flights": 4950,
+        "mean_abs": 76.7,
+        "median_abs": 53.0,
+        "p90_abs": 166.0,
+        "bias": -76.7
+      },
+      "copy_previous_delay": {
+        "flights": 4950,
+        "mean_abs": 33.1,
+        "median_abs": 13.0,
+        "p90_abs": 86.0,
+        "bias": -13.0
+      }
+    },
+    "hour_view": {
+      "14:00": {
+        "simulator": {
+          "flights": 22265,
+          "mean_abs": 36.8,
+          "median_abs": 14.0,
+          "p90_abs": 93.0,
+          "bias": -30.8
+        },
+        "assume_on_time": {
+          "flights": 22265,
+          "mean_abs": 38.1,
+          "median_abs": 17.0,
+          "p90_abs": 93.0,
+          "bias": -24.9
+        },
+        "total_minutes_predicted": 87371,
+        "total_minutes_recorded": 701439
+      },
+      "16:00": {
+        "simulator": {
+          "flights": 18700,
+          "mean_abs": 39.7,
+          "median_abs": 16.0,
+          "p90_abs": 99.0,
+          "bias": -34.0
+        },
+        "assume_on_time": {
+          "flights": 18700,
+          "mean_abs": 41.6,
+          "median_abs": 18.5,
+          "p90_abs": 102.0,
+          "bias": -29.4
+        },
+        "total_minutes_predicted": 93437,
+        "total_minutes_recorded": 664191
+      },
+      "18:00": {
+        "simulator": {
+          "flights": 15166,
+          "mean_abs": 42.7,
+          "median_abs": 18.0,
+          "p90_abs": 106.0,
+          "bias": -37.0
+        },
+        "assume_on_time": {
+          "flights": 15166,
+          "mean_abs": 45.7,
+          "median_abs": 20.0,
+          "p90_abs": 112.0,
+          "bias": -34.2
+        },
+        "total_minutes_predicted": 97234,
+        "total_minutes_recorded": 605574
+      },
+      "20:00": {
+        "simulator": {
+          "flights": 11935,
+          "mean_abs": 43.6,
+          "median_abs": 19.0,
+          "p90_abs": 108.0,
+          "bias": -37.8
+        },
+        "assume_on_time": {
+          "flights": 11935,
+          "mean_abs": 50.1,
+          "median_abs": 22.0,
+          "p90_abs": 123.0,
+          "bias": -39.3
+        },
+        "total_minutes_predicted": 117446,
+        "total_minutes_recorded": 533315
+      },
+      "22:00": {
+        "simulator": {
+          "flights": 8783,
+          "mean_abs": 40.0,
+          "median_abs": 17.0,
+          "p90_abs": 95.0,
+          "bias": -33.7
+        },
+        "assume_on_time": {
+          "flights": 8783,
+          "mean_abs": 55.5,
+          "median_abs": 23.0,
+          "p90_abs": 137.0,
+          "bias": -45.2
+        },
+        "total_minutes_predicted": 165068,
+        "total_minutes_recorded": 442311
+      }
+    },
+    "airline_label": {
+      "flights": 8588,
+      "mean_abs": 9.2,
+      "median_abs": 0.0,
+      "p90_abs": 14.0,
+      "bias": 2.5,
+      "correlation": 0.77,
+      "simulator_minutes": 233568,
+      "airline_minutes": 211862
+    },
+    "reachable": {
+      "total_minutes": 733785,
+      "from_aircraft": 238696,
+      "from_aircraft_pct": 32.5,
+      "narrow_body_pct": 32.2
+    },
+    "leakage_test_passed": true
+  }
+}

@@ -5,6 +5,8 @@ Freeze this file before Gate 1. Record later changes with a date and a reason.
 ## Metrics
 Total delay minutes, flights over 15 minutes late, number of swaps, simulator error, invalid proposals, planning time, and cost per replayed day.
 
+Total delay minutes is the sum of arrival delay, with early arrivals counted as zero. Reports show delay removed as a share of all delay and as a share of delay that came with a late aircraft. Reports also count swapped aircraft that end the day at a different airport.
+
 ## Baselines
 No action, a simple swap rule, and an OR Tools optimizer.
 

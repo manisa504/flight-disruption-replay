@@ -22,7 +22,7 @@ FR 01. The replay shows only information that was available at the chosen hour. 
 
 FR 02. The simulator passes a delay from one flight to the next flight of the same aircraft, after a minimum turnaround time.
 
-FR 03. Swaps are allowed only between aircraft of the same type at the same airport. Same type means the same model group in reports/aircraft_types.csv, which comes from the FAA registry.
+FR 03. Swaps are allowed only between aircraft of the same type at the same airport. Same type means the same model group in reports/aircraft_types.csv, which comes from the FAA registry. Wide body aircraft are not swapped. An aircraft that is scheduled to sit for 4 hours or more is not swapped, because BTS omits international flights and the aircraft may be away.
 
 FR 04. The agent proposes swaps through tools. The simulator alone calculates delay minutes.
 
@@ -65,4 +65,5 @@ The recorded day already includes the airline's own swaps. All four methods are 
 1. Gate 0 uses DuckDB on a local computer. The BigQuery load moves to the Google Cloud gate.
 2. FR 01, FR 03, FR 05 and FR 07 are more precise. FR 08 to FR 11 and AC 05 are new.
 3. Gate 5 is now the live weather outlook. Later gates moved up by one.
-4. The first video is a generic two minute Blender film with no measured result.
+4. FR 03 limits swaps to narrow body aircraft without long gaps. This change was accepted with the GO for Gate 1.
+5. The first video is a generic two minute Blender film with no measured result.

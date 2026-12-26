@@ -12,10 +12,10 @@ Each gate ends with a report and a stop. Manisha answers GO or explains what to 
 Pass when: The share of usable aircraft chains is known and accepted.
 
 ## Gate 1: Simulator
-1. [ ] T101 Build the delay model with minimum turnaround by aircraft type.
-2. [ ] T102 Compare simulated delays with recorded delays on normal days.
-3. [ ] T103 Add the hour by hour view and the leakage test.
-4. [ ] T104 Publish the simulator error.
+1. [x] T101 Build the delay model with minimum turnaround by aircraft type.
+2. [x] T102 Compare simulated delays with recorded delays on normal days.
+3. [x] T103 Add the hour by hour view and the leakage test.
+4. [x] T104 Publish the simulator error.
 
 Pass when: The simulator error is published and the leakage test passes.
 

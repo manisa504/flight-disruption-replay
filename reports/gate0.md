@@ -5,7 +5,7 @@ Date: 2026-12-26. Every number comes from reports/gate0.json, and "python -m dis
 ## Result
 The flight data can support the project. For Delta, 98.25 percent of daily aircraft chains are usable. That is 93,151 of 94,806 chains and 350,432 of 356,389 flown flights. A chain is usable when no link is broken, no flight diverted, every time is present and the aircraft type is known.
 
-This gate passes when Manisha accepts that share, the carrier, the hubs and the day rule.
+The share, the carrier, the hubs and the day rule were accepted on 2026-12-26 with the GO for Gate 1.
 
 ## Data loaded
 | Month in 2026 | Source rows | Loaded rows |

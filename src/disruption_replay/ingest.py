@@ -20,7 +20,7 @@ BTS_COLUMNS = [
     "Origin", "Dest", "CRSDepTime", "DepTime", "DepDelay", "CRSArrTime", "ArrTime", "ArrDelay",
     "Cancelled", "CancellationCode", "Diverted", "CRSElapsedTime", "ActualElapsedTime",
     "TaxiOut", "TaxiIn", "AirTime", "CarrierDelay", "WeatherDelay", "NASDelay",
-    "SecurityDelay", "LateAircraftDelay",
+    "SecurityDelay", "LateAircraftDelay", "DivReachedDest", "DivArrDelay",
 ]
 
 FLIGHTS_SQL = """
@@ -46,7 +46,9 @@ with typed as (
     try_cast(WeatherDelay as double) as weather_delay,
     cast(Cancelled as double) = 1 as cancelled,
     nullif(CancellationCode, '') as cancel_code,
-    cast(Diverted as double) = 1 as diverted
+    cast(Diverted as double) = 1 as diverted,
+    coalesce(try_cast(DivReachedDest as double), 0) = 1 as div_reached,
+    try_cast(DivArrDelay as double) as div_arr_delay
   from raw_flights
 ), timed as (
   select t.*, o.tz as origin_tz, d.tz as dest_tz,
