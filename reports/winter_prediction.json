@@ -1,0 +1,233 @@
+{
+  "made_on": "2026-12-26",
+  "storm_day": "2026-12-20",
+  "past_days": 1202,
+  "airports": {
+    "PDX": {
+      "weather": {
+        "rain_inches": 1.53,
+        "snow_hours": 2,
+        "low_visibility_hours": 0,
+        "hours": 24
+      },
+      "type": "heavy rain",
+      "similar_days": 19,
+      "prediction": {
+        "late_pct": {
+          "typical": 16.4,
+          "low": 10.9,
+          "high": 41.6
+        },
+        "cancelled_pct": {
+          "typical": 0.6,
+          "low": 0.0,
+          "high": 15.0
+        },
+        "delay_per_flight": {
+          "typical": 12.0,
+          "low": 5.5,
+          "high": 37.8
+        },
+        "carried_minutes": {
+          "typical": 714.0,
+          "low": 214.0,
+          "high": 2697.0
+        },
+        "other_airports": {
+          "typical": 13,
+          "low": 6,
+          "high": 23
+        }
+      },
+      "ordinary_day": {
+        "late_pct": 12.5,
+        "cancelled_pct": 0.6,
+        "delay_per_flight": 8.5,
+        "carried_minutes": 431.0,
+        "other_airports": 9.0
+      }
+    },
+    "SEA": {
+      "weather": {
+        "rain_inches": 1.62,
+        "snow_hours": 9,
+        "low_visibility_hours": 8,
+        "hours": 24
+      },
+      "type": "snow",
+      "similar_days": 29,
+      "prediction": {
+        "late_pct": {
+          "typical": 34.5,
+          "low": 18.6,
+          "high": 69.0
+        },
+        "cancelled_pct": {
+          "typical": 6.4,
+          "low": 0.2,
+          "high": 29.8
+        },
+        "delay_per_flight": {
+          "typical": 24.8,
+          "low": 10.5,
+          "high": 79.5
+        },
+        "carried_minutes": {
+          "typical": 2819.0,
+          "low": 1208.0,
+          "high": 9396.0
+        },
+        "other_airports": {
+          "typical": 42,
+          "low": 23,
+          "high": 70
+        }
+      },
+      "ordinary_day": {
+        "late_pct": 16.3,
+        "cancelled_pct": 0.5,
+        "delay_per_flight": 10.1,
+        "carried_minutes": 1115.0,
+        "other_airports": 21.0
+      }
+    }
+  },
+  "test": {
+    "PDX snow": {
+      "days": 14,
+      "winters": 4,
+      "late_pct": {
+        "tested": 14,
+        "error": 16.5,
+        "error_typical_day": 37.0,
+        "inside_range_pct": 71
+      },
+      "cancelled_pct": {
+        "tested": 14,
+        "error": 13.5,
+        "error_typical_day": 18.1,
+        "inside_range_pct": 71
+      },
+      "delay_per_flight": {
+        "tested": 14,
+        "error": 32.0,
+        "error_typical_day": 46.3,
+        "inside_range_pct": 71
+      },
+      "carried_minutes": {
+        "tested": 14,
+        "error": 1415.1,
+        "error_typical_day": 2259.6,
+        "inside_range_pct": 71
+      },
+      "other_airports": {
+        "tested": 14,
+        "error": 10.6,
+        "error_typical_day": 17.2,
+        "inside_range_pct": 79
+      }
+    },
+    "PDX heavy rain": {
+      "days": 19,
+      "winters": 5,
+      "late_pct": {
+        "tested": 19,
+        "error": 11.0,
+        "error_typical_day": 10.2,
+        "inside_range_pct": 68
+      },
+      "cancelled_pct": {
+        "tested": 19,
+        "error": 4.3,
+        "error_typical_day": 4.1,
+        "inside_range_pct": 89
+      },
+      "delay_per_flight": {
+        "tested": 19,
+        "error": 10.5,
+        "error_typical_day": 10.5,
+        "inside_range_pct": 68
+      },
+      "carried_minutes": {
+        "tested": 19,
+        "error": 816.6,
+        "error_typical_day": 744.7,
+        "inside_range_pct": 58
+      },
+      "other_airports": {
+        "tested": 19,
+        "error": 6.4,
+        "error_typical_day": 6.1,
+        "inside_range_pct": 74
+      }
+    },
+    "SEA snow": {
+      "days": 29,
+      "winters": 5,
+      "late_pct": {
+        "tested": 29,
+        "error": 18.6,
+        "error_typical_day": 23.7,
+        "inside_range_pct": 66
+      },
+      "cancelled_pct": {
+        "tested": 29,
+        "error": 9.7,
+        "error_typical_day": 10.3,
+        "inside_range_pct": 76
+      },
+      "delay_per_flight": {
+        "tested": 29,
+        "error": 21.0,
+        "error_typical_day": 24.4,
+        "inside_range_pct": 69
+      },
+      "carried_minutes": {
+        "tested": 29,
+        "error": 3707.6,
+        "error_typical_day": 4244.2,
+        "inside_range_pct": 66
+      },
+      "other_airports": {
+        "tested": 29,
+        "error": 17.3,
+        "error_typical_day": 23.6,
+        "inside_range_pct": 69
+      }
+    },
+    "SEA heavy rain": {
+      "days": 16,
+      "winters": 4,
+      "late_pct": {
+        "tested": 16,
+        "error": 13.7,
+        "error_typical_day": 11.8,
+        "inside_range_pct": 56
+      },
+      "cancelled_pct": {
+        "tested": 16,
+        "error": 4.9,
+        "error_typical_day": 4.4,
+        "inside_range_pct": 56
+      },
+      "delay_per_flight": {
+        "tested": 16,
+        "error": 11.6,
+        "error_typical_day": 9.7,
+        "inside_range_pct": 56
+      },
+      "carried_minutes": {
+        "tested": 16,
+        "error": 1793.7,
+        "error_typical_day": 1627.0,
+        "inside_range_pct": 62
+      },
+      "other_airports": {
+        "tested": 16,
+        "error": 12.6,
+        "error_typical_day": 11.2,
+        "inside_range_pct": 62
+      }
+    }
+  }
+}
