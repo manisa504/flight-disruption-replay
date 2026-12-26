@@ -36,12 +36,12 @@ Pass when: All baselines run from one command with the same limits.
 Pass when: No invalid swap can enter the replay in the test suite.
 
 ## Gate 4: Held out test
-1. [ ] T401 Run all four methods once on the 20 days.
+1. [ ] T401 Run no action, the simple rule and the optimizer once on the 20 days. The agent does not run, because the model budget is closed.
 2. [ ] T402 Report results for each day and overall, with confidence intervals.
-3. [ ] T403 Explain the three days where the agent did worst.
-4. [ ] T404 Keep the result even if the agent loses.
+3. [ ] T403 Explain the three days where the optimizer did worst.
+4. [ ] T404 Keep the result even if the optimizer loses.
 
-Pass when: The four way table is committed with no changes after the run.
+Pass when: The results table is committed with no changes after the run.
 
 ## Gate 5: Live weather outlook
 1. [ ] T501 Build a small model that estimates the share of departures more than 15 minutes late from the forecast, hub, hour and scheduled traffic.

@@ -38,14 +38,14 @@ def overlap(mine, best, worth):
             "agent_predicted": sum(worth[s] for s in mine), "optimizer_predicted": sum(worth[s] for s in best)}
 
 
-def paired(rows, other):
-    """Daily difference in saved percent, agent minus the other method."""
+def paired(rows, other, mine="agent"):
+    """Daily difference in saved percent, one method minus the other."""
     at = {(r["day"], r["method"]): r["delay_minutes"] for r in rows}
     days = sorted({r["day"] for r in rows})
-    gaps = [at[d, other] - at[d, "agent"] for d in days]
+    gaps = [at[d, other] - at[d, mine] for d in days]
     pct = [100 * g / at[d, "no_action"] for g, d in zip(gaps, days)]
     return {"minutes": round(sum(gaps)), "mean_daily_pct": round(mean(pct), 2), "interval": interval(pct),
-            "days_agent_better": sum(g > 0 for g in gaps), "days": len(days)}
+            f"days_{mine}_better": sum(g > 0 for g in gaps), "days": len(days)}
 
 
 def main():

@@ -69,3 +69,4 @@ The recorded day already includes the airline's own swaps. All four methods are 
 5. The first video is a generic two minute Blender film with no measured result.
 6. The agent uses the Gemini API with a key. Google Cloud is used for deployment only.
 7. A side study predicts the storm of December 20, 2026 at Portland and Seattle. It is in reports/winter.md and is separate from the scored test.
+8. The agent is scored on the 10 development days only. Manisha closed the model budget before Gate 4, so no model is called on the held out days. No claim about the agent rests on held out days.

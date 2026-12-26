@@ -35,3 +35,11 @@ The held out days were frozen on 2026-12-26 in reports/held_out_days.json. The c
 5. Say clearly when a simpler method wins.
 6. Every method gets the same forecasts and the same automatic approval of legal swaps.
 7. Compare all methods inside the simulator. Use the recorded day only to measure simulator error.
+
+## Change before Gate 4, 2026-12-26
+Reason: the budget for model calls is closed. This was written before any held out day was run.
+1. No action, the simple rule and the optimizer run on all 20 held out days. The agent does not run on them.
+2. The main result is the optimizer's mean daily share of delay saved, with a bootstrap 95 percent interval over days.
+3. The second result is the paired daily difference between the optimizer and the simple rule, with the same kind of interval.
+4. Perfect foresight and the strict night airport test are diagnostics, as in Gate 2.
+5. Planner settings come from reports/plan_params.json and do not change.
