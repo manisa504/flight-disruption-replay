@@ -44,10 +44,10 @@ Pass when: No invalid swap can enter the replay in the test suite.
 Pass when: The results table is committed with no changes after the run.
 
 ## Gate 5: Live weather outlook
-1. [ ] T501 Build a small model that estimates the share of departures more than 15 minutes late from the forecast, hub, hour and scheduled traffic.
-2. [ ] T502 Train and test it on separate dates with day ahead forecasts, not observed weather.
-3. [ ] T503 Connect the Open-Meteo API with caching, a timeout and a clear failure state.
-4. [ ] T504 Compare the outlook with the average rate and with the thunderstorm rule.
+1. [x] T501 Build a small model that estimates the share of departures more than 15 minutes late from the forecast, hub, hour and scheduled traffic.
+2. [x] T502 Train and test it on separate dates with day ahead forecasts, not observed weather.
+3. [x] T503 Connect the Open-Meteo API with caching, a timeout and a clear failure state.
+4. [x] T504 Compare the outlook with the average rate and with the thunderstorm rule.
 
 Pass when: The accuracy comparison is committed and the failure test passes.
 

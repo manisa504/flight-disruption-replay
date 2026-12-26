@@ -1,11 +1,11 @@
 # Data: Disruption Replay
 
-The download code is src/disruption_replay/download.py. The SHA 256 of every file is in reports/checksums.json. Downloads go in data/raw, which git ignores.
+The download code is src/disruption_replay/download.py. The SHA 256 of every file is in reports/checksums.json and reports/checksums_winter_outlook.json. The files for the outlook and the winter study are downloaded by outlook_data.py and winter.py. Downloads go in data/raw, which git ignores.
 
 ## BTS Reporting Carrier On Time Performance
 Source: https://www.transtats.bts.gov/Tables.asp?QO_VQ=EFD
 
-Real domestic flights with scheduled and actual times, cancellations, taxi times and delay causes. The project uses June to September 2026.
+Real domestic flights with scheduled and actual times, cancellations, taxi times and delay causes. The swap test uses June to September 2026. The weather outlook uses January 2024 to September 2026. The winter study uses November to February of five winters.
 
 Terms and limits: Federal data. Only domestic flights of reporting carriers appear, so an aircraft that flies abroad or without passengers can seem to jump between airports.
 

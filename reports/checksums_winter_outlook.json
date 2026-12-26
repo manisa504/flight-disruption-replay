@@ -1,0 +1,242 @@
+{
+  "bts_year/2024_03.zip": {
+    "sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013",
+    "bytes": 29313663
+  },
+  "bts_year/2024_04.zip": {
+    "sha256": "d8b1e88626a7375d351962917fe5ec132660c1636dc8b91f778627c769e0e15a",
+    "bytes": 28540589
+  },
+  "bts_year/2024_05.zip": {
+    "sha256": "03e4ae26c2d1247de02d0b9a4d87160f8021718abf475a1421de9c45b7d68b04",
+    "bytes": 31139902
+  },
+  "bts_year/2024_06.zip": {
+    "sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab",
+    "bytes": 31226761
+  },
+  "bts_year/2024_07.zip": {
+    "sha256": "4d992fee134137b3fa43094d7e8cf4a8e6feaa6a422cffb4063f1ed6c7f3f731",
+    "bytes": 34427174
+  },
+  "bts_year/2024_08.zip": {
+    "sha256": "58d651379af90cc44635657e95fe098567ff954046aec21d6d2cd18424a317f9",
+    "bytes": 30854511
+  },
+  "bts_year/2024_09.zip": {
+    "sha256": "c0df7503b0050ca46099dab1edfffa33464a0a1031ad712c542af6a4ecece24c",
+    "bytes": 28433978
+  },
+  "bts_year/2024_10.zip": {
+    "sha256": "a417136d6c1663736437dfeeacefa5b93b82e9db322c863c2f57b19bdd3f04fb",
+    "bytes": 29418453
+  },
+  "bts_year/2025_03.zip": {
+    "sha256": "9c80fbc2112cdbf3f0613ec2001ba019b3ad75511cd69657080736e7eda9cef4",
+    "bytes": 30544825
+  },
+  "bts_year/2025_04.zip": {
+    "sha256": "f3718431e988e2afd53a1714dfca37f67355b6fc06b02eb506bffa39300d608c",
+    "bytes": 29369186
+  },
+  "bts_year/2025_05.zip": {
+    "sha256": "17c3419d7169b313b2bc8ddd3fd57e1e2d4d959c35f2da17f6a5610d4bac7d63",
+    "bytes": 30830593
+  },
+  "bts_year/2025_06.zip": {
+    "sha256": "087b75e4e059516ca1181e58955d062f341933adb2706e5b2404ed10c9ecbdc6",
+    "bytes": 31131411
+  },
+  "bts_year/2025_07.zip": {
+    "sha256": "74309a3a734d5104b4c212390c06eb3acacff15124b9cea49ba7d69a609a0d19",
+    "bytes": 32208704
+  },
+  "bts_year/2025_08.zip": {
+    "sha256": "405668b8a807266236a635efbc1e9364abfb756db1a5c895e45abc9c7b7684f1",
+    "bytes": 30864245
+  },
+  "bts_year/2025_09.zip": {
+    "sha256": "adc722b1c14944451b20ddcdbeec69bbc092310ab8044f758b8f4b82fde8d017",
+    "bytes": 28151630
+  },
+  "bts_year/2025_10.zip": {
+    "sha256": "05d14d3fd67fa3e04b97c4d6bc7386f4a6c1cda13d2506cf0e9f0a6c620ed111",
+    "bytes": 30723803
+  },
+  "bts_year/2026_03.zip": {
+    "sha256": "c0864d5dabd522517976e29bb81f0c094d114e3e0e40cd51bc5a238ae4292b9d",
+    "bytes": 31150791
+  },
+  "bts_year/2026_04.zip": {
+    "sha256": "70e685ffa6042e6c851c4f1e821d774dfe7318d3eb212ac5bfc6a53ea23f3cfb",
+    "bytes": 30504623
+  },
+  "bts_year/2026_05.zip": {
+    "sha256": "4e7b96999440afec8c92dd23bfbc68a5852e14d9a56c3d0d366f884542ea80b3",
+    "bytes": 31716693
+  },
+  "bts_winter/2021_11.zip": {
+    "sha256": "2a809f9c05610a5d88fd1d8c0186028a7cafe1feb2dc0de1f92cbe501fa9888f",
+    "bytes": 28360983
+  },
+  "bts_winter/2021_12.zip": {
+    "sha256": "7d2a51f0b91ac0e6ebcfd1fdc6003033e0c1db177a9ee94949763fa1c28f5e32",
+    "bytes": 29177719
+  },
+  "bts_winter/2022_01.zip": {
+    "sha256": "ca1ae860eaa54f1f5dca6764ae594359bd13bee5a98a9e1d39082733e2fffeeb",
+    "bytes": 27656931
+  },
+  "bts_winter/2022_02.zip": {
+    "sha256": "e9124a0af49f69fdf3354de28c929ed03ddf3e685b86820d08bff5230e786b8b",
+    "bytes": 24207473
+  },
+  "bts_winter/2022_11.zip": {
+    "sha256": "3a4343f5a2e59d000a9e69bda1888fbc0be6ab18d48076d20b44fb15b1895499",
+    "bytes": 27124951
+  },
+  "bts_winter/2022_12.zip": {
+    "sha256": "93ef0f6ede001547b748ca3b20cabc26d7360d728fa73c32242a385a80688bd1",
+    "bytes": 27855593
+  },
+  "bts_winter/2023_01.zip": {
+    "sha256": "327924faa362d360747e9e4cf37f461c877441916321754f1789fadd61fd403a",
+    "bytes": 27068766
+  },
+  "bts_winter/2023_02.zip": {
+    "sha256": "bfa6eb7bebb53f10603110aa11bdebf00a89f51d870b331f6565181bb943ddbf",
+    "bytes": 24730977
+  },
+  "bts_winter/2023_11.zip": {
+    "sha256": "9ad54595568704a1cb7d821908611c220cf36da4d9a5ccea03b4deb9053b5025",
+    "bytes": 27573257
+  },
+  "bts_winter/2023_12.zip": {
+    "sha256": "c8391a3f06749b6ee4dec493fb7974f398b9d066a4e731c4cbb8932eddb774ce",
+    "bytes": 28818502
+  },
+  "bts_winter/2024_01.zip": {
+    "sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd",
+    "bytes": 27573265
+  },
+  "bts_winter/2024_02.zip": {
+    "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a",
+    "bytes": 25086854
+  },
+  "bts_winter/2024_11.zip": {
+    "sha256": "26b6e89e7c1f66163a412380c743c648eb470a9017074de4efbd209f1e09860a",
+    "bytes": 28149354
+  },
+  "bts_winter/2024_12.zip": {
+    "sha256": "a324577aa76d1f0aa36239f8010b6b5270fea0ff5ac846177753b76a42c5d01c",
+    "bytes": 30150370
+  },
+  "bts_winter/2025_01.zip": {
+    "sha256": "868387dcedaef1b8d8392e608e642219fde50d594c3cf2094aec858167629ccf",
+    "bytes": 27108664
+  },
+  "bts_winter/2025_02.zip": {
+    "sha256": "12dc8dbdb3c8b3c20d4c00a8b188196ae202f781a8760871ae502a9c733d0ecd",
+    "bytes": 25302583
+  },
+  "bts_winter/2025_11.zip": {
+    "sha256": "6d5b68eea3ebb25f3cb2843e701a6c809b5455301b3bbd7802a20d522ed770c8",
+    "bytes": 28847755
+  },
+  "bts_winter/2025_12.zip": {
+    "sha256": "a2af96d186bc9997fef47382b8589198281c9a722286d88f30032af8ee7dcd0f",
+    "bytes": 30337431
+  },
+  "bts_winter/2026_01.zip": {
+    "sha256": "9ff58f560519dbc8fbd1b8b9fd2a172ca46d0a9e80f1df4fd48891efca41e89c",
+    "bytes": 27312195
+  },
+  "bts_winter/2026_02.zip": {
+    "sha256": "a18b6de822a63bb881b55983ef039bf02a7cac046e9624e5c1b19b470a5e05cb",
+    "bytes": 25811524
+  },
+  "metar_winter/PDX_2021_11.csv": {
+    "sha256": "cf84b9daf376f356743da4e88bfbbb873d305711695836a018fe40c91e57819a",
+    "bytes": 133753
+  },
+  "metar_winter/PDX_2022_11.csv": {
+    "sha256": "94bef2bf0111dee96c13562d5a54302a5280c9029bb735e0aabddbc40e66fc48",
+    "bytes": 123339
+  },
+  "metar_winter/PDX_2023_11.csv": {
+    "sha256": "3b0ec86c053ad69d7048458ebbf51e9f404ecf967202a81cdcae1aab2281376c",
+    "bytes": 133079
+  },
+  "metar_winter/PDX_2024_11.csv": {
+    "sha256": "4c1143ee818ad9773054b51ecab5b8486eeef329ae256410f0dcf49cc1483c83",
+    "bytes": 124096
+  },
+  "metar_winter/PDX_2025_11.csv": {
+    "sha256": "afc9b0316ece42c4a032ae0580a197056239381ce2e844886f897c6a11948d59",
+    "bytes": 121643
+  },
+  "metar_winter/PDX_2026_12.csv": {
+    "sha256": "17f2f35528cbfc1ad03b89438d2604448c0a9fff2053c09e7a607722a8f0793c",
+    "bytes": 25598
+  },
+  "metar_winter/SEA_2021_11.csv": {
+    "sha256": "7c6de793edbf6bd71e535e0fdec7c10f7421fa42fa0cead587dc81c43fa7494a",
+    "bytes": 150065
+  },
+  "metar_winter/SEA_2022_11.csv": {
+    "sha256": "14db9da13db6a3d26cab2c70a0c83ef4d8c3c3b1edef709183d229ffd077a0ce",
+    "bytes": 134505
+  },
+  "metar_winter/SEA_2023_11.csv": {
+    "sha256": "e67f7378546fc33fa83c515e3358414b96daba624059ca208054778fae08edc3",
+    "bytes": 138355
+  },
+  "metar_winter/SEA_2024_11.csv": {
+    "sha256": "4bf71614ff41c4ced5c9a6295d920d829e371a6f4b21a0d9ec042791405ef267",
+    "bytes": 129861
+  },
+  "metar_winter/SEA_2025_11.csv": {
+    "sha256": "3575358bd2bd12c5679cc6e4687e374ccad686ea8b0f9abcf5e9783c1f989336",
+    "bytes": 128976
+  },
+  "metar_winter/SEA_2026_12.csv": {
+    "sha256": "f66dbcc16b4820a2871f0acb7929709a3678878aa66e9231dea8917c41dfd4ef",
+    "bytes": 28589
+  },
+  "openmeteo_year/ATL_2023.json": {
+    "sha256": "15955305d6e4c7a86ad6a9c0fe41426ac9fca0b72946d6771c519a6223f363c8",
+    "bytes": 404114
+  },
+  "openmeteo_year/ATL_2025.json": {
+    "sha256": "dbd5593bf875115fdd7d0ad18622333751e13df79e081ce929a5763ec7f57808",
+    "bytes": 400715
+  },
+  "openmeteo_year/ATL_2026.json": {
+    "sha256": "dbfa23cf03a9533436515af10b342a3fee9c7f8cb6a0562aadab3c9ca83a9657",
+    "bytes": 304056
+  },
+  "openmeteo_year/DTW_2023.json": {
+    "sha256": "a9e168923c7b51b133e387d164bdd0e1b55b6c917789affccce3dafbff7c3fe5",
+    "bytes": 401241
+  },
+  "openmeteo_year/DTW_2025.json": {
+    "sha256": "9f30fdf7890a9aa191f71516e711f1aeed19a4b3b0140393810d75e18b00bdb1",
+    "bytes": 397472
+  },
+  "openmeteo_year/DTW_2026.json": {
+    "sha256": "62e58518069f638b8f4f613c6de2c46c9179a15b14da29ed8374cd7d4f849cc1",
+    "bytes": 300935
+  },
+  "openmeteo_year/MSP_2023.json": {
+    "sha256": "13f870c083e84c6ca05bd06a821ce1069cd655bd01f9909f86335cc4eefcf205",
+    "bytes": 401514
+  },
+  "openmeteo_year/MSP_2025.json": {
+    "sha256": "d3b57486eeeac0c4f41ae297f4495fa5c8e5da7fb69a52b23973cd1b88d01970",
+    "bytes": 398222
+  },
+  "openmeteo_year/MSP_2026.json": {
+    "sha256": "bb83548f54f1efbc8d8a82b51c752505de7443b156e090e9270d961b4b0092cb",
+    "bytes": 300488
+  }
+}
