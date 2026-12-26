@@ -1,0 +1,1155 @@
+{
+  "day": "2026-06-23",
+  "model": "gemini-3.8-flash",
+  "decisions": [
+    {
+      "now": 720,
+      "steps": 5,
+      "tokens": 18218,
+      "cost": 0.042339,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 720,
+            "flight_a": 452718,
+            "flight_b": 451941
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "3024",
+            "late_flight_to": "JAX",
+            "late_flight_due": "16:33 UTC",
+            "late_aircraft": "N107DN",
+            "aircraft_ready_minutes_after_due": 330,
+            "other_flight": "2322",
+            "other_flight_to": "EWR",
+            "other_flight_due": "17:09 UTC",
+            "other_aircraft": "N312DN",
+            "predicted_minutes_saved": 967
+          },
+          "reason": "Predicted to save 967 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 720,
+            "flight_a": 452089,
+            "flight_b": 452308
+          },
+          "facts": {
+            "airport": "MSP",
+            "late_flight": "2456",
+            "late_flight_to": "IND",
+            "late_flight_due": "13:50 UTC",
+            "late_aircraft": "N117DU",
+            "aircraft_ready_minutes_after_due": 221,
+            "other_flight": "2661",
+            "other_flight_to": "JFK",
+            "other_flight_due": "17:53 UTC",
+            "other_aircraft": "N122DU",
+            "predicted_minutes_saved": 660
+          },
+          "reason": "Predicted to save 660 minutes.",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 780,
+      "steps": 5,
+      "tokens": 20690,
+      "cost": 0.055911,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 780,
+            "flight_a": 452663,
+            "flight_b": 452219
+          },
+          "facts": {
+            "airport": "MSP",
+            "late_flight": "2970",
+            "late_flight_to": "DFW",
+            "late_flight_due": "15:00 UTC",
+            "late_aircraft": "N336NW",
+            "aircraft_ready_minutes_after_due": 64,
+            "other_flight": "2575",
+            "other_flight_to": "FCA",
+            "other_flight_due": "17:35 UTC",
+            "other_aircraft": "N371NW",
+            "predicted_minutes_saved": 239
+          },
+          "reason": "Predicted to save 239 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 780,
+            "flight_a": 451722,
+            "flight_b": 451928
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2135",
+            "late_flight_to": "IAD",
+            "late_flight_due": "16:17 UTC",
+            "late_aircraft": "N362NB",
+            "aircraft_ready_minutes_after_due": 80,
+            "other_flight": "2314",
+            "other_flight_to": "PVD",
+            "other_flight_due": "18:02 UTC",
+            "other_aircraft": "N336NB",
+            "predicted_minutes_saved": 196
+          },
+          "reason": "Predicted to save 196 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 780,
+            "flight_a": 453113,
+            "flight_b": 451068
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "467",
+            "late_flight_to": "LGA",
+            "late_flight_due": "15:30 UTC",
+            "late_aircraft": "N107DN",
+            "aircraft_ready_minutes_after_due": 201,
+            "other_flight": "1386",
+            "other_flight_to": "MIA",
+            "other_flight_due": "18:54 UTC",
+            "other_aircraft": "N351DN",
+            "predicted_minutes_saved": 144
+          },
+          "reason": "Predicted to save 144 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 780,
+            "flight_a": 452914,
+            "flight_b": 450861
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "3169",
+            "late_flight_to": "CVG",
+            "late_flight_due": "17:49 UTC",
+            "late_aircraft": "N919DU",
+            "aircraft_ready_minutes_after_due": 58,
+            "other_flight": "1214",
+            "other_flight_to": "RIC",
+            "other_flight_due": "18:56 UTC",
+            "other_aircraft": "N940DU",
+            "predicted_minutes_saved": 101
+          },
+          "reason": "Predicted to save 101 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 780,
+            "flight_a": 450707,
+            "flight_b": 451107
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "1089",
+            "late_flight_to": "RSW",
+            "late_flight_due": "12:05 UTC",
+            "late_aircraft": "N6712B",
+            "aircraft_ready_minutes_after_due": 103,
+            "other_flight": "1413",
+            "other_flight_to": "FLL",
+            "other_flight_due": "17:45 UTC",
+            "other_aircraft": "N688DL",
+            "predicted_minutes_saved": 62
+          },
+          "reason": "Predicted to save 62 minutes.",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 840,
+      "steps": 5,
+      "tokens": 18723,
+      "cost": 0.04906,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 840,
+            "flight_a": 453171,
+            "flight_b": 453453
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "524",
+            "late_flight_to": "LGA",
+            "late_flight_due": "18:30 UTC",
+            "late_aircraft": "N117DX",
+            "aircraft_ready_minutes_after_due": 186,
+            "other_flight": "843",
+            "other_flight_to": "SAN",
+            "other_flight_due": "19:25 UTC",
+            "other_aircraft": "N119DN",
+            "predicted_minutes_saved": 165
+          },
+          "reason": "Saves 165 predicted minutes",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 840,
+            "flight_a": 451718,
+            "flight_b": 450803
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2131",
+            "late_flight_to": "PHL",
+            "late_flight_due": "17:00 UTC",
+            "late_aircraft": "N346DN",
+            "aircraft_ready_minutes_after_due": 135,
+            "other_flight": "1169",
+            "other_flight_to": "PHL",
+            "other_flight_due": "19:15 UTC",
+            "other_aircraft": "N310DN",
+            "predicted_minutes_saved": 76
+          },
+          "reason": "Saves 76 predicted minutes",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 840,
+            "flight_a": 452005,
+            "flight_b": 451547
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2381",
+            "late_flight_to": "HOU",
+            "late_flight_due": "19:09 UTC",
+            "late_aircraft": "N966AT",
+            "aircraft_ready_minutes_after_due": 39,
+            "other_flight": "1868",
+            "other_flight_to": "TLH",
+            "other_flight_due": "19:36 UTC",
+            "other_aircraft": "N979AT",
+            "predicted_minutes_saved": 65
+          },
+          "reason": "Saves 65 predicted minutes",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 840,
+            "flight_a": 453113,
+            "flight_b": 453301
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "467",
+            "late_flight_to": "LGA",
+            "late_flight_due": "15:30 UTC",
+            "late_aircraft": "N351DN",
+            "aircraft_ready_minutes_after_due": 129,
+            "other_flight": "706",
+            "other_flight_to": "DEN",
+            "other_flight_due": "15:45 UTC",
+            "other_aircraft": "N106DN",
+            "predicted_minutes_saved": 57
+          },
+          "reason": "Saves 57 predicted minutes",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 840,
+            "flight_a": 451576,
+            "flight_b": 452240
+          },
+          "facts": {
+            "airport": "MSP",
+            "late_flight": "2006",
+            "late_flight_to": "MKE",
+            "late_flight_due": "18:54 UTC",
+            "late_aircraft": "N130DU",
+            "aircraft_ready_minutes_after_due": 24,
+            "other_flight": "2594",
+            "other_flight_to": "PHL",
+            "other_flight_due": "19:25 UTC",
+            "other_aircraft": "N127DU",
+            "predicted_minutes_saved": 55
+          },
+          "reason": "Saves 55 predicted minutes",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 900,
+      "steps": 5,
+      "tokens": 21945,
+      "cost": 0.060098,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 900,
+            "flight_a": 453171,
+            "flight_b": 453453
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "524",
+            "late_flight_to": "LGA",
+            "late_flight_due": "18:30 UTC",
+            "late_aircraft": "N117DX",
+            "aircraft_ready_minutes_after_due": 186,
+            "other_flight": "843",
+            "other_flight_to": "SAN",
+            "other_flight_due": "19:25 UTC",
+            "other_aircraft": "N119DN",
+            "predicted_minutes_saved": 165
+          },
+          "reason": "Saves 165 minutes on flight 524.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 900,
+            "flight_a": 451932,
+            "flight_b": 451348
+          },
+          "facts": {
+            "airport": "DTW",
+            "late_flight": "2316",
+            "late_flight_to": "BNA",
+            "late_flight_due": "20:04 UTC",
+            "late_aircraft": "N347NB",
+            "aircraft_ready_minutes_after_due": 78,
+            "other_flight": "1612",
+            "other_flight_to": "AUS",
+            "other_flight_due": "20:38 UTC",
+            "other_aircraft": "N366NB",
+            "predicted_minutes_saved": 148
+          },
+          "reason": "Saves 148 minutes on flight 2316.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 900,
+            "flight_a": 451985,
+            "flight_b": 452621
+          },
+          "facts": {
+            "airport": "DTW",
+            "late_flight": "2358",
+            "late_flight_to": "ORD",
+            "late_flight_due": "19:55 UTC",
+            "late_aircraft": "N333NB",
+            "aircraft_ready_minutes_after_due": 30,
+            "other_flight": "2934",
+            "other_flight_to": "JFK",
+            "other_flight_due": "20:18 UTC",
+            "other_aircraft": "N353NB",
+            "predicted_minutes_saved": 68
+          },
+          "reason": "Saves 68 minutes on flight 2358.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 900,
+            "flight_a": 451718,
+            "flight_b": 453535
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2131",
+            "late_flight_to": "PHL",
+            "late_flight_due": "17:00 UTC",
+            "late_aircraft": "N310DN",
+            "aircraft_ready_minutes_after_due": 97,
+            "other_flight": "921",
+            "other_flight_to": "DFW",
+            "other_flight_due": "18:25 UTC",
+            "other_aircraft": "N311DN",
+            "predicted_minutes_saved": 50
+          },
+          "reason": "Saves 50 minutes on flight 2131.",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 960,
+      "steps": 5,
+      "tokens": 17063,
+      "cost": 0.040577,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 960,
+            "flight_a": 453171,
+            "flight_b": 452571
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "524",
+            "late_flight_to": "LGA",
+            "late_flight_due": "18:30 UTC",
+            "late_aircraft": "N117DX",
+            "aircraft_ready_minutes_after_due": 186,
+            "other_flight": "2891",
+            "other_flight_to": "ONT",
+            "other_flight_due": "20:59 UTC",
+            "other_aircraft": "N349DX",
+            "predicted_minutes_saved": 163
+          },
+          "reason": "Saves 163 minutes on flight 524 delayed by 186 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 960,
+            "flight_a": 451722,
+            "flight_b": 451928
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2135",
+            "late_flight_to": "IAD",
+            "late_flight_due": "16:17 UTC",
+            "late_aircraft": "N336NB",
+            "aircraft_ready_minutes_after_due": 175,
+            "other_flight": "2314",
+            "other_flight_to": "PVD",
+            "other_flight_due": "18:02 UTC",
+            "other_aircraft": "N362NB",
+            "predicted_minutes_saved": 152
+          },
+          "reason": "Saves 152 minutes on flight 2135 delayed by 175 minutes.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 960,
+            "flight_a": 451718,
+            "flight_b": 451941
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2131",
+            "late_flight_to": "PHL",
+            "late_flight_due": "17:00 UTC",
+            "late_aircraft": "N311DN",
+            "aircraft_ready_minutes_after_due": 63,
+            "other_flight": "2322",
+            "other_flight_to": "EWR",
+            "other_flight_due": "17:09 UTC",
+            "other_aircraft": "N106DN",
+            "predicted_minutes_saved": 70
+          },
+          "reason": "Saves 70 minutes on flight 2131 delayed by 63 minutes.",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1020,
+      "steps": 5,
+      "tokens": 20823,
+      "cost": 0.055384,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1020,
+            "flight_a": 453171,
+            "flight_b": 452571
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "524",
+            "late_flight_to": "LGA",
+            "late_flight_due": "18:30 UTC",
+            "late_aircraft": "N117DX",
+            "aircraft_ready_minutes_after_due": 186,
+            "other_flight": "2891",
+            "other_flight_to": "ONT",
+            "other_flight_due": "20:59 UTC",
+            "other_aircraft": "N349DX",
+            "predicted_minutes_saved": 163
+          },
+          "reason": "Saves 163 minutes for flight 524",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1020,
+            "flight_a": 450861,
+            "flight_b": 450748
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "1214",
+            "late_flight_to": "RIC",
+            "late_flight_due": "18:56 UTC",
+            "late_aircraft": "N919DU",
+            "aircraft_ready_minutes_after_due": 45,
+            "other_flight": "1124",
+            "other_flight_to": "RSW",
+            "other_flight_due": "21:08 UTC",
+            "other_aircraft": "N844DN",
+            "predicted_minutes_saved": 91
+          },
+          "reason": "Saves 91 minutes for flight 1214",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1020,
+            "flight_a": 451985,
+            "flight_b": 451250
+          },
+          "facts": {
+            "airport": "DTW",
+            "late_flight": "2358",
+            "late_flight_to": "ORD",
+            "late_flight_due": "19:55 UTC",
+            "late_aircraft": "N353NB",
+            "aircraft_ready_minutes_after_due": 30,
+            "other_flight": "1529",
+            "other_flight_to": "IAH",
+            "other_flight_due": "20:15 UTC",
+            "other_aircraft": "N342NB",
+            "predicted_minutes_saved": 65
+          },
+          "reason": "Saves 65 minutes for flight 2358",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1080,
+      "steps": 4,
+      "tokens": 14402,
+      "cost": 0.046773,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1080,
+            "flight_a": 453171,
+            "flight_b": 450909
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "524",
+            "late_flight_to": "LGA",
+            "late_flight_due": "18:30 UTC",
+            "late_aircraft": "N117DX",
+            "aircraft_ready_minutes_after_due": 186,
+            "other_flight": "1257",
+            "other_flight_to": "BWI",
+            "other_flight_due": "23:30 UTC",
+            "other_aircraft": "N358DN",
+            "predicted_minutes_saved": 377
+          },
+          "reason": "Saves 377 minutes of delay.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1080,
+            "flight_a": 452927,
+            "flight_b": 452783
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "3180",
+            "late_flight_to": "JAN",
+            "late_flight_due": "21:51 UTC",
+            "late_aircraft": "N966AT",
+            "aircraft_ready_minutes_after_due": 111,
+            "other_flight": "3071",
+            "other_flight_to": "AVL",
+            "other_flight_due": "23:47 UTC",
+            "other_aircraft": "N899AT",
+            "predicted_minutes_saved": 100
+          },
+          "reason": "Saves 100 minutes of delay.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1080,
+            "flight_a": 451696,
+            "flight_b": 451716
+          },
+          "facts": {
+            "airport": "MSP",
+            "late_flight": "2113",
+            "late_flight_to": "CMH",
+            "late_flight_due": "20:39 UTC",
+            "late_aircraft": "N120DU",
+            "aircraft_ready_minutes_after_due": 134,
+            "other_flight": "2130",
+            "other_flight_to": "ORD",
+            "other_flight_due": "22:45 UTC",
+            "other_aircraft": "N110DU",
+            "predicted_minutes_saved": 55
+          },
+          "reason": "Saves 55 minutes of delay.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1080,
+            "flight_a": 452437,
+            "flight_b": 451353
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2784",
+            "late_flight_to": "OKC",
+            "late_flight_due": "23:13 UTC",
+            "late_aircraft": "N894AT",
+            "aircraft_ready_minutes_after_due": 110,
+            "other_flight": "1616",
+            "other_flight_to": "HPN",
+            "other_flight_due": "23:59 UTC",
+            "other_aircraft": "N942AT",
+            "predicted_minutes_saved": 46
+          },
+          "reason": "Saves 46 minutes of delay.",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1140,
+      "steps": 5,
+      "tokens": 20079,
+      "cost": 0.05128,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1140,
+            "flight_a": 453442,
+            "flight_b": 451628
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "832",
+            "late_flight_to": "DCA",
+            "late_flight_due": "21:55 UTC",
+            "late_aircraft": "N375NC",
+            "aircraft_ready_minutes_after_due": 38,
+            "other_flight": "2051",
+            "other_flight_to": "HOU",
+            "other_flight_due": "00:35 UTC",
+            "other_aircraft": "N335NW",
+            "predicted_minutes_saved": 76
+          },
+          "reason": "Saves 76 minutes of delay for flight 832 which is 38 minutes late.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1140,
+            "flight_a": 453319,
+            "flight_b": 452875
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "720",
+            "late_flight_to": "CLT",
+            "late_flight_due": "22:00 UTC",
+            "late_aircraft": "N945AT",
+            "aircraft_ready_minutes_after_due": 70,
+            "other_flight": "3139",
+            "other_flight_to": "CLT",
+            "other_flight_due": "00:40 UTC",
+            "other_aircraft": "N989AT",
+            "predicted_minutes_saved": 66
+          },
+          "reason": "Saves 66 minutes of delay for flight 720 which is 70 minutes late.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1140,
+            "flight_a": 451353,
+            "flight_b": 451354
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "1616",
+            "late_flight_to": "HPN",
+            "late_flight_due": "23:59 UTC",
+            "late_aircraft": "N894AT",
+            "aircraft_ready_minutes_after_due": 64,
+            "other_flight": "1617",
+            "other_flight_to": "GSO",
+            "other_flight_due": "00:57 UTC",
+            "other_aircraft": "N892AT",
+            "predicted_minutes_saved": 58
+          },
+          "reason": "Saves 58 minutes of delay for flight 1616 which is 64 minutes late.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1140,
+            "flight_a": 450711,
+            "flight_b": 452460
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "1093",
+            "late_flight_to": "MYR",
+            "late_flight_due": "21:48 UTC",
+            "late_aircraft": "N946AT",
+            "aircraft_ready_minutes_after_due": 17,
+            "other_flight": "2803",
+            "other_flight_to": "VPS",
+            "other_flight_due": "22:28 UTC",
+            "other_aircraft": "N906AT",
+            "predicted_minutes_saved": 47
+          },
+          "reason": "Saves 47 minutes of delay for flight 1093 which is 17 minutes late.",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1140,
+            "flight_a": 452615,
+            "flight_b": 450909
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2928",
+            "late_flight_to": "BWI",
+            "late_flight_due": "20:39 UTC",
+            "late_aircraft": "N332DN",
+            "aircraft_ready_minutes_after_due": 41,
+            "other_flight": "1257",
+            "other_flight_to": "BWI",
+            "other_flight_due": "23:30 UTC",
+            "other_aircraft": "N358DN",
+            "predicted_minutes_saved": 47
+          },
+          "reason": "Saves 47 minutes of delay for flight 2928 which is 41 minutes late.",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1200,
+      "steps": 5,
+      "tokens": 14534,
+      "cost": 0.036698,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1200,
+            "flight_a": 452018,
+            "flight_b": 452890
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "2394",
+            "late_flight_to": "BTR",
+            "late_flight_due": "21:45 UTC",
+            "late_aircraft": "N980AT",
+            "aircraft_ready_minutes_after_due": 25,
+            "other_flight": "3150",
+            "other_flight_to": "CHA",
+            "other_flight_due": "22:35 UTC",
+            "other_aircraft": "N957AT",
+            "predicted_minutes_saved": 58
+          },
+          "reason": "Saves 58 minutes on flight 2394 ready 25 minutes after due",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1200,
+            "flight_a": 452959,
+            "flight_b": 450674
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "3244",
+            "late_flight_to": "RDU",
+            "late_flight_due": "00:18 UTC",
+            "late_aircraft": "N959DZ",
+            "aircraft_ready_minutes_after_due": 48,
+            "other_flight": "1057",
+            "other_flight_to": "SRQ",
+            "other_flight_due": "01:20 UTC",
+            "other_aircraft": "N806DN",
+            "predicted_minutes_saved": 54
+          },
+          "reason": "Saves 54 minutes on flight 3244 ready 48 minutes after due",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1200,
+            "flight_a": 451235,
+            "flight_b": 451203
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "1518",
+            "late_flight_to": "RDU",
+            "late_flight_due": "23:18 UTC",
+            "late_aircraft": "N339DN",
+            "aircraft_ready_minutes_after_due": 50,
+            "other_flight": "1489",
+            "other_flight_to": "FLL",
+            "other_flight_due": "23:58 UTC",
+            "other_aircraft": "N303DN",
+            "predicted_minutes_saved": 40
+          },
+          "reason": "Saves 40 minutes on flight 1518 ready 50 minutes after due",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1200,
+            "flight_a": 453343,
+            "flight_b": 452025
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "743",
+            "late_flight_to": "SMF",
+            "late_flight_due": "21:59 UTC",
+            "late_aircraft": "N856DN",
+            "aircraft_ready_minutes_after_due": 26,
+            "other_flight": "2398",
+            "other_flight_to": "JFK",
+            "other_flight_due": "22:40 UTC",
+            "other_aircraft": "N908DN",
+            "predicted_minutes_saved": 32
+          },
+          "reason": "Saves 32 minutes on flight 743 ready 26 minutes after due",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1260,
+      "steps": 0,
+      "tokens": 0,
+      "cost": 0.0,
+      "outcome": "no legal swap",
+      "calls": [],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": []
+    },
+    {
+      "now": 1320,
+      "steps": 5,
+      "tokens": 10046,
+      "cost": 0.027956,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1320,
+            "flight_a": 451977,
+            "flight_b": 452257
+          },
+          "facts": {
+            "airport": "DTW",
+            "late_flight": "2352",
+            "late_flight_to": "CLT",
+            "late_flight_due": "00:05 UTC",
+            "late_aircraft": "N986AT",
+            "aircraft_ready_minutes_after_due": 63,
+            "other_flight": "2609",
+            "other_flight_to": "EWR",
+            "other_flight_due": "01:40 UTC",
+            "other_aircraft": "N919AT",
+            "predicted_minutes_saved": 69
+          },
+          "reason": "Saves 69 minutes for flight 2352",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1320,
+            "flight_a": 451264,
+            "flight_b": 453054
+          },
+          "facts": {
+            "airport": "DTW",
+            "late_flight": "1541",
+            "late_flight_to": "STL",
+            "late_flight_due": "00:00 UTC",
+            "late_aircraft": "N925AT",
+            "aircraft_ready_minutes_after_due": 30,
+            "other_flight": "412",
+            "other_flight_to": "ORF",
+            "other_flight_due": "01:40 UTC",
+            "other_aircraft": "N967AT",
+            "predicted_minutes_saved": 36
+          },
+          "reason": "Saves 36 minutes for flight 1541",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1320,
+            "flight_a": 453082,
+            "flight_b": 450909
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "436",
+            "late_flight_to": "DFW",
+            "late_flight_due": "21:50 UTC",
+            "late_aircraft": "N317DN",
+            "aircraft_ready_minutes_after_due": 66,
+            "other_flight": "1257",
+            "other_flight_to": "BWI",
+            "other_flight_due": "23:30 UTC",
+            "other_aircraft": "N332DN",
+            "predicted_minutes_saved": 39
+          },
+          "reason": "Saves 39 minutes for flight 436",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1380,
+      "steps": 5,
+      "tokens": 7099,
+      "cost": 0.019332,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1380,
+            "flight_a": 451876,
+            "flight_b": 452548
+          },
+          "facts": {
+            "airport": "MSP",
+            "late_flight": "2268",
+            "late_flight_to": "RSW",
+            "late_flight_due": "23:30 UTC",
+            "late_aircraft": "N116DN",
+            "aircraft_ready_minutes_after_due": 26,
+            "other_flight": "2871",
+            "other_flight_to": "BDL",
+            "other_flight_due": "01:00 UTC",
+            "other_aircraft": "N336DX",
+            "predicted_minutes_saved": 32
+          },
+          "reason": "Saves 32 predicted minutes of delay for flight 2268 due at 23:30 UTC",
+          "reason_by": "model"
+        },
+        {
+          "swap": {
+            "time": 1380,
+            "flight_a": 452701,
+            "flight_b": 451601
+          },
+          "facts": {
+            "airport": "ATL",
+            "late_flight": "3005",
+            "late_flight_to": "GSO",
+            "late_flight_due": "02:40 UTC",
+            "late_aircraft": "N998AT",
+            "aircraft_ready_minutes_after_due": 31,
+            "other_flight": "2029",
+            "other_flight_to": "MOB",
+            "other_flight_due": "03:10 UTC",
+            "other_aircraft": "N957AT",
+            "predicted_minutes_saved": 30
+          },
+          "reason": "Saves 30 predicted minutes of delay for flight 3005 due at 02:40 UTC",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1440,
+      "steps": 4,
+      "tokens": 3954,
+      "cost": 0.009537,
+      "outcome": "plan submitted",
+      "calls": [
+        "get_state",
+        "list_swaps",
+        "test_plan",
+        "submit_plan"
+      ],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": [
+        {
+          "swap": {
+            "time": 1440,
+            "flight_a": 451373,
+            "flight_b": 451442
+          },
+          "facts": {
+            "airport": "DTW",
+            "late_flight": "1633",
+            "late_flight_to": "IAH",
+            "late_flight_due": "00:25 UTC",
+            "late_aircraft": "N344NB",
+            "aircraft_ready_minutes_after_due": 42,
+            "other_flight": "1689",
+            "other_flight_to": "SYR",
+            "other_flight_due": "01:30 UTC",
+            "other_aircraft": "N334NB",
+            "predicted_minutes_saved": 37
+          },
+          "reason": "Saves 37 minutes for flight 1633 ready 42 minutes late",
+          "reason_by": "model"
+        }
+      ]
+    },
+    {
+      "now": 1500,
+      "steps": 0,
+      "tokens": 0,
+      "cost": 0.0,
+      "outcome": "no legal swap",
+      "calls": [],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": []
+    },
+    {
+      "now": 1560,
+      "steps": 0,
+      "tokens": 0,
+      "cost": 0.0,
+      "outcome": "no legal swap",
+      "calls": [],
+      "rejected": [],
+      "limits": "This plan does not consider crew duty limits, passenger connections, seat counts, gates or maintenance, because the public data does not contain them.",
+      "plan": []
+    }
+  ]
+}

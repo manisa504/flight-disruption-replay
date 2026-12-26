@@ -1,0 +1,138 @@
+{
+  "days": 10,
+  "model": "gemini-3.8-flash",
+  "methods": {
+    "no_action": {
+      "delay_minutes": 733785,
+      "saved_minutes": 0,
+      "saved_pct_of_all": 0.0,
+      "saved_pct_from_aircraft": 0.0,
+      "mean_daily_saved_pct": 0.0,
+      "daily_saved_pct_interval": [
+        0.0,
+        0.0
+      ],
+      "days_better": 0,
+      "days_worse": 0,
+      "late_15": 8796,
+      "swaps": 0,
+      "rejected": 0,
+      "ends_elsewhere": 0
+    },
+    "simple_rule": {
+      "delay_minutes": 712885,
+      "saved_minutes": 20900,
+      "saved_pct_of_all": 2.85,
+      "saved_pct_from_aircraft": 8.76,
+      "mean_daily_saved_pct": 3.35,
+      "daily_saved_pct_interval": [
+        2.27,
+        4.38
+      ],
+      "days_better": 10,
+      "days_worse": 0,
+      "late_15": 8651,
+      "swaps": 493,
+      "rejected": 32,
+      "ends_elsewhere": 761
+    },
+    "optimizer": {
+      "delay_minutes": 708754,
+      "saved_minutes": 25031,
+      "saved_pct_of_all": 3.41,
+      "saved_pct_from_aircraft": 10.49,
+      "mean_daily_saved_pct": 3.91,
+      "daily_saved_pct_interval": [
+        2.8,
+        4.95
+      ],
+      "days_better": 10,
+      "days_worse": 0,
+      "late_15": 8649,
+      "swaps": 538,
+      "rejected": 34,
+      "ends_elsewhere": 819
+    },
+    "perfect_foresight": {
+      "delay_minutes": 691566,
+      "saved_minutes": 42219,
+      "saved_pct_of_all": 5.75,
+      "saved_pct_from_aircraft": 17.69,
+      "mean_daily_saved_pct": 5.89,
+      "daily_saved_pct_interval": [
+        5.18,
+        6.58
+      ],
+      "days_better": 10,
+      "days_worse": 0,
+      "late_15": 8648,
+      "swaps": 475,
+      "rejected": 0,
+      "ends_elsewhere": 760
+    },
+    "agent": {
+      "delay_minutes": 709329,
+      "saved_minutes": 24456,
+      "saved_pct_of_all": 3.33,
+      "saved_pct_from_aircraft": 10.25,
+      "mean_daily_saved_pct": 3.83,
+      "daily_saved_pct_interval": [
+        2.8,
+        4.84
+      ],
+      "days_better": 10,
+      "days_worse": 0,
+      "late_15": 8653,
+      "swaps": 508,
+      "rejected": 26,
+      "ends_elsewhere": 786
+    }
+  },
+  "agent_minus": {
+    "simple_rule": {
+      "minutes": 3556,
+      "mean_daily_pct": 0.47,
+      "interval": [
+        0.13,
+        0.79
+      ],
+      "days_agent_better": 9,
+      "days": 10
+    },
+    "optimizer": {
+      "minutes": -575,
+      "mean_daily_pct": -0.09,
+      "interval": [
+        -0.5,
+        0.23
+      ],
+      "days_agent_better": 5,
+      "days": 10
+    }
+  },
+  "decisions": {
+    "total": 150,
+    "outcomes": {
+      "plan submitted": 135,
+      "no legal swap": 15
+    },
+    "refused_proposals": 0,
+    "mean_steps": 4.9,
+    "tokens": 2366684,
+    "ledger_cost_usd": 6.36,
+    "swaps_planned": 534,
+    "reasons_from_model": 534
+  },
+  "not_applied": {
+    "aircraft is not at the airport": 26
+  },
+  "same_view": {
+    "decisions": 135,
+    "identical_to_optimizer": 60,
+    "agent_swaps": 534,
+    "optimizer_swaps": 575,
+    "shared_swaps": 440,
+    "agent_predicted_minutes": 48234,
+    "optimizer_predicted_minutes": 52115
+  }
+}
