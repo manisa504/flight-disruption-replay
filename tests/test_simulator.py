@@ -54,7 +54,7 @@ def test_swap_moves_the_late_aircraft_and_keeps_each_flights_own_delay(day):
     before = total_delay(day, simulate(day))
     times, chains, rejected = run_plan(day, [Swap(750, 2, 5)])
     assert not rejected and chains["N2"] == (4, 2, 3) and chains["N1"] == (1, 5)
-    assert times[2][0] == 765          # schedule 760 plus its own 5 minutes
+    assert times[2][0] == 780 + 5      # 30 minutes after the decision, plus its own 5 minutes
     assert times[5][0] == 925 + 30     # the late aircraft is ready at 925
     assert total_delay(day, times) < before
 
@@ -82,7 +82,7 @@ def test_earlier_departure_still_meets_the_hold_at_the_airport():
     held = [flight(20 + n, f"H{n}", "ATL", "CLT", 730 + n, delay=50) for n in range(5)]
     day = make_day(flights() + held, {**GROUPS, **{f"H{n}": "Boeing 717-200" for n in range(5)}}, TURNS)
     times, _, _ = run_plan(day, [Swap(725, 2, 5)])
-    assert times[2][0] == 760 + 50
+    assert times[2][0] == 760 + 50     # the decision at 725 allows a departure from 755
 
 
 def test_unusable_aircraft_are_locked():
@@ -122,3 +122,9 @@ def test_ac_02_a_cancellation_is_hidden_until_scheduled_departure():
 def test_projection_passes_a_known_delay_forward(day):
     view = view_at(day, 790)   # Flight 1 left 180 minutes late and is still in the air.
     assert project(view, PARAMS)[2][0] == 925
+
+
+def test_a_swapped_flight_never_leaves_before_the_decision(day):
+    # Flight 2 was due at 760 and is overdue at 860. A ready aircraft cannot take it back in time.
+    times, _, rejected = run_plan(day, [Swap(860, 2, 5)])
+    assert not rejected and times[2][0] >= 860 + 30 and times[5][0] >= 860 + 30

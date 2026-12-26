@@ -1,5 +1,6 @@
 """Load observed weather and past forecasts, and hide forecasts that were not yet issued."""
 import json
+from datetime import datetime, timedelta
 
 
 def load_weather(con, raw, hubs):
@@ -27,3 +28,22 @@ def visible_forecast(con, hub, at_utc):
     return con.execute("""select issued_utc, from_utc, end_utc, is_tempo, wx, visibility, gust from taf
       where hub = $hub and issued_utc = (select max(issued_utc) from taf where hub = $hub and issued_utc <= $at)
       order by from_utc, is_tempo""", {"hub": hub, "at": at_utc}).fetchall()
+
+
+def storm_periods(lines):
+    """Turn forecast lines into (start, end) times with a thunderstorm at or near the airport."""
+    main = sorted({r[1] for r in lines if r[2] is None})
+    out = []
+    for _, start, end, _, wx, _, _ in lines:
+        if "TS" in (wx or ""):
+            later = [m for m in main if m > start]
+            out.append((start, end or (later[0] if later else start + timedelta(hours=6))))
+    return sorted(set(out))
+
+
+def storm_minutes(con, hubs, date, now):
+    """Visible storm periods for each hub, in minutes after 00:00 UTC on the service date."""
+    zero = datetime.fromisoformat(date)
+    minutes = lambda t: (t - zero).total_seconds() / 60
+    return {h: [(minutes(a), minutes(b)) for a, b in
+                storm_periods(visible_forecast(con, h, zero + timedelta(minutes=now)))] for h in hubs}

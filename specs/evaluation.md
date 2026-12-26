@@ -22,6 +22,11 @@ A hash with a fixed seed orders the storm days. The first 10 are development day
 ## Weather outlook
 The outlook is scored on dates that were not used to build it. It must not train on a held out storm day.
 
+## Shared limits
+Every method follows the limits at the top of src/disruption_replay/planners.py: hourly decisions, 30 minutes of notice, 5 swaps an hour, 2 swaps a day for each aircraft, and a predicted saving of at least 30 minutes for each swap. Reports also show the saving for each swap.
+
+The held out days were frozen on 2026-12-26 in reports/held_out_days.json. The code refuses to run them before Gate 4.
+
 ## Rules
 1. Choose models and limits on validation data only.
 2. Score the test split once.

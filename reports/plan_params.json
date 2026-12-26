@@ -1,0 +1,31 @@
+{
+  "fit_days": 59,
+  "turns": {
+    "Airbus A220-100": 39.2,
+    "Airbus A220-300": 45.0,
+    "Airbus A319ceo": 43.0,
+    "Airbus A320ceo": 47.3,
+    "Airbus A321ceo": 56.0,
+    "Airbus A321neo": 55.0,
+    "Boeing 717-200": 39.0,
+    "Boeing 737-800": 47.0,
+    "Boeing 737-900ER": 51.0,
+    "Boeing 757-200": 56.0,
+    "Boeing 757-300": 63.9,
+    "Boeing 767-300": 66.0,
+    "default": 66.0
+  },
+  "extra": {
+    "hub_late": 12.8,
+    "hub_on_time": -3.0,
+    "other_late": 10.0,
+    "other_on_time": -4.0
+  },
+  "block_change": -7.0,
+  "storm_extra": {
+    "hub_late": 13.0,
+    "hub_on_time": -2.0,
+    "other_late": 10.0,
+    "other_on_time": -4.0
+  }
+}

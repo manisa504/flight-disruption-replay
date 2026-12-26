@@ -11,15 +11,16 @@ from .ingest import DB
 from .simulator import load_day, load_params, simulate, turn_for
 
 
-def view_at(day, now, times=None, chains=None):
+def view_at(day, now, times=None, chains=None, forecast=None):
     """Return only facts that are visible at `now`. No recorded value after `now` is copied.
 
     Two facts are given for the whole day because BTS has no better source: the aircraft that
     flew each flight, and the list of aircraft whose record is not usable.
     """
     times = simulate(day) if times is None else times
+    chains = chains or day.chains
     aircraft = {}
-    for tail, ids in (chains or day.chains).items():
+    for tail, ids in chains.items():
         if tail in day.locked:
             continue
         rows = []
@@ -27,6 +28,8 @@ def view_at(day, now, times=None, chains=None):
             f = day.flights[i]
             row = {"id": i, "flight": f.number, "origin": f.origin, "dest": f.dest,
                    "sched_dep": f.sched_dep, "sched_arr": f.sched_arr, "status": "scheduled"}
+            if i in chains.release:
+                row["release"] = chains.release[i]
             if f.cancelled:
                 if f.sched_dep <= now:
                     row["status"] = "cancelled"
@@ -38,27 +41,43 @@ def view_at(day, now, times=None, chains=None):
                     row.update(status="arrived", arr=arr)
             rows.append(row)
         aircraft[tail] = {"group": day.groups[tail], "turn": turn_for(day, tail), "flights": rows}
-    return {"now": now, "aircraft": aircraft}
+    view = {"now": now, "aircraft": aircraft}
+    if forecast is not None:
+        view["forecast"] = forecast
+    return view
+
+
+def storm_expected(view, airport, minute):
+    """True when the newest visible forecast shows a thunderstorm at that airport and time."""
+    return any(a <= minute < b for a, b in view.get("forecast", {}).get(airport, ()))
+
+
+def project_line(rows, turn, view, params):
+    """Predict the flights of one aircraft in order. Return {flight id: (departure, arrival)}."""
+    now, out, ready = view["now"], {}, float("-inf")
+    for r in rows:
+        if r["status"] == "cancelled":
+            continue
+        if "dep" in r:
+            dep = r["dep"]
+        else:
+            release = r.get("release", float("-inf"))
+            base = max(r["sched_dep"], ready, release)
+            key = ("hub" if r["origin"] in HUBS else "other") + ("_late" if ready > r["sched_dep"] else "_on_time")
+            table = "storm_extra" if storm_expected(view, r["origin"], base) else "extra"
+            dep = max(base + params[table][key], now, release)
+        block = r["sched_arr"] - r["sched_dep"] + params["block_change"]
+        arr = r["arr"] if "arr" in r else max(dep + block, now)
+        out[r["id"]] = (dep, arr)
+        ready = arr + turn
+    return out
 
 
 def project(view, params):
     """Predict departure and arrival of every flight from a view. Uses no hidden value."""
-    now, out = view["now"], {}
+    out = {}
     for a in view["aircraft"].values():
-        ready = float("-inf")
-        for r in a["flights"]:
-            if r["status"] == "cancelled":
-                continue
-            block = r["sched_arr"] - r["sched_dep"] + params["block_change"]
-            if "dep" in r:
-                dep = r["dep"]
-            else:
-                late = ready > r["sched_dep"]
-                extra = params["extra"][("hub" if r["origin"] in HUBS else "other") + ("_late" if late else "_on_time")]
-                dep = max(max(r["sched_dep"], ready) + extra, now)
-            arr = r["arr"] if "arr" in r else max(dep + block, now)
-            out[r["id"]] = (dep, arr)
-            ready = arr + a["turn"]
+        out.update(project_line(a["flights"], a["turn"], view, params))
     return out
 
 

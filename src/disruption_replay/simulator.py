@@ -19,6 +19,7 @@ PARAMS = ROOT / "reports" / "sim_params.json"
 WIDE_BODY = ("Boeing 767", "Boeing 777", "Boeing 787", "Airbus A330", "Airbus A350")
 MAX_IDLE = 240  # A longer gap may hide an international round trip that BTS omits.
 HOLD_FLIGHTS = 5
+NOTICE = 30     # A swapped flight leaves no earlier than this many minutes after the decision.
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,17 @@ class Day:
     holds: dict = field(default_factory=dict)  # (airport, hour) -> typical extra delay
 
 
+class Chains(dict):
+    """Aircraft to flight ids. `release` holds the earliest departure of each swapped flight."""
+
+    def __init__(self, chains, release=None):
+        super().__init__(chains)
+        self.release = dict(getattr(chains, "release", {}) if release is None else release)
+
+    def only(self, tails):
+        return Chains({t: self[t] for t in tails}, self.release)
+
+
 class InvalidSwap(ValueError):
     pass
 
@@ -77,7 +89,7 @@ def make_day(flights, groups, turns):
     for f in sorted(flights, key=lambda f: (f.sched_dep, f.id)):
         if f.tail:
             by_tail.setdefault(f.tail, []).append(f)
-    day = Day({f.id: f for f in flights}, {t: tuple(f.id for f in c) for t, c in by_tail.items()}, groups, turns)
+    day = Day({f.id: f for f in flights}, Chains({t: tuple(f.id for f in c) for t, c in by_tail.items()}), groups, turns)
     extras = {}
     for tail, chain in by_tail.items():
         if tail not in groups or not usable(chain):
@@ -97,8 +109,8 @@ def make_day(flights, groups, turns):
 
 def simulate(day, chains=None):
     """Return {flight id: (departure, arrival)} for every flown flight of the usable aircraft."""
-    out = {}
-    for tail, ids in (chains or day.chains).items():
+    out, chains = {}, chains or day.chains
+    for tail, ids in chains.items():
         if tail in day.locked:
             continue
         ready = float("-inf")
@@ -106,13 +118,14 @@ def simulate(day, chains=None):
             f = day.flights[i]
             if f.cancelled:
                 continue
-            base = max(f.sched_dep, ready)
+            release = chains.release.get(i, float("-inf"))
+            base = max(f.sched_dep, ready, release)
             extra = f.extra
             if base < f.base:
                 # An earlier departure may meet the hold that other flights met at that hour.
                 extra = max(extra, day.holds.get((f.origin, int(base // 60)), extra))
             earliest = f.sched_dep + min(0.0, f.rec_dep - f.sched_dep)
-            dep = max(base + extra, earliest)
+            dep = max(base + extra, earliest, release)
             arr = dep + (f.rec_arr - f.rec_dep)
             out[i] = (dep, arr)
             ready = arr + turn_for(day, tail)
@@ -151,7 +164,8 @@ def apply_swap(day, chains, swap):
             before = day.flights[chains[tail][n - 1]]
             if f.sched_dep - before.sched_arr >= MAX_IDLE:
                 raise InvalidSwap("aircraft may be on an unseen flight")
-    new = dict(chains)
+    new = Chains(chains)
+    new.release.update({fa.id: swap.time + NOTICE, fb.id: swap.time + NOTICE})
     new[ta] = chains[ta][:na] + chains[tb][nb:]
     new[tb] = chains[tb][:nb] + chains[ta][na:]
     for t in (ta, tb):

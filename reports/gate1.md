@@ -57,7 +57,7 @@ The code rejects a swap between different types, at different airports, after de
 1. Rebuilding the recorded day gives zero error. That holds by construction and is not evidence of accuracy, so it is not part of the result.
 2. "Normal" describes the weather at the three hubs only. July 6 was normal by that rule and still had 81,385 delay minutes.
 3. The effect of a swap cannot be checked against reality, because nobody recorded the day with the other aircraft. The tests above check the parts of the model, not that final step.
-4. The simulator ends each day at the last flight. It does not count the cost of an aircraft that sleeps at the wrong airport.
+4. The simulator ends each day at the last flight. A swap can change which individual aircraft sleeps at an airport. Gate 2 explains why the number of aircraft of each type stays the same.
 5. One of my tests was wrong at first and was corrected. All 43 tests now pass.
 
 ## Effect on Gate 2

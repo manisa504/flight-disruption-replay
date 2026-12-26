@@ -20,10 +20,10 @@ Pass when: The share of usable aircraft chains is known and accepted.
 Pass when: The simulator error is published and the leakage test passes.
 
 ## Gate 2: Baselines
-1. [ ] T201 Build the simple swap rule.
-2. [ ] T202 Build the OR Tools optimizer with the same limits.
-3. [ ] T203 Run no action and both baselines on the development days.
-4. [ ] T204 Freeze the list of 20 held out days.
+1. [x] T201 Build the simple swap rule.
+2. [x] T202 Build the OR Tools optimizer with the same limits.
+3. [x] T203 Run no action and both baselines on the development days.
+4. [x] T204 Freeze the list of 20 held out days.
 
 Pass when: All baselines run from one command with the same limits.
 
