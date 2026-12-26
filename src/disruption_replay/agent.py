@@ -6,6 +6,7 @@ The model never sees anything outside the view.
 import json
 import os
 import re
+import time
 from dataclasses import asdict, dataclass, field
 
 from .planners import MAX_PER_HOUR, candidates
@@ -16,8 +17,9 @@ SHOWN = 20
 LIMITS_NOTE = ("This plan does not consider crew duty limits, passenger connections, seat counts, gates or "
                "maintenance, because the public data does not contain them.")
 INSTRUCTIONS = f"""You help an airline operations controller recover from delays by swapping aircraft.
-Work only with the tools. Call get_state first, then list_swaps. Use test_plan to compare sets of swaps.
-Finish by calling submit_plan once. An empty plan is allowed when no swap is worth the disruption.
+Work only with the tools. Call get_state, then list_swaps once without an airport to see every hub together.
+Use test_plan once or twice to compare sets of swaps. Finish by calling submit_plan once. You have {MAX_STEPS} steps in total,
+and each tool result shows how many are left. A plan that is not submitted does nothing. An empty plan is allowed when no swap is worth the disruption.
 Rules:
 1. Propose only swaps that list_swaps returned, by their id. Use at most {MAX_PER_HOUR}, and use each aircraft once.
 2. Every swap costs crews and gates real work. Prefer fewer swaps when the predicted saving is similar.
@@ -167,7 +169,7 @@ class Agent:
             chat, results = self.new_chat(), None
             record["outcome"] = "step limit reached"
             while record["steps"] < self.max_steps and session.plan is None:
-                calls, tokens, cost = chat.send(results)
+                calls, tokens, cost = chat.send(results, record["steps"] == self.max_steps - 1)
                 record["steps"] += 1
                 record["tokens"] += tokens
                 record["cost"] = round(record["cost"] + cost, 6)
@@ -177,7 +179,7 @@ class Agent:
                 results = []
                 for c in calls:
                     record["calls"].append(c.name)
-                    results.append((c.name, session.call(c.name, c.args)))
+                    results.append((c.name, {**session.call(c.name, c.args), "steps_left": self.max_steps - record["steps"]}))
                     if session.plan is not None:
                         record["outcome"] = "plan submitted"
                         break
@@ -212,13 +214,28 @@ class GeminiChat:
             tools=[types.Tool(function_declarations=[types.FunctionDeclaration(
                 name=t["name"], description=t["description"], parameters_json_schema=t["parameters"]) for t in TOOLS])])
 
-    def send(self, results):
+    def ask(self, only=None, tries=5):
+        """Send one request. Wait and try again when the service is busy or slow, and stop on any other error."""
+        t = self.types
+        config = self.config.model_copy(update={"tool_config": t.ToolConfig(
+            function_calling_config=t.FunctionCallingConfig(mode="ANY", allowed_function_names=only))})
+        for attempt in range(tries):
+            self.ledger.check(self.model)
+            try:
+                return self.client.models.generate_content(model=self.model, contents=self.contents, config=config)
+            except Exception as error:      # the HTTP library differs between versions, so match by name
+                busy = getattr(error, "code", None) in (429, 500, 503, 504) or "Timeout" in type(error).__name__
+                if not busy or attempt == tries - 1:
+                    raise
+                time.sleep(5 * 2 ** attempt)
+
+    def send(self, results, last=False):
+        """`last` marks the final step, where the model may only submit."""
         t = self.types
         if results:
             self.contents.append(t.Content(role="user", parts=[
                 t.Part.from_function_response(name=n, response={"result": r}) for n, r in results]))
-        self.ledger.check(self.model)
-        reply = self.client.models.generate_content(model=self.model, contents=self.contents, config=self.config)
+        reply = self.ask(["submit_plan"] if last else None)
         if reply.candidates and reply.candidates[0].content:
             self.contents.append(reply.candidates[0].content)
         usage = reply.usage_metadata
@@ -244,5 +261,5 @@ def gemini_agent():
     from google import genai
 
     from .spend import Ledger
-    client, ledger = genai.Client(**gemini_settings(os.environ)), Ledger()
+    client, ledger = genai.Client(**gemini_settings(os.environ), http_options={"timeout": 90_000}), Ledger()
     return Agent(lambda: GeminiChat(client, os.environ["GEMINI_MODEL"], ledger))

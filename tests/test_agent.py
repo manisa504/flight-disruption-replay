@@ -19,7 +19,7 @@ def scripted(*steps):
         def __init__(self):
             self.left = list(steps)
 
-        def send(self, results):
+        def send(self, results, last=False):
             return (self.left.pop(0) if self.left else []), 10, 0.0
     return Agent(Chat)
 
@@ -114,6 +114,18 @@ def test_fr_07_a_person_decides_each_swap(day, answer, applied):
     assert any(x["applied"] for x in out["log"]) is applied
 
 
+def test_the_last_step_is_marked_and_steps_left_are_shown(day):
+    seen = []
+
+    class Chat:
+        def send(self, results, last=False):
+            seen.append((last, results and results[0][1]["steps_left"]))
+            return [Call("get_state", {})], 0, 0.0
+    Agent(Chat)(view_at(day, 720), PARAMS, {})
+    assert [x[0] for x in seen] == [False] * (MAX_STEPS - 1) + [True]
+    assert [x[1] for x in seen] == [None, *range(MAX_STEPS - 1, 0, -1)]
+
+
 def test_gemini_chat_sends_tool_results_back(day, tmp_path):
     pytest.importorskip("google.genai")
     from types import SimpleNamespace
@@ -141,3 +153,32 @@ def test_gemini_settings_prefer_the_key_and_name_what_is_missing():
     assert gemini_settings({"GEMINI_API_KEY": "k", "GEMINI_MODEL": "m", "GOOGLE_CLOUD_PROJECT": "p"}) == {"vertexai": False, "api_key": "k"}
     with pytest.raises(SystemExit, match="GOOGLE_CLOUD_LOCATION"):
         gemini_settings({"GEMINI_MODEL": "m", "GOOGLE_CLOUD_PROJECT": "p"})
+
+
+@pytest.mark.parametrize("name, code, tries", [("ReadTimeout", None, 2), ("ServerError", 503, 2), ("ClientError", 402, 1)])
+def test_only_busy_or_slow_requests_are_sent_again(monkeypatch, name, code, tries):
+    types = pytest.importorskip("google.genai.types")
+    from disruption_replay import agent
+    monkeypatch.setattr(agent.time, "sleep", lambda s: None)
+    error, seen = type(name, (Exception,), {"code": code}), []
+
+    class Client:
+        class models:
+            @staticmethod
+            def generate_content(**request):
+                seen.append(request)
+                if len(seen) == 1:
+                    raise error()
+                return "reply"
+
+    class Free:
+        def check(self, model):
+            pass
+    chat = agent.GeminiChat(Client, "m", Free())
+    if tries == 1:
+        with pytest.raises(error):
+            chat.ask()
+    else:
+        assert chat.ask(["submit_plan"]) == "reply"
+        assert seen[1]["config"].tool_config.function_calling_config.allowed_function_names == ["submit_plan"]
+    assert len(seen) == tries
