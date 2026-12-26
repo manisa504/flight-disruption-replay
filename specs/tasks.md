@@ -36,10 +36,10 @@ Pass when: All baselines run from one command with the same limits.
 Pass when: No invalid swap can enter the replay in the test suite.
 
 ## Gate 4: Held out test
-1. [ ] T401 Run no action, the simple rule and the optimizer once on the 20 days. The agent does not run, because the model budget is closed.
-2. [ ] T402 Report results for each day and overall, with confidence intervals.
-3. [ ] T403 Explain the three days where the optimizer did worst.
-4. [ ] T404 Keep the result even if the optimizer loses.
+1. [x] T401 Run no action, the simple rule and the optimizer once on the 20 days. The agent does not run, because the model budget is closed.
+2. [x] T402 Report results for each day and overall, with confidence intervals.
+3. [x] T403 Explain the three days where the optimizer did worst.
+4. [x] T404 Keep the result even if the optimizer loses.
 
 Pass when: The results table is committed with no changes after the run.
 

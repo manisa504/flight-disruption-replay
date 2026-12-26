@@ -1,0 +1,160 @@
+{
+  "days": 20,
+  "methods": {
+    "no_action": {
+      "delay_minutes": 1452526,
+      "saved_minutes": 0,
+      "saved_pct_of_all": 0.0,
+      "saved_pct_from_aircraft": 0.0,
+      "mean_daily_saved_pct": 0.0,
+      "daily_saved_pct_interval": [
+        0.0,
+        0.0
+      ],
+      "days_better": 0,
+      "days_worse": 0,
+      "late_15": 16400,
+      "swaps": 0,
+      "rejected": 0,
+      "ends_elsewhere": 0
+    },
+    "simple_rule": {
+      "delay_minutes": 1422160,
+      "saved_minutes": 30366,
+      "saved_pct_of_all": 2.09,
+      "saved_pct_from_aircraft": 7.04,
+      "mean_daily_saved_pct": 2.42,
+      "daily_saved_pct_interval": [
+        1.76,
+        3.05
+      ],
+      "days_better": 19,
+      "days_worse": 1,
+      "late_15": 16200,
+      "swaps": 805,
+      "rejected": 131,
+      "ends_elsewhere": 1245
+    },
+    "optimizer": {
+      "delay_minutes": 1416871,
+      "saved_minutes": 35655,
+      "saved_pct_of_all": 2.45,
+      "saved_pct_from_aircraft": 8.26,
+      "mean_daily_saved_pct": 2.75,
+      "daily_saved_pct_interval": [
+        2.05,
+        3.42
+      ],
+      "days_better": 20,
+      "days_worse": 0,
+      "late_15": 16182,
+      "swaps": 848,
+      "rejected": 140,
+      "ends_elsewhere": 1309
+    },
+    "perfect_foresight": {
+      "delay_minutes": 1379033,
+      "saved_minutes": 73493,
+      "saved_pct_of_all": 5.06,
+      "saved_pct_from_aircraft": 17.03,
+      "mean_daily_saved_pct": 4.86,
+      "daily_saved_pct_interval": [
+        4.08,
+        5.65
+      ],
+      "days_better": 20,
+      "days_worse": 0,
+      "late_15": 16157,
+      "swaps": 751,
+      "rejected": 0,
+      "ends_elsewhere": 1208
+    }
+  },
+  "optimizer_minus_simple_rule": {
+    "minutes": 5289,
+    "mean_daily_pct": 0.32,
+    "interval": [
+      0.05,
+      0.62
+    ],
+    "days_optimizer_better": 14,
+    "days": 20
+  },
+  "worst_optimizer_days": [
+    {
+      "day": "2026-06-14",
+      "saved_pct": 0.39
+    },
+    {
+      "day": "2026-06-18",
+      "saved_pct": 0.42
+    },
+    {
+      "day": "2026-09-19",
+      "saved_pct": 0.6
+    }
+  ],
+  "not_applied": {
+    "no_action": {},
+    "simple_rule": {
+      "aircraft is not at the airport": 131
+    },
+    "optimizer": {
+      "aircraft is not at the airport": 140
+    },
+    "perfect_foresight": {}
+  },
+  "same_night_airport": {
+    "no_action": {
+      "delay_minutes": 1452526,
+      "saved_minutes": 0,
+      "saved_pct_of_all": 0.0,
+      "saved_pct_from_aircraft": 0.0,
+      "mean_daily_saved_pct": 0.0,
+      "daily_saved_pct_interval": [
+        0.0,
+        0.0
+      ],
+      "days_better": 0,
+      "days_worse": 0,
+      "late_15": 16400,
+      "swaps": 0,
+      "rejected": 0,
+      "ends_elsewhere": 0
+    },
+    "simple_rule": {
+      "delay_minutes": 1448539,
+      "saved_minutes": 3987,
+      "saved_pct_of_all": 0.27,
+      "saved_pct_from_aircraft": 0.92,
+      "mean_daily_saved_pct": 0.32,
+      "daily_saved_pct_interval": [
+        0.14,
+        0.53
+      ],
+      "days_better": 16,
+      "days_worse": 2,
+      "late_15": 16376,
+      "swaps": 160,
+      "rejected": 55,
+      "ends_elsewhere": 45
+    },
+    "optimizer": {
+      "delay_minutes": 1446961,
+      "saved_minutes": 5565,
+      "saved_pct_of_all": 0.38,
+      "saved_pct_from_aircraft": 1.29,
+      "mean_daily_saved_pct": 0.45,
+      "daily_saved_pct_interval": [
+        0.26,
+        0.64
+      ],
+      "days_better": 18,
+      "days_worse": 1,
+      "late_15": 16369,
+      "swaps": 250,
+      "rejected": 78,
+      "ends_elsewhere": 62
+    }
+  }
+}
