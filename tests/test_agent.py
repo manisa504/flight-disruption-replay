@@ -134,3 +134,10 @@ def test_gemini_chat_sends_tool_results_back(day, tmp_path):
     agent(view_at(day, 720), PARAMS, {})
     assert agent.records[0]["outcome"] == "plan submitted" and [n for n, _ in sent] == [1, 3]
     assert len(sent[0][1].tools[0].function_declarations) == 4
+
+
+def test_gemini_settings_prefer_the_key_and_name_what_is_missing():
+    from disruption_replay.agent import gemini_settings
+    assert gemini_settings({"GEMINI_API_KEY": "k", "GEMINI_MODEL": "m", "GOOGLE_CLOUD_PROJECT": "p"}) == {"vertexai": False, "api_key": "k"}
+    with pytest.raises(SystemExit, match="GOOGLE_CLOUD_LOCATION"):
+        gemini_settings({"GEMINI_MODEL": "m", "GOOGLE_CLOUD_PROJECT": "p"})

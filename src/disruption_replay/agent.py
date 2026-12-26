@@ -200,7 +200,7 @@ def stored_planner(path):
 
 
 class GeminiChat:
-    """One Gemini chat on Vertex AI. It uses the signed in Google account and no API key."""
+    """One Gemini chat. The spending limit is checked before every request."""
 
     def __init__(self, client, model, ledger):
         from google.genai import types
@@ -228,13 +228,21 @@ class GeminiChat:
         return [Call(c.name, dict(c.args or {})) for c in reply.function_calls or []], read + written, cost
 
 
+def gemini_settings(env):
+    """Use a Gemini API key when one is set. Otherwise use the signed in Google Cloud account."""
+    key = env.get("GEMINI_API_KEY")
+    needed = ["GEMINI_MODEL"] + ([] if key else ["GOOGLE_CLOUD_PROJECT", "GOOGLE_CLOUD_LOCATION"])
+    missing = [k for k in needed if not env.get(k)]
+    if missing:
+        raise SystemExit(f"Set {', '.join(missing)} in .env first.")
+    if key:
+        return {"vertexai": False, "api_key": key}
+    return {"vertexai": True, "project": env["GOOGLE_CLOUD_PROJECT"], "location": env["GOOGLE_CLOUD_LOCATION"]}
+
+
 def gemini_agent():
     from google import genai
 
     from .spend import Ledger
-    missing = [k for k in ("GOOGLE_CLOUD_PROJECT", "GOOGLE_CLOUD_LOCATION", "GEMINI_MODEL") if not os.getenv(k)]
-    if missing:
-        raise SystemExit(f"Set {', '.join(missing)} in .env first.")
-    client = genai.Client(vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"])
-    ledger = Ledger()
+    client, ledger = genai.Client(**gemini_settings(os.environ)), Ledger()
     return Agent(lambda: GeminiChat(client, os.environ["GEMINI_MODEL"], ledger))
