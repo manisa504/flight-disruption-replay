@@ -1,7 +1,7 @@
 # Public demo: Disruption Replay
 
 ## What the visitor does
-A map and timeline of one replayed day. The visitor moves the clock, watches delays spread from flight to flight, and turns three proposed swaps on or off. The total delay updates for each choice, next to the no action result.
+A map and timeline of one replayed day. The visitor moves the clock, watches delays spread from flight to flight, and turns three proposed swaps on or off. The total delay updates for each choice, next to the no action result. A second view shows a saved weather outlook with its date.
 
 ## Data
 A small slice of federal BTS records for one carrier and one day, with stored simulator results.

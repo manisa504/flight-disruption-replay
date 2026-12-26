@@ -15,7 +15,7 @@ Before writing any code:
 3. After I approve, update specs/spec.md and mark it approved with today's date.
 
 Then start Gate 0: Data audit.
-1. Load three months into BigQuery with partitions and a query cost cap.
+1. Load the flight months into DuckDB on a local computer.
 2. Report missing tail numbers, above all on cancelled flights.
 3. Rebuild each aircraft's daily chain of flights and report broken chains.
 4. Choose one carrier and up to three hub airports.
@@ -92,28 +92,44 @@ Write the tests first. This gate passes when: The four way table is committed wi
 Write reports/gate4.md and reports/gate4.json. Include what failed. Show me the results and stop.
 ```
 
-## Gate 5: Google Cloud deployment
+## Gate 5: Live weather outlook
 
 ```text
-GO for Gate 5: Google Cloud deployment.
+GO for Gate 5: Live weather outlook.
 
 Read CLAUDE.md, specs/spec.md and the Gate 5 section of specs/tasks.md again. Then complete these tasks in order:
-1. Write Terraform with a separate service account for each service.
+1. Build a small model that estimates the share of departures more than 15 minutes late from the forecast, hub, hour and scheduled traffic.
+2. Train and test it on separate dates with day ahead forecasts, not observed weather.
+3. Connect the Open-Meteo API with caching, a timeout and a clear failure state.
+4. Compare the outlook with the average rate and with the thunderstorm rule.
+
+Write the tests first. This gate passes when: The accuracy comparison is committed and the failure test passes.
+
+Write reports/gate5.md and reports/gate5.json. Include what failed. Show me the results and stop.
+```
+
+## Gate 6: Google Cloud deployment
+
+```text
+GO for Gate 6: Google Cloud deployment.
+
+Read CLAUDE.md, specs/spec.md and the Gate 6 section of specs/tasks.md again. Then complete these tasks in order:
+1. Write Terraform with a separate service account for each service, and load BigQuery with partitions and a query cost cap.
 2. Add Identity Aware Proxy, logging and a budget alert.
 3. Run live checks and save the evidence.
 4. Provide one teardown command and run it after capture.
 
 Write the tests first. This gate passes when: Live checks pass, evidence is saved, and teardown is confirmed.
 
-Write reports/gate5.md and reports/gate5.json. Include what failed. Show me the results and stop.
+Write reports/gate6.md and reports/gate6.json. Include what failed. Show me the results and stop.
 ```
 
-## Gate 6: Public demo on Vercel
+## Gate 7: Public demo on Vercel
 
 ```text
-GO for Gate 6: Public demo on Vercel.
+GO for Gate 7: Public demo on Vercel.
 
-Read CLAUDE.md, specs/spec.md and the Gate 6 section of specs/tasks.md again. Then complete these tasks in order:
+Read CLAUDE.md, specs/spec.md and the Gate 7 section of specs/tasks.md again. Then complete these tasks in order:
 1. Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
 2. Use stored results only. The demo makes no cloud or model calls and holds no secrets.
 3. Test it at phone width and by keyboard.
@@ -122,15 +138,15 @@ Read CLAUDE.md, specs/spec.md and the Gate 6 section of specs/tasks.md again. Th
 
 Write the tests first. This gate passes when: The Vercel URL opens in a private window with no login and no console errors.
 
-Write reports/gate6.md and reports/gate6.json. Include what failed. Show me the results and stop.
+Write reports/gate7.md and reports/gate7.json. Include what failed. Show me the results and stop.
 ```
 
-## Gate 7: GitHub Pages story
+## Gate 8: GitHub Pages story
 
 ```text
-GO for Gate 7: GitHub Pages story.
+GO for Gate 8: GitHub Pages story.
 
-Read CLAUDE.md, specs/spec.md and the Gate 7 section of specs/tasks.md again. Then complete these tasks in order:
+Read CLAUDE.md, specs/spec.md and the Gate 8 section of specs/tasks.md again. Then complete these tasks in order:
 1. Replace the starter in site with the project story from specs/showcase.md.
 2. Lead with the user's problem, then the main result, then the three diagrams.
 3. Link to the Vercel demo and the repository.
@@ -138,22 +154,22 @@ Read CLAUDE.md, specs/spec.md and the Gate 7 section of specs/tasks.md again. Th
 
 Write the tests first. This gate passes when: The Pages URL opens in a private window and every link works.
 
-Write reports/gate7.md and reports/gate7.json. Include what failed. Show me the results and stop.
+Write reports/gate8.md and reports/gate8.json. Include what failed. Show me the results and stop.
 ```
 
-## Gate 8: One minute video
+## Gate 9: Two minute film
 
 ```text
-GO for Gate 8: One minute video.
+GO for Gate 9: Two minute film.
 
-Read CLAUDE.md, specs/spec.md and the Gate 8 section of specs/tasks.md again. Then complete these tasks in order:
-1. Copy measured results into reports/facts.json with a source file for each.
-2. Run the installed brag skill with video/BRAG_BRIEF.md.
-3. Run video/narrate.py to make the ElevenLabs voice and captions.
-4. Check that the video runs 55 to 62 seconds and view five frames.
+Read CLAUDE.md, specs/spec.md and the Gate 9 section of specs/tasks.md again. Then complete these tasks in order:
+1. Animate the problem in the first minute and the solution in the second minute with Blender.
+2. Keep the first version generic, with no measured result. A visible line says that the comparison shot is an illustration.
+3. Update video/script.json to match the approved storyboard, then run video/narrate.py for the voice and captions.
+4. Check that the film runs 115 to 125 seconds and view ten frames.
 5. Embed the MP4 on the Pages site.
 
-Write the tests first. This gate passes when: Every number in the video matches reports/facts.json, and captions are readable.
+Write the tests first. This gate passes when: The film contains no unmeasured number, and captions are readable.
 
-Write reports/gate8.md and reports/gate8.json. Include what failed. Show me the results and stop.
+Write reports/gate9.md and reports/gate9.json. Include what failed. Show me the results and stop.
 ```

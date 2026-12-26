@@ -1,0 +1,72 @@
+{
+  "bts/2026_6.zip": {
+    "sha256": "acd9d03e223e079e54b77065015f0ce9b6de92f1f46148048600cc9813a47a6e",
+    "bytes": 31606062,
+    "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_6.zip"
+  },
+  "bts/2026_7.zip": {
+    "sha256": "61d657eb17f5b6f800ed2f05262a2223c5edf66fe7d9cfb3598c6664a34ed0b6",
+    "bytes": 33075361,
+    "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_7.zip"
+  },
+  "bts/2026_8.zip": {
+    "sha256": "203509350f574f81728ca51175a17360d0413aa990512f8e0c8f1342f5baf23a",
+    "bytes": 32030583,
+    "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_8.zip"
+  },
+  "bts/2026_9.zip": {
+    "sha256": "df860a15cf6fa004db86f9449bd17650492b10f0e3854a55acfcb517186f87b0",
+    "bytes": 28110802,
+    "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9.zip"
+  },
+  "faa/registry.zip": {
+    "sha256": "732c1af6c1c6415c826aba56d9b1182179e333da3ce2a01b7db32459fd83c8c3",
+    "bytes": 73346119,
+    "url": "https://registry.faa.gov/database/ReleasableAircraft.zip"
+  },
+  "metar/ATL.csv": {
+    "sha256": "f8bfa90d9ff71cca8b9056c0bd21b9b30ab9af32fa88c1445bac5ef093ea0424",
+    "bytes": 447965,
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=ATL&data=wxcodes&data=vsby&data=gust&data=metar&year1=2026&month1=5&day1=31&year2=2026&month2=10&day2=2&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+  },
+  "taf/ATL.csv": {
+    "sha256": "ef5521c088ded8ed6a226ac2179c0159543c8543655aa40ad5f56767ef531a12",
+    "bytes": 1392339,
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/taf.py?station=KATL&sts=2026-05-31T00%3A00Z&ets=2026-10-02T00%3A00Z&fmt=csv"
+  },
+  "openmeteo/ATL.json": {
+    "sha256": "07ee5414ae066e6ebb6b2d49cdceb54f02de3d42cbc96cf79b87ff03dfc4c247",
+    "bytes": 125920,
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.6367&longitude=-84.4281&timezone=GMT&start_date=2026-05-31&end_date=2026-10-02&hourly=weather_code_previous_day1%2Cprecipitation_previous_day1%2Ccape_previous_day1%2Cwind_gusts_10m_previous_day1%2Ccloud_cover_low_previous_day1"
+  },
+  "metar/MSP.csv": {
+    "sha256": "556bfe72728bbafbaacb2e6003d4712d2595e7caf5a12a52a50e5de7388958cf",
+    "bytes": 413181,
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=MSP&data=wxcodes&data=vsby&data=gust&data=metar&year1=2026&month1=5&day1=31&year2=2026&month2=10&day2=2&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+  },
+  "taf/MSP.csv": {
+    "sha256": "d48efbaef2c1b6c18a61621dacbadbbffa107ececf6172ba0f86837ecf6d5de4",
+    "bytes": 812084,
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/taf.py?station=KMSP&sts=2026-05-31T00%3A00Z&ets=2026-10-02T00%3A00Z&fmt=csv"
+  },
+  "openmeteo/MSP.json": {
+    "sha256": "9f1e9f35847a653ccc9190fe932e1661732bd5d97b505f6999496a334e8ad57b",
+    "bytes": 123431,
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=44.882&longitude=-93.2218&timezone=GMT&start_date=2026-05-31&end_date=2026-10-02&hourly=weather_code_previous_day1%2Cprecipitation_previous_day1%2Ccape_previous_day1%2Cwind_gusts_10m_previous_day1%2Ccloud_cover_low_previous_day1"
+  },
+  "metar/DTW.csv": {
+    "sha256": "175b67df6e88e594a7842976d9caadde10c517b68a0e7daed0b80e029d0314bc",
+    "bytes": 403698,
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=DTW&data=wxcodes&data=vsby&data=gust&data=metar&year1=2026&month1=5&day1=31&year2=2026&month2=10&day2=2&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+  },
+  "taf/DTW.csv": {
+    "sha256": "c4ddda8a32228ccb069c72f51e94816a9154dd2ae8a6a89a55c03afb6c0d4316",
+    "bytes": 916112,
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/taf.py?station=KDTW&sts=2026-05-31T00%3A00Z&ets=2026-10-02T00%3A00Z&fmt=csv"
+  },
+  "openmeteo/DTW.json": {
+    "sha256": "c4bf033ae50e21e1f8ec5ab4fee9d34b26bfa7ef1ff1f6784a78bed3407ec208",
+    "bytes": 123361,
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.2124&longitude=-83.3534&timezone=GMT&start_date=2026-05-31&end_date=2026-10-02&hourly=weather_code_previous_day1%2Cprecipitation_previous_day1%2Ccape_previous_day1%2Cwind_gusts_10m_previous_day1%2Ccloud_cover_low_previous_day1"
+  }
+}

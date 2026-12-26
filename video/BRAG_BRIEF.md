@@ -1,5 +1,7 @@
 # Brief for the brag skill: Disruption Replay
 
+Note from 2026-12-26: the first video is now a generic two minute Blender film. Gate 9 in specs/tasks.md replaces the length and picture rules below. The rules on logos, voice, captions and invented numbers still apply.
+
 Use the installed brag skill with this brief. If the skill is not installed, follow this brief directly with Playwright and ffmpeg.
 
 1. Length: 55 to 62 seconds, 1920 by 1080, 30 frames per second, MP4 with H.264 and AAC.

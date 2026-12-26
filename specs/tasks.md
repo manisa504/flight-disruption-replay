@@ -3,11 +3,11 @@
 Each gate ends with a report and a stop. Manisha answers GO or explains what to fix.
 
 ## Gate 0: Data audit
-1. [ ] T001 Load three months into BigQuery with partitions and a query cost cap.
-2. [ ] T002 Report missing tail numbers, above all on cancelled flights.
-3. [ ] T003 Rebuild each aircraft's daily chain of flights and report broken chains.
-4. [ ] T004 Choose one carrier and up to three hub airports.
-5. [ ] T005 Write the rule that selects storm days.
+1. [x] T001 Load the flight months into DuckDB on a local computer.
+2. [x] T002 Report missing tail numbers, above all on cancelled flights.
+3. [x] T003 Rebuild each aircraft's daily chain of flights and report broken chains.
+4. [x] T004 Choose one carrier and up to three hub airports.
+5. [x] T005 Write the rule that selects storm days.
 
 Pass when: The share of usable aircraft chains is known and accepted.
 
@@ -43,37 +43,44 @@ Pass when: No invalid swap can enter the replay in the test suite.
 
 Pass when: The four way table is committed with no changes after the run.
 
-## Gate 5: Google Cloud deployment
-1. [ ] T501 Write Terraform with a separate service account for each service.
-2. [ ] T502 Add Identity Aware Proxy, logging and a budget alert.
-3. [ ] T503 Run live checks and save the evidence.
-4. [ ] T504 Provide one teardown command and run it after capture.
+## Gate 5: Live weather outlook
+1. [ ] T501 Build a small model that estimates the share of departures more than 15 minutes late from the forecast, hub, hour and scheduled traffic.
+2. [ ] T502 Train and test it on separate dates with day ahead forecasts, not observed weather.
+3. [ ] T503 Connect the Open-Meteo API with caching, a timeout and a clear failure state.
+4. [ ] T504 Compare the outlook with the average rate and with the thunderstorm rule.
+
+Pass when: The accuracy comparison is committed and the failure test passes.
+
+## Gate 6: Google Cloud deployment
+1. [ ] T601 Write Terraform with a separate service account for each service, and load BigQuery with partitions and a query cost cap.
+2. [ ] T602 Add Identity Aware Proxy, logging and a budget alert.
+3. [ ] T603 Run live checks and save the evidence.
+4. [ ] T604 Provide one teardown command and run it after capture.
 
 Pass when: Live checks pass, evidence is saved, and teardown is confirmed.
 
-## Gate 6: Public demo on Vercel
-1. [ ] T601 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
-2. [ ] T602 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
-3. [ ] T603 Test it at phone width and by keyboard.
-4. [ ] T604 Ask Manisha before running the production deploy.
-5. [ ] T605 Record the live URL in README.md.
+## Gate 7: Public demo on Vercel
+1. [ ] T701 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
+2. [ ] T702 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
+3. [ ] T703 Test it at phone width and by keyboard.
+4. [ ] T704 Ask Manisha before running the production deploy.
+5. [ ] T705 Record the live URL in README.md.
 
 Pass when: The Vercel URL opens in a private window with no login and no console errors.
 
-## Gate 7: GitHub Pages story
-1. [ ] T701 Replace the starter in site with the project story from specs/showcase.md.
-2. [ ] T702 Lead with the user's problem, then the main result, then the three diagrams.
-3. [ ] T703 Link to the Vercel demo and the repository.
-4. [ ] T704 Publish through .github/workflows/pages.yml.
+## Gate 8: GitHub Pages story
+1. [ ] T801 Replace the starter in site with the project story from specs/showcase.md.
+2. [ ] T802 Lead with the user's problem, then the main result, then the three diagrams.
+3. [ ] T803 Link to the Vercel demo and the repository.
+4. [ ] T804 Publish through .github/workflows/pages.yml.
 
 Pass when: The Pages URL opens in a private window and every link works.
 
-## Gate 8: One minute video
-1. [ ] T801 Copy measured results into reports/facts.json with a source file for each.
-2. [ ] T802 Run the installed brag skill with video/BRAG_BRIEF.md.
-3. [ ] T803 Run video/narrate.py to make the ElevenLabs voice and captions.
-4. [ ] T804 Check that the video runs 55 to 62 seconds and view five frames.
-5. [ ] T805 Embed the MP4 on the Pages site.
+## Gate 9: Two minute film
+1. [ ] T901 Animate the problem in the first minute and the solution in the second minute with Blender.
+2. [ ] T902 Keep the first version generic, with no measured result. A visible line says that the comparison shot is an illustration.
+3. [ ] T903 Update video/script.json to match the approved storyboard, then run video/narrate.py for the voice and captions.
+4. [ ] T904 Check that the film runs 115 to 125 seconds and view ten frames.
+5. [ ] T905 Embed the MP4 on the Pages site.
 
-Pass when: Every number in the video matches reports/facts.json, and captions are readable.
-
+Pass when: The film contains no unmeasured number, and captions are readable.

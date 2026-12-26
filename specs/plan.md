@@ -3,6 +3,12 @@
 ## Services
 Cloud Storage, Cloud Run services and jobs, BigQuery, Vertex AI with Gemini, Firestore, Identity Aware Proxy, Artifact Registry, Cloud Logging, Terraform.
 
+## Local work
+Gates 0 to 2 run in DuckDB and need no cloud account. The Google Cloud gate loads the same tables into BigQuery with date partitions and a query cost cap.
+
+## Weather outlook
+The live outlook reads the Open-Meteo forecast API. It uses caching, a timeout and a clear failure state. The public Vercel demo shows a saved outlook with its date.
+
 ## Code layout
 1. src/disruption_replay holds the Python package.
 2. infra holds the Terraform code.
@@ -11,7 +17,7 @@ Cloud Storage, Cloud Run services and jobs, BigQuery, Vertex AI with Gemini, Fir
 5. site holds the GitHub Pages story.
 6. video holds the brief, script and narration code.
 
-## Decisions to confirm at Gate 0
+## Decisions to confirm before Gate 3
 1. Record the cloud region and the model names that the account can use. Check them in the account, because names change.
 2. Record a monthly budget limit chosen by Manisha.
 3. Record the smallest service tier that passes the live checks.

@@ -1,1 +1,1 @@
-The Terraform code goes here at Gate 5. Create the budget alert first.
+The Terraform code goes here at Gate 6. Create the budget alert first.

@@ -1,0 +1,867 @@
+{
+  "months": [
+    {
+      "file": "2026_6",
+      "source_rows": 607577,
+      "loaded_rows": 607577
+    },
+    {
+      "file": "2026_7",
+      "source_rows": 631970,
+      "loaded_rows": 631970
+    },
+    {
+      "file": "2026_8",
+      "source_rows": 608389,
+      "loaded_rows": 608389
+    },
+    {
+      "file": "2026_9",
+      "source_rows": 570266,
+      "loaded_rows": 570266
+    }
+  ],
+  "carrier": "DL",
+  "hubs": [
+    "ATL",
+    "MSP",
+    "DTW"
+  ],
+  "fleet": [
+    {
+      "model_group": "Boeing 737-900ER",
+      "tails": 163
+    },
+    {
+      "model_group": "Airbus A321ceo",
+      "tails": 127
+    },
+    {
+      "model_group": "Airbus A321neo",
+      "tails": 102
+    },
+    {
+      "model_group": "Boeing 717-200",
+      "tails": 80
+    },
+    {
+      "model_group": "Boeing 737-800",
+      "tails": 77
+    },
+    {
+      "model_group": "Boeing 757-200",
+      "tails": 63
+    },
+    {
+      "model_group": "Airbus A319ceo",
+      "tails": 57
+    },
+    {
+      "model_group": "Airbus A220-300",
+      "tails": 46
+    },
+    {
+      "model_group": "Airbus A220-100",
+      "tails": 45
+    },
+    {
+      "model_group": "Airbus A320ceo",
+      "tails": 44
+    },
+    {
+      "model_group": "Airbus A330-900",
+      "tails": 36
+    },
+    {
+      "model_group": "Boeing 767-300",
+      "tails": 36
+    },
+    {
+      "model_group": "Airbus A350-900",
+      "tails": 32
+    },
+    {
+      "model_group": "Airbus A330-300",
+      "tails": 31
+    },
+    {
+      "model_group": "Boeing 767-400",
+      "tails": 21
+    },
+    {
+      "model_group": "Boeing 757-300",
+      "tails": 16
+    },
+    {
+      "model_group": "Airbus A330-200",
+      "tails": 7
+    }
+  ],
+  "time_check": {
+    "flights": 2418202,
+    "no_time_zone": 0,
+    "arrival_clock_match": 0.99998
+  },
+  "missing_tail": [
+    {
+      "cancelled": false,
+      "flights": 2375476,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "cancelled": true,
+      "flights": 42726,
+      "missing": 4836,
+      "missing_pct": 11.32
+    }
+  ],
+  "registry": {
+    "tails": 5931,
+    "matched": 5930,
+    "from_cancelled_registry": 3
+  },
+  "carriers": [
+    {
+      "carrier": "WN",
+      "flights": 472899,
+      "cancelled_pct": 0.75,
+      "missing_tail": 43,
+      "typed_pct": 100.0,
+      "chains": 91294,
+      "usable_pct": 95.46,
+      "airport_break_pct": 2.24,
+      "time_break_pct": 0.01,
+      "diverted_pct": 2.29,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 5.14,
+      "top_hubs": [
+        {
+          "hub": "DEN",
+          "departures": 31154
+        },
+        {
+          "hub": "LAS",
+          "departures": 28704
+        },
+        {
+          "hub": "MDW",
+          "departures": 26463
+        }
+      ]
+    },
+    {
+      "carrier": "DL",
+      "flights": 361043,
+      "cancelled_pct": 1.29,
+      "missing_tail": 12,
+      "typed_pct": 100.0,
+      "chains": 94806,
+      "usable_pct": 98.25,
+      "airport_break_pct": 0.11,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.64,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 3.76,
+      "top_hubs": [
+        {
+          "hub": "ATL",
+          "departures": 83317
+        },
+        {
+          "hub": "MSP",
+          "departures": 24095
+        },
+        {
+          "hub": "DTW",
+          "departures": 20818
+        }
+      ]
+    },
+    {
+      "carrier": "AA",
+      "flights": 340686,
+      "cancelled_pct": 1.76,
+      "missing_tail": 0,
+      "typed_pct": 100.0,
+      "chains": 97499,
+      "usable_pct": 96.93,
+      "airport_break_pct": 1.24,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.83,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 3.43,
+      "top_hubs": [
+        {
+          "hub": "DFW",
+          "departures": 56631
+        },
+        {
+          "hub": "CLT",
+          "departures": 37150
+        },
+        {
+          "hub": "ORD",
+          "departures": 24364
+        }
+      ]
+    },
+    {
+      "carrier": "OO",
+      "flights": 297341,
+      "cancelled_pct": 1.17,
+      "missing_tail": 0,
+      "typed_pct": 100.0,
+      "chains": 58294,
+      "usable_pct": 96.29,
+      "airport_break_pct": 1.77,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.93,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 5.04,
+      "top_hubs": [
+        {
+          "hub": "ORD",
+          "departures": 29370
+        },
+        {
+          "hub": "DEN",
+          "departures": 26169
+        },
+        {
+          "hub": "LAX",
+          "departures": 13760
+        }
+      ]
+    },
+    {
+      "carrier": "UA",
+      "flights": 292841,
+      "cancelled_pct": 1.09,
+      "missing_tail": 2840,
+      "typed_pct": 100.0,
+      "chains": 94761,
+      "usable_pct": 96.82,
+      "airport_break_pct": 1.49,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.69,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 3.06,
+      "top_hubs": [
+        {
+          "hub": "ORD",
+          "departures": 38856
+        },
+        {
+          "hub": "DEN",
+          "departures": 38776
+        },
+        {
+          "hub": "IAH",
+          "departures": 23754
+        }
+      ]
+    },
+    {
+      "carrier": "YX",
+      "flights": 123736,
+      "cancelled_pct": 5.67,
+      "missing_tail": 4,
+      "typed_pct": 100.0,
+      "chains": 24633,
+      "usable_pct": 93.0,
+      "airport_break_pct": 5.13,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.86,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 4.74,
+      "top_hubs": [
+        {
+          "hub": "LGA",
+          "departures": 18582
+        },
+        {
+          "hub": "BOS",
+          "departures": 12735
+        },
+        {
+          "hub": "ORD",
+          "departures": 10194
+        }
+      ]
+    },
+    {
+      "carrier": "AS",
+      "flights": 122263,
+      "cancelled_pct": 1.1,
+      "missing_tail": 0,
+      "typed_pct": 100.0,
+      "chains": 34106,
+      "usable_pct": 98.64,
+      "airport_break_pct": 0.54,
+      "time_break_pct": 0.0,
+      "diverted_pct": 0.82,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 3.55,
+      "top_hubs": [
+        {
+          "hub": "SEA",
+          "departures": 28971
+        },
+        {
+          "hub": "HNL",
+          "departures": 11246
+        },
+        {
+          "hub": "PDX",
+          "departures": 9552
+        }
+      ]
+    },
+    {
+      "carrier": "MQ",
+      "flights": 116298,
+      "cancelled_pct": 1.76,
+      "missing_tail": 0,
+      "typed_pct": 100.0,
+      "chains": 21306,
+      "usable_pct": 97.79,
+      "airport_break_pct": 0.79,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.42,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 5.36,
+      "top_hubs": [
+        {
+          "hub": "DFW",
+          "departures": 25788
+        },
+        {
+          "hub": "ORD",
+          "departures": 19112
+        },
+        {
+          "hub": "MIA",
+          "departures": 4592
+        }
+      ]
+    },
+    {
+      "carrier": "B6",
+      "flights": 86831,
+      "cancelled_pct": 5.14,
+      "missing_tail": 0,
+      "typed_pct": 100.0,
+      "chains": 26941,
+      "usable_pct": 96.27,
+      "airport_break_pct": 2.12,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.61,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 3.06,
+      "top_hubs": [
+        {
+          "hub": "JFK",
+          "departures": 12916
+        },
+        {
+          "hub": "BOS",
+          "departures": 12761
+        },
+        {
+          "hub": "FLL",
+          "departures": 10406
+        }
+      ]
+    },
+    {
+      "carrier": "OH",
+      "flights": 83240,
+      "cancelled_pct": 6.02,
+      "missing_tail": 146,
+      "typed_pct": 100.0,
+      "chains": 15578,
+      "usable_pct": 95.25,
+      "airport_break_pct": 2.71,
+      "time_break_pct": 0.0,
+      "diverted_pct": 2.04,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 5.02,
+      "top_hubs": [
+        {
+          "hub": "DCA",
+          "departures": 14072
+        },
+        {
+          "hub": "CLT",
+          "departures": 13713
+        },
+        {
+          "hub": "PHL",
+          "departures": 7778
+        }
+      ]
+    },
+    {
+      "carrier": "F9",
+      "flights": 78006,
+      "cancelled_pct": 2.33,
+      "missing_tail": 1669,
+      "typed_pct": 99.8,
+      "chains": 17920,
+      "usable_pct": 97.73,
+      "airport_break_pct": 0.88,
+      "time_break_pct": 0.01,
+      "diverted_pct": 1.38,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 4.25,
+      "top_hubs": [
+        {
+          "hub": "DEN",
+          "departures": 8210
+        },
+        {
+          "hub": "ATL",
+          "departures": 7677
+        },
+        {
+          "hub": "MCO",
+          "departures": 7398
+        }
+      ]
+    },
+    {
+      "carrier": "G4",
+      "flights": 43018,
+      "cancelled_pct": 0.43,
+      "missing_tail": 122,
+      "typed_pct": 100.0,
+      "chains": 10323,
+      "usable_pct": 97.74,
+      "airport_break_pct": 0.67,
+      "time_break_pct": 0.0,
+      "diverted_pct": 1.59,
+      "missing_time_pct": 0.0,
+      "flights_per_chain": 4.15,
+      "top_hubs": [
+        {
+          "hub": "SFB",
+          "departures": 3382
+        },
+        {
+          "hub": "PIE",
+          "departures": 3062
+        },
+        {
+          "hub": "LAS",
+          "departures": 2273
+        }
+      ]
+    }
+  ],
+  "chain_status": [
+    {
+      "status": "clean",
+      "chains": 568443
+    },
+    {
+      "status": "diverted",
+      "chains": 10362
+    },
+    {
+      "status": "airport break",
+      "chains": 8637
+    },
+    {
+      "status": "time break",
+      "chains": 18
+    },
+    {
+      "status": "missing time",
+      "chains": 1
+    }
+  ],
+  "chosen_chains": {
+    "chains": 94806,
+    "usable": 93151,
+    "flown": 356389,
+    "flown_in_usable": 350432
+  },
+  "chains_by_day_type": [
+    {
+      "day_type": "normal",
+      "chains": 25600,
+      "usable_pct": 98.8
+    },
+    {
+      "day_type": "other",
+      "chains": 42732,
+      "usable_pct": 98.62
+    },
+    {
+      "day_type": "storm",
+      "chains": 26474,
+      "usable_pct": 97.13
+    }
+  ],
+  "weather": [
+    {
+      "hub": "ATL",
+      "observed_hours": 2928,
+      "expected_hours": 2928,
+      "forecasts_issued": 1550,
+      "longest_forecast_gap_hours": 4.6,
+      "day_ahead_hours": 2928
+    },
+    {
+      "hub": "DTW",
+      "observed_hours": 2927,
+      "expected_hours": 2928,
+      "forecasts_issued": 1082,
+      "longest_forecast_gap_hours": 6.5,
+      "day_ahead_hours": 2928
+    },
+    {
+      "hub": "MSP",
+      "observed_hours": 2928,
+      "expected_hours": 2928,
+      "forecasts_issued": 1059,
+      "longest_forecast_gap_hours": 6.6,
+      "day_ahead_hours": 2928
+    }
+  ],
+  "days": {
+    "storm": 34,
+    "normal": 33,
+    "other": 55,
+    "normal_days": [
+      "2026-06-01",
+      "2026-06-02",
+      "2026-06-03",
+      "2026-06-06",
+      "2026-06-25",
+      "2026-06-26",
+      "2026-06-27",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-23",
+      "2026-07-28",
+      "2026-07-29",
+      "2026-07-30",
+      "2026-08-02",
+      "2026-08-09",
+      "2026-08-16",
+      "2026-08-17",
+      "2026-08-18",
+      "2026-08-19",
+      "2026-08-20",
+      "2026-08-23",
+      "2026-08-24",
+      "2026-08-25",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-06",
+      "2026-09-08",
+      "2026-09-10",
+      "2026-09-16",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-27"
+    ],
+    "proposed_development": [
+      "2026-06-23",
+      "2026-06-28",
+      "2026-07-05",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-17",
+      "2026-08-05",
+      "2026-08-14",
+      "2026-09-11"
+    ],
+    "proposed_held_out": [
+      "2026-06-04",
+      "2026-06-14",
+      "2026-06-18",
+      "2026-06-19",
+      "2026-07-01",
+      "2026-07-03",
+      "2026-07-04",
+      "2026-07-12",
+      "2026-07-18",
+      "2026-07-25",
+      "2026-08-04",
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-08",
+      "2026-08-11",
+      "2026-08-28",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-05",
+      "2026-09-19"
+    ]
+  },
+  "hub_storm_days": [
+    {
+      "hub": "ATL",
+      "storm_days": 23
+    },
+    {
+      "hub": "DTW",
+      "storm_days": 6
+    },
+    {
+      "hub": "MSP",
+      "storm_days": 9
+    }
+  ],
+  "traces": [
+    {
+      "tail": "N340DN",
+      "date": "2026-08-24",
+      "status": "clean",
+      "flights": [
+        {
+          "flight_number": "1315",
+          "origin": "IAH",
+          "dest": "ATL",
+          "crs_dep_local": "0700",
+          "dep_delay": -7.0,
+          "arr_delay": -14.0,
+          "diverted": false,
+          "dep_utc": "2026-08-24 11:53:00",
+          "arr_utc": "2026-08-24 13:50:00"
+        },
+        {
+          "flight_number": "862",
+          "origin": "ATL",
+          "dest": "BOS",
+          "crs_dep_local": "1115",
+          "dep_delay": 1.0,
+          "arr_delay": -4.0,
+          "diverted": false,
+          "dep_utc": "2026-08-24 15:16:00",
+          "arr_utc": "2026-08-24 17:48:00"
+        },
+        {
+          "flight_number": "1127",
+          "origin": "BOS",
+          "dest": "MSP",
+          "crs_dep_local": "1500",
+          "dep_delay": 1.0,
+          "arr_delay": -15.0,
+          "diverted": false,
+          "dep_utc": "2026-08-24 19:01:00",
+          "arr_utc": "2026-08-24 22:01:00"
+        },
+        {
+          "flight_number": "2278",
+          "origin": "MSP",
+          "dest": "FAR",
+          "crs_dep_local": "1841",
+          "dep_delay": 31.0,
+          "arr_delay": 17.0,
+          "diverted": false,
+          "dep_utc": "2026-08-25 00:12:00",
+          "arr_utc": "2026-08-25 01:05:00"
+        }
+      ]
+    },
+    {
+      "tail": "N819DN",
+      "date": "2026-06-09",
+      "status": "clean",
+      "flights": [
+        {
+          "flight_number": "2229",
+          "origin": "SMF",
+          "dest": "MSP",
+          "crs_dep_local": "0615",
+          "dep_delay": -9.0,
+          "arr_delay": -23.0,
+          "diverted": false,
+          "dep_utc": "2026-06-09 13:06:00",
+          "arr_utc": "2026-06-09 16:17:00"
+        },
+        {
+          "flight_number": "1519",
+          "origin": "MSP",
+          "dest": "DTW",
+          "crs_dep_local": "1255",
+          "dep_delay": -3.0,
+          "arr_delay": -10.0,
+          "diverted": false,
+          "dep_utc": "2026-06-09 17:52:00",
+          "arr_utc": "2026-06-09 19:28:00"
+        },
+        {
+          "flight_number": "944",
+          "origin": "DTW",
+          "dest": "SEA",
+          "crs_dep_local": "1646",
+          "dep_delay": -1.0,
+          "arr_delay": -10.0,
+          "diverted": false,
+          "dep_utc": "2026-06-09 20:45:00",
+          "arr_utc": "2026-06-10 01:35:00"
+        },
+        {
+          "flight_number": "2854",
+          "origin": "SEA",
+          "dest": "LAX",
+          "crs_dep_local": "2025",
+          "dep_delay": -5.0,
+          "arr_delay": -28.0,
+          "diverted": false,
+          "dep_utc": "2026-06-10 03:20:00",
+          "arr_utc": "2026-06-10 05:47:00"
+        }
+      ]
+    },
+    {
+      "tail": "N588NW",
+      "date": "2026-09-18",
+      "status": "clean",
+      "flights": [
+        {
+          "flight_number": "523",
+          "origin": "DTW",
+          "dest": "LAX",
+          "crs_dep_local": "0831",
+          "dep_delay": 7.0,
+          "arr_delay": 2.0,
+          "diverted": false,
+          "dep_utc": "2026-09-18 12:38:00",
+          "arr_utc": "2026-09-18 17:17:00"
+        },
+        {
+          "flight_number": "802",
+          "origin": "LAX",
+          "dest": "DTW",
+          "crs_dep_local": "1140",
+          "dep_delay": 0.0,
+          "arr_delay": 1.0,
+          "diverted": false,
+          "dep_utc": "2026-09-18 18:40:00",
+          "arr_utc": "2026-09-18 22:59:00"
+        },
+        {
+          "flight_number": "694",
+          "origin": "DTW",
+          "dest": "LAX",
+          "crs_dep_local": "2029",
+          "dep_delay": -4.0,
+          "arr_delay": 4.0,
+          "diverted": false,
+          "dep_utc": "2026-09-19 00:25:00",
+          "arr_utc": "2026-09-19 05:14:00"
+        },
+        {
+          "flight_number": "430",
+          "origin": "LAX",
+          "dest": "MSP",
+          "crs_dep_local": "2359",
+          "dep_delay": -3.0,
+          "arr_delay": 15.0,
+          "diverted": false,
+          "dep_utc": "2026-09-19 06:56:00",
+          "arr_utc": "2026-09-19 10:47:00"
+        }
+      ]
+    },
+    {
+      "tail": "N319DU",
+      "date": "2026-09-12",
+      "status": "airport break",
+      "flights": [
+        {
+          "flight_number": "1050",
+          "origin": "IAH",
+          "dest": "MSP",
+          "crs_dep_local": "0610",
+          "dep_delay": -11.0,
+          "arr_delay": -18.0,
+          "diverted": false,
+          "dep_utc": "2026-09-12 10:59:00",
+          "arr_utc": "2026-09-12 13:40:00"
+        },
+        {
+          "flight_number": "1608",
+          "origin": "ORD",
+          "dest": "BOS",
+          "crs_dep_local": "1130",
+          "dep_delay": 224.0,
+          "arr_delay": 206.0,
+          "diverted": false,
+          "dep_utc": "2026-09-12 20:14:00",
+          "arr_utc": "2026-09-12 22:41:00"
+        },
+        {
+          "flight_number": "2782",
+          "origin": "BOS",
+          "dest": "RDU",
+          "crs_dep_local": "1745",
+          "dep_delay": 109.0,
+          "arr_delay": 90.0,
+          "diverted": false,
+          "dep_utc": "2026-09-12 23:34:00",
+          "arr_utc": "2026-09-13 01:26:00"
+        }
+      ]
+    },
+    {
+      "tail": "N940DU",
+      "date": "2026-07-06",
+      "status": "diverted",
+      "flights": [
+        {
+          "flight_number": "1610",
+          "origin": "SDF",
+          "dest": "ATL",
+          "crs_dep_local": "0705",
+          "dep_delay": -8.0,
+          "arr_delay": -18.0,
+          "diverted": false,
+          "dep_utc": "2026-07-06 10:57:00",
+          "arr_utc": "2026-07-06 12:15:00"
+        },
+        {
+          "flight_number": "1034",
+          "origin": "ATL",
+          "dest": "JFK",
+          "crs_dep_local": "0940",
+          "dep_delay": -1.0,
+          "arr_delay": null,
+          "diverted": true,
+          "dep_utc": "2026-07-06 13:39:00",
+          "arr_utc": null
+        },
+        {
+          "flight_number": "1419",
+          "origin": "JFK",
+          "dest": "FLL",
+          "crs_dep_local": "1520",
+          "dep_delay": 57.0,
+          "arr_delay": 79.0,
+          "diverted": false,
+          "dep_utc": "2026-07-06 20:17:00",
+          "arr_utc": "2026-07-07 00:03:00"
+        },
+        {
+          "flight_number": "1419",
+          "origin": "FLL",
+          "dest": "JFK",
+          "crs_dep_local": "1959",
+          "dep_delay": 79.0,
+          "arr_delay": 75.0,
+          "diverted": false,
+          "dep_utc": "2026-07-07 01:18:00",
+          "arr_utc": "2026-07-07 04:13:00"
+        }
+      ]
+    }
+  ]
+}

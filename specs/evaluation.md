@@ -9,7 +9,16 @@ Total delay minutes, flights over 15 minutes late, number of swaps, simulator er
 No action, a simple swap rule, and an OR Tools optimizer.
 
 ## Test cases
-10 development days and 20 held out days, chosen by a written rule before any result is seen.
+10 development days and 20 held out days, chosen by a written rule before any result is seen. The rule is in src/disruption_replay/days.py and uses only observed weather and the schedule.
+
+A storm day has at least one hub with thunderstorm reports in 2 or more local hours between 06:00 and 21:59, and at least 10 percent of that hub's scheduled Delta departures fall in those hours.
+
+A normal day has no thunderstorm report, visibility of at least 3 miles and gusts under 25 knots at all three hubs in the same hours. Normal days measure simulator error.
+
+A hash with a fixed seed orders the storm days. The first 10 are development days and the next 20 are held out days.
+
+## Weather outlook
+The outlook is scored on dates that were not used to build it. It must not train on a held out storm day.
 
 ## Rules
 1. Choose models and limits on validation data only.
@@ -17,3 +26,5 @@ No action, a simple swap rule, and an OR Tools optimizer.
 3. Report confidence intervals for the main comparison.
 4. List failures with examples.
 5. Say clearly when a simpler method wins.
+6. Every method gets the same forecasts and the same automatic approval of legal swaps.
+7. Compare all methods inside the simulator. Use the recorded day only to measure simulator error.
