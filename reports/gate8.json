@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-27",
+  "built": true,
+  "published": false,
+  "gate_condition_met": false,
+  "browser_checks": {
+    "passed": 10,
+    "total": 10,
+    "widths": [
+      1280,
+      360
+    ]
+  },
+  "links": {
+    "answered": 4,
+    "total": 5,
+    "no_answer": [
+      "mesonet.agron.iastate.edu"
+    ]
+  },
+  "open": [
+    "public repository",
+    "repository link",
+    "publish through GitHub Pages"
+  ]
+}

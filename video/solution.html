@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- The second film. video/film.py calls draw(t) for each frame. All numbers come from the demo's data files. -->
+<html lang="en"><meta charset="utf-8"><title>Disruption Replay, film two</title><style>body{margin:0;background:#0b141e}canvas{display:block}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+const c = document.getElementById("c").getContext("2d"), get = p => fetch(p).then(r => r.json());
+const [day, map, results, held, script, app, clips] = await Promise.all(["demo/src/replay.json", "demo/src/map.json", "demo/src/results.json", "video/out/solution/numbers.json", "video/solution.json", "video/out/solution/app.json", "video/out/solution/clips.json"].map(p => get("/" + p)));
+const C = { bg: "#0b141e", land: "#1f3146", edge: "#6fa3cc", ink: "#f3f7fb", soft: "#a9bacb", late: "#ff8a4c", mark: "#ffd21a", card: "#152434", line: "#34495f", plane: "#dfe9f2" };
+const FONT = '"Helvetica Neue", Arial, sans-serif', LATE = 15, land = new Path2D(map.land), borders = new Path2D(map.borders);
+const S = Object.fromEntries(script.map(s => [s.scene, s.start])), END = script.at(-1).start + script.at(-1).room + 2;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const mix = (a, b, p) => a + (b - a) * p;
+const along = (keys, t) => { for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) return mix(keys[i - 1][1], keys[i][1], clamp((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]))); return keys.at(-1)[1]; };
+const num = v => Math.round(v).toLocaleString("en-US");
+const clock = m => { const t = (((m - 240) % 1440) + 1440) % 1440, h = Math.floor(t / 60); return `${h % 12 || 12}:${String(Math.floor(t % 60)).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+const fade = (p, f) => { if (p <= 0) return; c.save(); c.globalAlpha *= clamp(p); f(); c.restore(); };
+function text(s, x, y, size, { color = C.ink, weight = 400, align = "left" } = {}) { c.font = `${weight} ${size}px ${FONT}`; c.fillStyle = color; c.textAlign = align; c.textBaseline = "alphabetic"; c.fillText(s, x, y); return c.measureText(s).width; }
+function box(x, y, w, h, fill, stroke, width = 2, r = 10) { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = width; c.stroke(); } }
+function sign(s, x, y, size = 44) {     // the yellow sign of the first film
+  c.font = `700 ${size}px ${FONT}`; const w = c.measureText(s).width + size * 1.2, h = size * 1.9;
+  box(x - w / 2, y - h / 2, w, h, C.mark, null, 0, 0); box(x - w / 2 + 6, y - h / 2 + 6, w - 12, h - 12, null, C.bg, 3, 0);
+  text(s, x, y + size * .35, size, { color: C.bg, weight: 700, align: "center" });
+}
+const tag = s => { c.font = `600 22px ${FONT}`; const w = c.measureText(s).width; box(1880 - w - 24, 1030, w + 24, 36, "rgba(11,20,30,.75)", null, 0, 4); text(s, 1868 - w, 1055, 22, { color: C.soft, weight: 600 }); };
+const title = (s, sub) => { text(s, 90, 120, 56, { weight: 700 }); if (sub) text(sub, 90, 170, 30, { color: C.soft }); };
+
+// Pictures load before a frame is drawn. draw() asks first and paints second.
+const cache = new Map();
+async function picture(src) { if (!cache.has(src)) { const i = new Image(); i.src = src; await i.decode(); cache.set(src, i); if (cache.size > 12) cache.delete(cache.keys().next().value); } return cache.get(src); }
+const shot = (name, t) => picture(`/video/out/solution/shots/${name}/${String(clamp(Math.floor(t * clips.fps) + 1, 1, clips.frames[name])).padStart(4, "0")}.jpg`);
+function cover(image, zoom = 1) { const w = 1920 * zoom, h = 1080 * zoom; c.drawImage(image, (1920 - w) / 2, (1080 - h) / 2, w, h); }
+function shade(top, bottom) { const g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, `rgba(11,20,30,${top})`); g.addColorStop(.45, "rgba(11,20,30,0)"); g.addColorStop(1, `rgba(11,20,30,${bottom})`); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); }
+
+const point = a => map.points[day.airports[a][0]];
+const stepAt = now => { let i = 0; while (i + 1 < day.clock.length && day.clock[i + 1] <= now) i++; return i; };
+function flightMap(now, x, y, k) {
+  c.save(); c.translate(x, y); c.scale(k, k);
+  c.fillStyle = C.land; c.fill(land); c.strokeStyle = "#2f4761"; c.lineWidth = .8; c.stroke(borders); c.strokeStyle = C.edge; c.lineWidth = 1; c.stroke(land);
+  const waiting = {}, planes = [];
+  for (const f of day.flights) {
+    const t = f[5], a = point(f[1]), b = point(f[2]); if (!t || !a || !b) continue;
+    if (t[0] > now) { if (f[3] + LATE <= now) waiting[f[1]] = (waiting[f[1]] ?? 0) + 1; }
+    else if (t[1] > now) { const p = (now - t[0]) / (t[1] - t[0]); planes.push([a[0] + p * (b[0] - a[0]), a[1] + p * (b[1] - a[1]), Math.atan2(b[1] - a[1], b[0] - a[0]), t[0] - f[3] >= LATE, a]); }
+  }
+  for (const [a, n] of Object.entries(waiting)) { const [px, py] = point(a); c.beginPath(); c.arc(px, py, 4 + 3.2 * Math.sqrt(n), 0, 7); c.fillStyle = "rgba(255,138,76,.25)"; c.fill(); c.strokeStyle = C.late; c.lineWidth = 1; c.stroke(); }
+  planes.sort((p, q) => p[3] - q[3]);
+  for (const [px, py, turn, late, a] of planes) {
+    c.strokeStyle = late ? "rgba(255,138,76,.22)" : "rgba(223,233,242,.12)"; c.lineWidth = .7; c.beginPath(); c.moveTo(...a); c.lineTo(px, py); c.stroke();
+    c.save(); c.translate(px, py); c.rotate(turn); c.fillStyle = late ? C.late : C.plane; c.beginPath(); c.moveTo(6, 0); c.lineTo(-4, 3.6); c.lineTo(-2, 0); c.lineTo(-4, -3.6); c.fill(); c.restore();
+  }
+  const storm = day.storm[stepAt(now)];
+  for (const h of day.hubs) { const [px, py] = map.points[h], wet = storm.includes(h);
+    if (wet) { c.beginPath(); c.arc(px, py, 38, 0, 7); c.strokeStyle = C.mark; c.lineWidth = 2.5; c.stroke(); }
+    c.fillStyle = C.ink; c.fillRect(px - 3, py - 3, 6, 6); c.font = `700 15px ${FONT}`; c.lineWidth = 4; c.strokeStyle = C.bg; c.textAlign = "left"; const s = wet ? `${h}: thunderstorm` : h; c.strokeText(s, px + 10, py + (wet ? 54 : 22)); c.fillStyle = wet ? C.mark : C.ink; c.fillText(s, px + 10, py + (wet ? 54 : 22)); }
+  c.restore();
+}
+
+function theDay(t) {
+  const at = S.day, now = along([[at - .5, 600], [at + 7.8, 1200], [at + 10.6, 1470]], t), i = stepAt(now);
+  title("One real storm day", "Delta flights on July 10, 2026, from federal records");
+  flightMap(now, 60, 185, 1.42);
+  const x = 1400, hot = ease((t - at - 10.6) / .5);
+  text(clock(day.clock[i]), x, 330, 78, { weight: 700 }); text("Eastern time", x, 372, 28, { color: C.soft });
+  text(num(day.in_air[i]), x, 490, 60, { weight: 700 }); text("flights in the air", x, 528, 28, { color: C.soft });
+  fade(hot, () => box(x - 24, 566, 420, 138, null, C.mark, 4)); text(num(day.overdue[i]), x, 640, 60, { weight: 700, color: C.late }); text("overdue on the ground", x, 680, 28, { color: C.soft });
+  text(num(day.delay_so_far["000"][i]), x, 792, 60, { weight: 700 }); text("minutes of delay so far", x, 830, 28, { color: C.soft });
+  c.fillStyle = C.plane; c.fillRect(x, 872, 20, 20); text("Left on time", x + 32, 891, 26, { color: C.soft }); c.fillStyle = C.late; c.fillRect(x + 210, 872, 20, 20); text("Left late", x + 242, 891, 26, { color: C.soft });
+  tag("Real flights. Source: Bureau of Transportation Statistics");
+}
+
+const X0 = 360, X1 = 1500, T0 = 600, T1 = 1800, tx = m => mix(X0, X1, (m - T0) / (T1 - T0));
+function hidden(t) {
+  const at = S.hidden, now = along([[at - .3, 1680], [at + 2.6, 720]], t), done = t > at + 2.6;
+  title("Only what was known at that hour", "Six real aircraft. Each block is one flight.");
+  for (let h = T0; h <= T1; h += 240) { c.strokeStyle = C.line; c.lineWidth = 1; c.beginPath(); c.moveTo(tx(h), 262); c.lineTo(tx(h), 800); c.stroke(); text(clock(h).replace(":00", ""), tx(h), 248, 26, { color: C.soft, align: "center" }); }
+  c.save(); c.beginPath(); c.rect(X0 - 4, 255, X1 - X0 + 8, 560); c.clip();
+  day.rows["000"].forEach((row, r) => { const y = 285 + r * 84; let free = -1e9;
+    for (const i of row) { const f = day.flights[i], a = f[5]; if (!a) continue; const gone = a[0] <= now, late = gone && a[0] - f[3] >= LATE, from = gone ? a[0] : Math.max(f[3], free), to = gone && a[1] <= now ? a[1] : gone ? now : from + f[4] - f[3]; free = gone && a[1] > now ? from + f[4] - f[3] : to;
+      const w = Math.max(3, tx(to) - tx(from) - 3); if (gone) box(tx(from), y, w, 50, late ? C.late : "#6d86a0", null, 0, 5); else box(tx(from), y, w, 50, null, "#5d7489", 2, 5);
+      if (w > 56) text(day.airports[f[2]][0], tx(from) + w / 2, y + 34, 24, { align: "center", weight: 600, color: gone && late ? C.bg : C.ink }); } });
+  c.restore();
+  day.tails.forEach((n, r) => text(n, 90, 320 + r * 84, 28, { color: C.soft, weight: 600 }));
+  const veil = ease((t - at - 7.2) / .7);
+  fade(veil * .82, () => { c.fillStyle = C.bg; c.fillRect(tx(now) + 3, 256, X1 - tx(now) + 40, 550); });
+  fade(veil, () => { c.save(); c.beginPath(); c.rect(tx(now) + 3, 256, X1 - tx(now) + 40, 550); c.clip(); c.strokeStyle = "rgba(255,210,26,.10)"; c.lineWidth = 14; for (let x = 200; x < 2400; x += 60) { c.beginPath(); c.moveTo(x, 256); c.lineTo(x - 550, 806); c.stroke(); } c.restore(); sign("Later facts stay hidden", (tx(now) + X1 + 40) / 2, 530); });
+  c.fillStyle = C.mark; c.fillRect(tx(now) - 2, 256, 5, 560); text(clock(done ? 720 : now), tx(now), 858, 38, { weight: 700, color: C.mark, align: "center" });
+  const i = stepAt(720), left = day.flights.filter(f => f[5] && f[5][0] <= 720).length;
+  [["Flights that left", num(left), 3.0], ["Delay so far", `${num(day.delay_so_far["000"][i])} min`, 4.4], ["Weather forecast", "Issued before 8 AM", 5.8]].forEach(([a, b, s], k) => fade(ease((t - at - s) / .4), () => { box(1570, 270 + k * 180, 300, 150, C.card, C.line); text(a, 1592, 316 + k * 180, 26, { color: C.soft }); text(b, 1592, 376 + k * 180, k === 2 ? 28 : 46, { weight: 700 }); }));
+  tag("Real flights, July 10, 2026. Source: Bureau of Transportation Statistics");
+}
+
+function methods(t) {
+  const at = S.check; title("Three ways to choose swaps");
+  [["Simple rule", "Helps the latest flight", "first", 1.6], ["Optimizer", "OR Tools finds the best", "set of swaps", 3.0], ["Gemini agent", "A language model that", "calls four tools", 4.6]].forEach(([n, a, b, s], k) => fade(ease((t - at - s) / .4), () => { const x = 110 + k * 580, y = 330 + 24 * (1 - ease((t - at - s) / .4)); box(x, y, 540, 330, C.card, C.edge, 2, 14); text(n, x + 40, y + 92, 52, { weight: 700 }); text(a, x + 40, y + 180, 34, { color: C.soft }); text(b, x + 40, y + 226, 34, { color: C.soft }); }));
+}
+function pair(t, picture) {
+  const at = S.check; cover(picture); shade(.55, .5);
+  ["Same type", "Same airport", "30 minutes of notice"].forEach((s, k) => fade(ease((t - at - 8.4 - k * 1.35) / .35), () => { const w = [350, 410, 570][k], x = [245, 635, 1085][k]; box(x, 110, w, 92, "rgba(11,20,30,.82)", C.mark, 3, 46); c.strokeStyle = C.mark; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(x + 36, 157); c.lineTo(x + 52, 173); c.lineTo(x + 80, 139); c.stroke(); text(s, x + 104, 171, 42, { weight: 700 }); }));
+  fade(ease((t - at - 13) / .35), () => sign("Code checks every swap", 960, 850));
+  tag("Illustration made with AI");
+}
+
+function screen(t, a, b) {               // the real app: camera moves over full page pictures
+  const at = S.approve, k = 1920 / 1280, look = [[at + 2.6, [1, 640, 360]], [at + 4.6, [2, app.swap.x, app.swap.y]], [at + 7.4, [2, app.swap.x, app.swap.y]], [at + 8.8, [1.5, app.line.x, app.line.y]]];
+  let from = look[0], to = look[0]; for (const l of look) { if (l[0] <= t) from = l; else { to = l; break; } to = l; }
+  const p = to === from ? 0 : ease((t - from[0]) / (to[0] - from[0])), [z, x, y] = from[1].map((v, i) => mix(v, to[1][i], p));
+  c.save(); c.translate(960, 540); c.scale(z * k, z * k); c.translate(-clamp(x, 640 / z, 1280 - 640 / z), -Math.max(y, 360 / z));
+  c.drawImage(a, 0, 0, 1280, a.height * 1280 / a.width); if (b) fade(1, () => c.drawImage(b, 0, 0, 1280, b.height * 1280 / b.width));
+  const m = ease((t - at - 4.8) / 1.1), cx = mix(app.button.x - 260, app.button.x, m), cy = mix(app.button.y + 150, app.button.y + 4, m), press = Math.exp(-(((t - at - 6.3) / .12) ** 2));
+  if (t > at + 4.4 && t < at + 7.6) { fade(press, () => { c.beginPath(); c.arc(app.button.x, app.button.y, 30, 0, 7); c.strokeStyle = C.mark; c.lineWidth = 4; c.stroke(); }); c.save(); c.translate(cx, cy); c.scale(1 - press * .15, 1 - press * .15); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 21); c.lineTo(5, 16.5); c.lineTo(8.5, 24); c.lineTo(12, 22.4); c.lineTo(8.6, 15); c.lineTo(15, 15); c.closePath(); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#000"; c.lineWidth = 1.4; c.stroke(); c.restore(); }
+  c.restore();
+  const s = day.swaps[0]; fade(ease((t - at - 9.6) / .4), () => sign(`Flight ${day.flights[s.late][0]} leaves ${-s.leaves[0]} minutes earlier than with no action`, 960, 130));
+  tag("The real demo: disruption-replay.vercel.app");
+}
+
+function fail(t) {
+  const at = S.fail, s = day.swaps[2], late = day.flights[s.late], other = day.flights[s.other], after = day.changed["001"], X = m => mix(420, 1560, (m - 1440) / 360);
+  title("One swap that failed", `Atlanta, ${clock(s.time)}: flights ${late[0]} and ${other[0]} trade aircraft`);
+  for (let h = 1440; h <= 1800; h += 60) { c.strokeStyle = C.line; c.lineWidth = 1; c.beginPath(); c.moveTo(X(h), 272); c.lineTo(X(h), 610); c.stroke(); text(clock(h).replace(":00", ""), X(h), 254, 26, { color: C.soft, align: "center" }); }
+  [[late, s.late, C.mark, "earlier", 380], [other, s.other, C.late, "later", 530]].forEach(([f, i, color, word, y], k) => { const a = f[5][0], b = after[i][0], p = ease((t - at - 4.6) / 1.4);
+    text(`Flight ${f[0]}`, 90, y + 4, 38, { weight: 700 }); text(`to ${day.airports[f[2]][0]}`, 90, y + 42, 28, { color: C.soft });
+    c.strokeStyle = color; c.lineWidth = 8; c.beginPath(); c.moveTo(X(a), y); c.lineTo(mix(X(a), X(b), p), y); c.stroke();
+    c.beginPath(); c.arc(X(a), y, 15, 0, 7); c.fillStyle = C.bg; c.fill(); c.strokeStyle = C.soft; c.lineWidth = 4; c.stroke(); c.beginPath(); c.arc(mix(X(a), X(b), p), y, 15, 0, 7); c.fillStyle = color; c.fill();
+    fade((p - .7) / .3, () => text(`${Math.abs(b - a)} minutes ${word}`, (X(a) + X(b)) / 2, y - 32, 34, { weight: 700, color, align: "center" })); });
+  text("Open circle: departure with no action. Filled circle: departure with the swap.", 420, 660, 26, { color: C.soft });
+  fade(ease((t - at - 1.2) / .4), () => { text(`${s.predicted} minutes`, 420, 800, 72, { weight: 700 }); text("saving that the agent's tool predicted", 420, 845, 28, { color: C.soft }); });
+  fade(ease((t - at - 4) / .4), () => { text(`${s.actual} minutes`, 1080, 800, 72, { weight: 700, color: C.late }); text("saving in the simulator", 1080, 845, 28, { color: C.soft }); });
+  tag("Real flights, simulated swap");
+}
+
+const NAMES = { simple_rule: "Simple rule", optimizer: "Optimizer", agent: "Gemini agent", perfect_foresight: "Perfect foresight" };
+function bars(part, order, y, gap, t, starts) {
+  const X = v => 470 + v * 190;
+  for (let v = 0; v <= 6; v++) { c.strokeStyle = C.line; c.lineWidth = 1; c.beginPath(); c.moveTo(X(v), y - 20); c.lineTo(X(v), y + gap * order.length - 20); c.stroke(); text(`${v}%`, X(v), y - 34, 26, { color: C.soft, align: "center" }); }
+  order.forEach((m, k) => { const v = part.methods[m].saved_pct_of_all, p = ease((t - starts[k]) / 1.1), yy = y + k * gap, main = m === "optimizer", h = gap * .56;
+    fade((t - starts[k]) / .3, () => { text(NAMES[m], 90, yy + h * .68, 38, { weight: 700 }); if (m === "perfect_foresight") { box(X(0), yy, (X(v) - X(0)) * p, h, null, C.soft, 3, 4); } else box(X(0), yy, (X(v) - X(0)) * p, h, main ? C.mark : m === "agent" ? "#7db7f5" : "#6d86a0", null, 0, 4); }); fade((p - .92) / .08, () => text(`${v.toFixed(2)}%`, X(v) + 22, yy + h * .7, 42, { weight: 700, color: main ? C.mark : C.ink })); });
+}
+function result(t) {
+  const at = S.result, part = results.held_out; title("The full test, run once", `${part.days} storm days that were kept aside. Share of all delay minutes that swaps removed.`);
+  bars(part, ["simple_rule", "optimizer", "perfect_foresight"], 280, 120, t, [at + 3.2, at + 3.6, at + 8.6]);
+  for (let i = 0; i < part.days; i++) { const on = t > at + 4.6 + i * .06 && i < part.methods.optimizer.days_better; fade((t - at - 1 - i * .06) / .25, () => box(470 + i * 56, 700, 42, 42, on ? C.mark : null, on ? C.mark : C.soft, 3, 6)); }
+  fade((t - at - 5.8) / .4, () => text(`The optimizer cut delay on ${part.methods.optimizer.days_better} of ${part.days} days.`, 470, 800, 34, { weight: 600 }));
+  fade((t - at - 9) / .4, () => text("Perfect foresight knows every later delay. No real method can.", 470, 850, 28, { color: C.soft }));
+  tag("Simulated results. The agent was not tested on these days.");
+}
+function limits(t) {
+  const at = S.limits, part = results.development; title("The agent was not better than the optimizer", `${part.days} other storm days, used during development`);
+  bars(part, ["simple_rule", "optimizer", "agent", "perfect_foresight"], 280, 100, t, [at + 1.8, at + 2.4, at + 2.8, at + 3.4]);
+  [["These numbers come from a simulator, not an airline.", 6.6], [`Only ${held.came_true_pct}% of the saving that the optimizer predicted came true in the full test.`, 7.6], ["Public data has no crew, passenger, gate or maintenance facts.", 8.6]].forEach(([s, d], k) => fade(ease((t - at - d) / .4), () => { c.fillStyle = C.mark; c.fillRect(90, 742 + k * 54, 10, 32); text(s, 122, 769 + k * 54, 34, { weight: 600 }); }));
+  tag("Simulated results");
+}
+
+const SCENES = [
+  ["storm", 0, S.day - .5, async t => { const p = await shot("storm", t); cover(p, 1 + t * .004); shade(.35, .45); fade(ease((t - .6) / .5), () => { sign("Disruption Replay: what was built", 960, 200, 52); }); tag("Illustration made with AI"); }],
+  ["day", S.day - .5, S.hidden - .5, async t => theDay(t)],
+  ["hidden", S.hidden - .5, S.check - .5, async t => hidden(t)],
+  ["methods", S.check - .5, S.check + 7, async t => methods(t)],
+  ["pair", S.check + 7, S.approve - .5, async t => pair(t, await shot("pair", t - S.check - 7))],
+  ["desk", S.approve - .5, S.approve + 2.6, async t => { cover(await shot("desk", t - S.approve + 1.2), 1.02); shade(.3, .3); tag("Illustration made with AI"); }],
+  ["screen", S.approve + 2.6, S.fail - .5, async t => { const s = S.approve; const n = clamp(Math.floor((t - s - 8.6) / 2.4 * (app.steps - 1)), 0, app.steps - 1); screen(t, await picture(t < s + 6.3 ? "/video/out/solution/app/off.png" : `/video/out/solution/app/on${String(n).padStart(2, "0")}.png`)); }],
+  ["fail", S.fail - .5, S.result - .5, async t => fail(t)],
+  ["result", S.result - .5, S.limits - .5, async t => result(t)],
+  ["limits", S.limits - .5, S.close - .5, async t => limits(t)],
+  ["close", S.close - .5, END, async t => { const at = S.close - .5; cover(await shot("dawn", (t - at) * .82)); shade(.4, .55); fade(ease((t - at - 2.6) / .5), () => sign("disruption-replay.vercel.app", 960, 420, 64)); fade(ease((t - at - 5.6) / .5), () => { box(480, 505, 960, 135, "rgba(11,20,30,.78)", null, 0, 8); text("Research demo. Not an operational tool.", 960, 560, 40, { weight: 700, align: "center" }); text("Built by Manisha Shah. No airline or agency endorses it.", 960, 612, 30, { align: "center" }); }); tag("Illustration made with AI"); }],
+];
+window.END = END;
+window.draw = async t => {
+  c.globalAlpha = 1; c.fillStyle = C.bg; c.fillRect(0, 0, 1920, 1080);
+  for (const [, a, b, f] of SCENES) if (t >= a && (t < b || b === END)) {
+    await f(t);
+    const dark = Math.max(1 - (t - a) / .25, 1 - (b - t) / (b === END ? .8 : .25), 0); if (dark > 0) { c.fillStyle = C.bg; c.globalAlpha = clamp(dark); c.fillRect(0, 0, 1920, 1080); c.globalAlpha = 1; }
+  }
+  return document.getElementById("c").toDataURL("image/jpeg", .94).slice(23);
+};
+window.ready = true;
+</script>

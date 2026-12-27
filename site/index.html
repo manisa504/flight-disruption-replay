@@ -1,5 +1,136 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Disruption Replay</title><style>body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#16140d;background:#fff}header{background:#ffcf1a;padding:28px max(5vw,16px)}h1{margin:0 0 6px;font-size:32px;line-height:1.1}main{padding:24px max(5vw,16px);max-width:900px}button{min-height:44px;padding:0 16px;margin:0 8px 8px 0;font:inherit;border:2px solid #16140d;background:#fff;color:#16140d;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#16140d;color:#fff}pre{white-space:pre-wrap;background:#f4f3ec;padding:14px;border-radius:6px}small{display:block;margin-top:20px}</style></head>
-<body><header><h1>Disruption Replay</h1>Replays a real storm day and measures whether an agent's aircraft swaps would have reduced delays.</header>
-<main><h2>The problem</h2><p>I found nine public airline recovery agents. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome. This project replays real days from federal flight records and asks one question: would the agent's plan have cut the delay minutes that were recorded?</p><h2>Status</h2><p>This project is being built in gates. No results are published yet.</p>
-<h2>Limits</h2><p>BTS shows the aircraft that flew. It does not show the airline's original plan or its reasons. It also has no crew or passenger data. The project can compare delay minutes with the recorded day. It cannot claim to beat the airline's controllers.</p><small>Built by Manisha Shah. This is a research demo and not an operational aviation tool.</small></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disruption Replay: can aircraft swaps reduce storm delays?</title>
+<meta name="description" content="A research demo that replays real storm days from federal flight records and measures how much delay aircraft swaps would remove.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21a'/%3E%3Cpath d='M26 16L7 24l4-8-4-8z' fill='%230b141e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<header class="hero">
+  <video class="loop" autoplay muted loop playsinline poster="media/apron.jpg" aria-hidden="true" tabindex="-1"><source src="media/apron.mp4" type="video/mp4"></video>
+  <div class="hero-text">
+    <p class="name">Disruption Replay</p>
+    <h1>The flight is due to leave. Its aircraft is still in the air.</h1>
+    <p>On July 10, 2026, flight 2102 was due to leave Minneapolis for Los Angeles at 10:20 AM Eastern time. Its aircraft was still flying in from Boston. The flight left at 12:33 PM, and the same aircraft then ran late on its way back.</p>
+    <p class="actions"><a class="button" href="https://disruption-replay.vercel.app">Replay that day</a> <a href="#films">Watch the films</a></p>
+  </div>
+  <p class="credit">Background: illustration made with AI</p>
+  <button type="button" id="motion" aria-pressed="false">Pause motion</button>
+</header>
+
+<main id="story">
+<section class="text">
+  <h2>The controller's problem</h2>
+  <p>An airline operations controller had one more option for flight 2102. Another aircraft of the same type stood at the same airport, and its own flight was not due until 1:45 PM. The two aircraft could trade routes.</p>
+  <p>In the simulator, that swap lets flight 2102 leave 118 minutes earlier, and the other flight is not delayed. The controller cannot be sure of that in the morning. The storm in Atlanta, the next delays and the later cancellations have not happened yet.</p>
+  <p>Many software agents now claim to make this choice. I found nine public ones. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome. This project replays real days and counts the minutes.</p>
+</section>
+
+<section class="answer">
+  <h2>Swaps help, but only a little</h2>
+  <div class="numbers">
+    <p><b>2.45%</b> less delay with a standard optimizer, on 20 storm days that were kept aside and scored once</p>
+    <p><b>5.06%</b> less delay with perfect knowledge of the future, which nobody has</p>
+    <p><b>29%</b> of the saving that the optimizer predicted came true</p>
+  </div>
+  <p class="limit"><strong>Read this with the numbers.</strong> The savings come from a simulator and not from an airline. The recorded day already includes the airline's own swaps, so this does not show that software beats its controllers. When both aircraft had to end the night at the same airport, the optimizer's saving fell to 0.38%.</p>
+</section>
+
+<section id="films">
+  <h2>Two short films</h2>
+  <div class="films">
+    <figure><video controls preload="none" poster="media/poster.jpg" playsinline><source src="media/film.mp4" type="video/mp4"><track kind="captions" src="media/captions.vtt" srclang="en" label="English" default></video>
+      <figcaption><strong>1. The problem</strong> (2:00). One storm spreads delay across the country. This film uses invented sample data.</figcaption></figure>
+    <figure><video controls preload="none" poster="media/solution.jpg" playsinline><source src="media/solution.mp4" type="video/mp4"><track kind="captions" src="media/solution.vtt" srclang="en" label="English" default></video>
+      <figcaption><strong>2. What was built</strong> (1:50). The map, the app and the results are real. Four short scenes are illustrations made with AI, and each one is labelled.</figcaption></figure>
+  </div>
+  <p>The voice in both films is synthetic.</p>
+</section>
+
+<section>
+  <h2>How a replay works</h2>
+  <ol class="steps">
+    <li><video class="loop" autoplay muted loop playsinline preload="none" poster="media/storm.jpg" aria-hidden="true" tabindex="-1"><source src="media/storm.mp4" type="video/mp4"></video>
+      <h3>Start with a real storm day</h3><p>Federal records show when each flight left and landed. The code rebuilds the day of every aircraft, flight by flight.</p></li>
+    <li><video class="loop" autoplay muted loop playsinline preload="none" poster="media/chain.jpg" aria-hidden="true" tabindex="-1"><source src="media/chain.mp4" type="video/mp4"></video>
+      <h3>Hide everything that comes later</h3><p>At each hour, a method sees only the flights that have left or landed and the forecasts that were already issued. A test checks this.</p></li>
+    <li><video class="loop" autoplay muted loop playsinline preload="none" poster="media/swap.jpg" aria-hidden="true" tabindex="-1"><source src="media/swap.mp4" type="video/mp4"></video>
+      <h3>Check each proposed swap</h3><p>Both aircraft must be the same type, at the same airport, with 30 minutes of notice. Code rejects any other swap.</p></li>
+    <li><video class="loop" autoplay muted loop playsinline preload="none" poster="media/compare.jpg" aria-hidden="true" tabindex="-1"><source src="media/compare.mp4" type="video/mp4"></video>
+      <h3>Count the minutes</h3><p>The simulator plays the rest of the day with and without the swaps. The difference in delay minutes is the score.</p></li>
+  </ol>
+  <p class="small">These four clips come from the first film and show sample data.</p>
+</section>
+
+<section>
+  <h2>The comparison</h2>
+  <p>Every method had the same information and the same limits. The optimizer won, and the Gemini agent did not beat it.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results table">
+  <table>
+    <thead><tr><th scope="col">Method</th><th scope="col">20 held out storm days, scored once</th><th scope="col">10 development storm days</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Simple rule</th><td><i style="--v:2.09"></i>2.09%</td><td><i style="--v:2.85"></i>2.85%</td></tr>
+      <tr class="best"><th scope="row">Optimizer (OR Tools)</th><td><i style="--v:2.45"></i>2.45%</td><td><i style="--v:3.41"></i>3.41%</td></tr>
+      <tr><th scope="row">Gemini agent</th><td>Not tested</td><td><i style="--v:3.33"></i>3.33%</td></tr>
+      <tr class="limit-row"><th scope="row">Perfect foresight</th><td><i style="--v:5.06"></i>5.06%</td><td><i style="--v:5.75"></i>5.75%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Each figure is the share of all delay minutes that the swaps removed. On the development days, the agent and the optimizer are too close to separate. The agent has no held out result because the model budget was closed before that test.</p>
+</section>
+
+<section>
+  <h2>What ran, and where</h2>
+  <p>The tests ran on one computer. The app also ran on Google Cloud for about 15 minutes, passed 18 of 19 checks and was then deleted. The public demo uses stored results and calls no model.</p>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="System diagram"><img src="media/system.svg" width="1460" height="850" loading="lazy" alt="Federal flight files, weather and the FAA registry feed Python and DuckDB on a local computer. The simulator and the methods save plans and results. Those results feed the public demo on Vercel. Prepared tables were also loaded into BigQuery for a Cloud Run app on Google Cloud, which was later deleted."></div><figcaption>The system. <a href="media/system.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Decision diagram"><img src="media/decision.svg" width="1500" height="570" loading="lazy" alt="Python code hides later data. The model proposes swaps. Code checks the type, airport and time, and simulates the delay. The controller approves or rejects each swap. Code then moves the clock and compares the day with no action."></div><figcaption>Who decides at each step. In the scored tests, code approved every legal swap so that the test could be repeated. <a href="media/decision.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Delivery diagram"><img src="media/delivery.svg" width="1490" height="590" loading="lazy" alt="Claude Code built the project one gate at a time from written specifications. Manisha approved each gate before anything was deployed, published or pushed."></div><figcaption>How the project was built. <a href="media/delivery.svg">Open the full diagram</a></figcaption></figure>
+</section>
+
+<section>
+  <h2>Three design decisions and their cost</h2>
+  <dl>
+    <dt>Code calculates every number</dt><dd>The language model can only choose from swaps that code has already checked. This prevents invented savings. The cost is that the agent cannot suggest any other kind of fix, such as a delay on purpose or a spare aircraft from another airport.</dd>
+    <dt>All methods run in one simulator</dt><dd>The comparison between methods is fair, because the only difference is the swaps. The cost is that the project cannot say how a swap would have ended in real life. On storm days, when an aircraft arrives too late for its next flight, the simulator's median error for that departure is 7.2 minutes and the mean is 20.4 minutes.</dd>
+    <dt>The final test ran once</dt><dd>The test days and the metrics were fixed in advance, and the code refuses to run the test again. The cost is that the agent, which was not ready within the budget, has no result on those days.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>What did not work</h2>
+  <ul class="failed">
+    <li><strong>The agent was not better.</strong> It saved 3.33% on the development days, and the optimizer saved 3.41%.</li>
+    <li><strong>One promising swap saved nothing.</strong> It was predicted to save 336 minutes. Flight 3093 left 170 minutes earlier, and flight 3071 left 170 minutes later.</li>
+    <li><strong>The first results were wrong.</strong> The simulator let an overdue flight leave before its swap was decided. Those figures were withdrawn, and a test now covers the error.</li>
+    <li><strong>The Google Cloud login failed.</strong> Google's managed login refused the owner's account, which is outside the project's organization. This was not fixed.</li>
+    <li><strong>The weather outlook improved little.</strong> Its average miss was 10.07 points, and the usual rate for that hour missed by 10.69.</li>
+  </ul>
+</section>
+
+<section class="text">
+  <h2>What the data cannot show</h2>
+  <p>Public records have no crew, passenger, seat, gate or maintenance information. A swap that looks legal here could be impossible for a real airline. All test days come from one airline, Delta, and one summer.</p>
+  <p><a class="button" href="https://disruption-replay.vercel.app">Open the demo and switch the swaps on or off</a></p>
+</section>
+</main>
+
+<footer>
+  <p><strong>Built by Manisha Shah.</strong> This is a research demo and not an operational aviation tool. No airline, agency or employer endorses it.</p>
+  <p>Flight records: <a href="https://www.transtats.bts.gov/">Bureau of Transportation Statistics</a>. Aircraft types: <a href="https://registry.faa.gov/">FAA registry</a>. Observed weather and past airport forecasts: <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>. Outlook weather: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Map: US Census Bureau.</p>
+  <p>First film: Blender. Illustrations: Higgsfield. Voice: ElevenLabs.</p>
+</footer>
+<script>
+const loops = [...document.querySelectorAll("video.loop")], button = document.getElementById("motion");
+let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => { target.seen = isIntersecting; apply(target); }));
+function apply(v) { if (v.seen && !paused) v.play().catch(() => {}); else v.pause(); }
+function show() { button.textContent = paused ? "Play motion" : "Pause motion"; button.setAttribute("aria-pressed", paused); loops.forEach(apply); }
+button.addEventListener("click", () => { paused = !paused; show(); });
+if (paused) loops.forEach(v => v.removeAttribute("autoplay"));
+loops.forEach(v => seen.observe(v)); show();
+</script>
+</body>
+</html>

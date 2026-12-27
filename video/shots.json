@@ -1,0 +1,25 @@
+{
+  "style": "Cinematic photograph, deep navy blue shadows, a few warm amber lights, realistic, 35 mm lens, wide 16:9 frame. Every aircraft is a plain white passenger jet with no logo, no airline livery, no lettering and no registration. No text anywhere, no signs, no watermark.",
+  "shots": {
+    "storm": {
+      "seconds": 10,
+      "image": "Dusk view across a wet airport apron during a heavy thunderstorm. A row of parked passenger jets waits in the rain. Dark storm clouds fill the sky, with a faint distant glow of lightning. The wet ground reflects the amber lights. No people.",
+      "motion": "Heavy rain falls and ripples on the wet ground. Clouds roll slowly. One distant flash of lightning glows inside the clouds. The parked aircraft do not move. The camera pushes in very slowly."
+    },
+    "desk": {
+      "seconds": 8,
+      "image": "A person seen only from behind, in silhouette, sits at a desk in a dark operations room at night. The face is not visible. Large screens in front show an out of focus dark blue outline map of the lower 48 states of the United States, with a few thin glowing curved lines between cities. No aircraft symbols on the map. The room is calm and almost empty.",
+      "motion": "The person stays seated, seen from behind, and leans slightly forward to study the screens. The thin lines on the blurred map glow softly. The camera moves slowly to the right."
+    },
+    "pair": {
+      "seconds": 8,
+      "image": "High angle view of exactly two identical passenger jets parked side by side on a wet airport apron at night, nose toward the camera, with an empty space between them. Amber floodlights, blue shadows, light rain. No people.",
+      "motion": "Light rain falls. The two parked aircraft stay still while their lights blink slowly. The camera rises slowly and stays centered on both aircraft."
+    },
+    "dawn": {
+      "seconds": 10,
+      "image": "Early morning after a storm. One passenger jet has just taken off and climbs away from a wet runway. The clouds are breaking and a thin band of warm sunlight sits on the horizon. The runway is empty.",
+      "motion": "The aircraft climbs smoothly up and to the right and leaves the frame slowly. The clouds drift apart slowly. The camera stays low and nearly still."
+    }
+  }
+}

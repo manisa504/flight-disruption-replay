@@ -69,18 +69,19 @@ Pass when: Live checks pass, evidence is saved, and teardown is confirmed.
 Pass when: The Vercel URL opens in a private window with no login and no console errors.
 
 ## Gate 8: GitHub Pages story
-1. [ ] T801 Replace the starter in site with the project story from specs/showcase.md.
-2. [ ] T802 Lead with the user's problem, then the main result, then the three diagrams.
-3. [ ] T803 Link to the Vercel demo and the repository.
+1. [x] T801 Replace the starter in site with the project story from specs/showcase.md.
+2. [x] T802 Lead with the user's problem, then the main result, then the three diagrams.
+3. [ ] T803 Link to the Vercel demo and the repository. The demo is linked. The repository link waits for the public repository.
 4. [ ] T804 Publish through .github/workflows/pages.yml.
 
 Pass when: The Pages URL opens in a private window and every link works.
 
 ## Gate 9: Two minute film
-1. [ ] T901 Animate the problem in the first minute and the solution in the second minute with Blender.
-2. [ ] T902 Keep the first version generic, with no measured result. A visible line says that the comparison shot is an illustration.
-3. [ ] T903 Update video/script.json to match the approved storyboard, then run video/narrate.py for the voice and captions.
-4. [ ] T904 Check that the film runs 115 to 125 seconds and view ten frames.
-5. [ ] T905 Embed the MP4 on the Pages site.
+1. [x] T901 Animate the problem in the first minute and the solution in the second minute with Blender.
+2. [x] T902 Keep the first version generic, with no measured result. A visible line says that the comparison shot is an illustration.
+3. [x] T903 Update video/script.json to match the approved storyboard, then run video/narrate.py for the voice and captions.
+4. [x] T904 Check that the film runs 115 to 125 seconds and view ten frames.
+5. [x] T905 Embed the MP4 on the Pages site.
+6. [x] T906 Make a second film about what was built. It shows the real demo, real flights and measured results with their limits. Manisha asked for it on 2026-12-27. Every AI illustration has a visible label.
 
-Pass when: The film contains no unmeasured number, and captions are readable.
+Pass when: The first film contains no number that looks like a result, the second film contains only measured numbers, and captions are readable.

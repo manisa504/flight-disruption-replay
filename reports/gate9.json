@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-27",
+  "films": {
+    "problem": {
+      "seconds": 120.0,
+      "lufs": -16.8,
+      "words": 209,
+      "words_heard_differently": 1
+    },
+    "solution": {
+      "seconds": 109.9,
+      "lufs": -16.6,
+      "words_heard_differently": 0,
+      "frames_viewed": 24
+    }
+  },
+  "higgsfield": {
+    "stills": 5,
+    "video_seconds": 36,
+    "listed_price_usd": 3.75
+  },
+  "elevenlabs_characters": 2789,
+  "heard_by_a_person": false
+}

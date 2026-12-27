@@ -1,0 +1,65 @@
+[
+  {
+    "clip": "01",
+    "scene": "opening",
+    "start": 1.0,
+    "room": 6.2,
+    "text": "The first film showed the idea. This film shows what was built, and what happened when it was tested on real storm days."
+  },
+  {
+    "clip": "02",
+    "scene": "day",
+    "start": 8.2,
+    "room": 15.5,
+    "text": "This is July tenth, twenty twenty-six. Each mark is a real Delta flight from federal records. A flight that left late is orange. At four in the afternoon, thunderstorms reach Atlanta. By half past eight, one hundred and forty-five flights are overdue on the ground."
+  },
+  {
+    "clip": "03",
+    "scene": "hidden",
+    "start": 24.7,
+    "room": 10.8,
+    "text": "The replay stops the clock at eight in the morning. The system sees which flights have left, how late they are, and the weather forecast. Everything that happens later stays hidden."
+  },
+  {
+    "clip": "04",
+    "scene": "check",
+    "start": 36.5,
+    "room": 14.9,
+    "text": "Three methods suggest swaps. They are a simple rule, a standard optimizer, and a Gemini agent. Each swap needs two aircraft of the same type, at the same airport, with at least thirty minutes of notice. Code checks every one."
+  },
+  {
+    "clip": "05",
+    "scene": "approve",
+    "start": 52.4,
+    "room": 12.1,
+    "text": "In the demo, a person approves each swap. At Minneapolis, flight twenty-one oh two is waiting for a late aircraft. Another aircraft of the same type takes the flight, and it leaves almost two hours earlier."
+  },
+  {
+    "clip": "06",
+    "scene": "fail",
+    "start": 65.5,
+    "room": 8.0,
+    "text": "Some swaps fail. This one was expected to save more than five hours of delay. It saved nothing, because the delay only moved to another flight."
+  },
+  {
+    "clip": "07",
+    "scene": "result",
+    "start": 74.5,
+    "room": 13.0,
+    "text": "The full test ran once, on twenty storm days that were kept aside. The optimizer cut delay on all twenty days, but only by about two and a half percent. Perfect knowledge of the future would save about five percent."
+  },
+  {
+    "clip": "08",
+    "scene": "limits",
+    "start": 88.5,
+    "room": 10.8,
+    "text": "The agent was not tested on those days. On ten other days, it did about as well as the optimizer, and not better. These numbers come from a simulator, and not from an airline."
+  },
+  {
+    "clip": "09",
+    "scene": "close",
+    "start": 100.3,
+    "room": 7.6,
+    "text": "Swaps help, but only a little. You can replay this day yourself, and switch each swap on or off. This is a research demo."
+  }
+]
