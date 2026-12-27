@@ -26,8 +26,8 @@ main > section { max-width: 76rem; margin: auto; padding: clamp(2.2rem, 5vw, 4re
 .numbers { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin: 1.5rem 0; }
 .numbers p { margin: 0; color: var(--soft); } .numbers b { display: block; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; } .numbers p:first-child b { color: var(--mark); }
 .limit { max-width: 78ch; margin: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.films { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); margin-bottom: 1rem; }
-.films video { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); } video::cue { font-size: 85%; background: rgb(0 0 0 / .8); }
+.film { max-width: 64rem; }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); } video::cue { font-size: 85%; background: rgb(0 0 0 / .8); }
 figcaption { color: var(--soft); font-size: .95rem; margin-top: .6rem; max-width: 66ch; } figcaption strong { color: var(--ink); }
 .steps { list-style: none; margin: 1.5rem 0 1rem; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .steps video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; } .steps p { font-size: 1rem; color: var(--soft); margin: 0; }

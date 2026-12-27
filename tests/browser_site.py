@@ -45,7 +45,7 @@ def main():
                       "no sideways scroll of the page": lambda: page.evaluate("document.documentElement.scrollWidth <= innerWidth"),
                       "one main heading": lambda: page.locator("h1").count() == 1,
                       "motion button stops every loop": lambda: (page.locator("#motion").click(), page.evaluate("[...document.querySelectorAll('video.loop')].every(v => v.paused)"))[1],
-                      "both films have captions": lambda: page.evaluate("[...document.querySelectorAll('video[controls]')].map(v => { v.textTracks[0].mode = 'showing'; return v.textTracks.length })") == [1, 1]}
+                      "the film has captions": lambda: page.evaluate("[...document.querySelectorAll('video[controls]')].map(v => { v.textTracks[0].mode = 'showing'; return v.textTracks.length })") == [1]}
             for name, check in checks.items():
                 ok = check()
                 failed += not ok

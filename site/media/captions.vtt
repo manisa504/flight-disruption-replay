@@ -1,76 +1,175 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:03.194 line:74%
+00:00:05.500 --> 00:00:08.194 line:74%
 It is early morning, and every flight is on time.
 
-00:00:03.194 --> 00:00:05.392 line:74%
+00:00:08.194 --> 00:00:10.392 line:74%
 Watch the aircraft with the yellow ring.
 
-00:00:05.392 --> 00:00:06.822 line:74%
+00:00:10.392 --> 00:00:11.822 line:74%
 It has four flights today.
 
-00:00:11.000 --> 00:00:12.584 line:74%
+00:00:16.000 --> 00:00:17.584 line:74%
 A storm builds over one hub.
 
-00:00:12.584 --> 00:00:16.487 line:74%
+00:00:17.584 --> 00:00:21.487 line:74%
 Aircraft wait on the ground, and the ringed aircraft waits with them.
 
-00:00:23.000 --> 00:00:25.294 line:74%
+00:00:28.000 --> 00:00:30.294 line:74%
 It leaves late and lands in a sunny city.
 
-00:00:25.294 --> 00:00:29.380 line:74%
+00:00:30.294 --> 00:00:34.380 line:74%
 The next flight needs this same aircraft, so that flight leaves late too.
 
-00:00:29.380 --> 00:00:32.234 line:74%
+00:00:34.380 --> 00:00:37.234 line:74%
 By the last flight of the day, the delay has grown.
 
-00:00:41.000 --> 00:00:43.079 line:74%
+00:00:46.000 --> 00:00:48.079 line:74%
 The same chain happens to many aircraft.
 
-00:00:43.079 --> 00:00:46.768 line:74%
+00:00:48.079 --> 00:00:51.768 line:74%
 The storm stays over one hub, and the delays spread across the country.
 
-00:00:53.000 --> 00:00:54.485 line:74%
+00:00:58.000 --> 00:00:59.485 line:74%
 A controller has to decide.
 
-00:00:54.485 --> 00:00:56.300 line:74%
+00:00:59.485 --> 00:01:01.300 line:74%
 Which aircraft should move first?
 
-00:01:01.000 --> 00:01:03.731 line:74%
+00:01:06.000 --> 00:01:08.731 line:74%
 Disruption Replay takes the day back to the morning.
 
-00:01:03.731 --> 00:01:06.305 line:74%
+00:01:08.731 --> 00:01:11.305 line:74%
 The system sees only what was known at that hour.
 
-00:01:11.000 --> 00:01:12.916 line:74%
+00:01:16.000 --> 00:01:17.916 line:74%
 The real storm has not arrived yet.
 
-00:01:12.916 --> 00:01:16.802 line:74%
+00:01:17.916 --> 00:01:21.802 line:74%
 The forecast shows it coming, and the system finds the flights at risk.
 
-00:01:22.300 --> 00:01:24.972 line:74%
+00:01:27.300 --> 00:01:29.972 line:74%
 It finds two aircraft of the same type at one airport.
 
-00:01:28.500 --> 00:01:30.487 line:74%
+00:01:33.500 --> 00:01:35.487 line:74%
 A different type of aircraft is rejected.
 
-00:01:33.000 --> 00:01:34.421 line:74%
+00:01:38.000 --> 00:01:39.421 line:74%
 The controller approves the swap.
 
-00:01:36.300 --> 00:01:37.588 line:74%
+00:01:41.300 --> 00:01:42.588 line:74%
 The two aircraft trade routes.
 
-00:01:40.500 --> 00:01:42.676 line:74%
+00:01:45.500 --> 00:01:47.676 line:74%
 This is one sample day, shown twice.
 
-00:01:42.676 --> 00:01:45.639 line:74%
+00:01:47.676 --> 00:01:50.639 line:74%
 With the swap, the ringed aircraft stays on time.
 
-00:01:45.639 --> 00:01:48.298 line:74%
+00:01:50.639 --> 00:01:53.298 line:74%
 The second aircraft absorbs the storm delay.
 
-00:01:52.500 --> 00:01:55.855 line:74%
+00:01:57.500 --> 00:02:00.855 line:74%
 Disruption Replay is built to test swaps on real storm days.
 
-00:01:55.855 --> 00:01:57.197 line:74%
+00:02:00.855 --> 00:02:02.197 line:74%
+This is a research demo.
+
+00:02:06.000 --> 00:02:06.998 line:86%
+That was the idea.
+
+00:02:06.998 --> 00:02:11.432 line:86%
+Here is what was built, and what happened when it was tested on real storm days.
+
+00:02:13.200 --> 00:02:15.398 line:86%
+This is July tenth, twenty twenty-six.
+
+00:02:15.398 --> 00:02:18.521 line:86%
+Each mark is a real Delta flight from federal records.
+
+00:02:18.521 --> 00:02:20.487 line:86%
+A flight that left late is orange.
+
+00:02:20.487 --> 00:02:23.610 line:86%
+At four in the afternoon, thunderstorms reach Atlanta.
+
+00:02:23.610 --> 00:02:28.294 line:86%
+By half past eight, one hundred and forty-five flights are overdue on the ground.
+
+00:02:29.700 --> 00:02:32.666 line:86%
+The replay stops the clock at eight in the morning.
+
+00:02:32.666 --> 00:02:36.097 line:86%
+The system sees which flights have left, how late they are,
+
+00:02:36.097 --> 00:02:37.551 line:86%
+and the weather forecast.
+
+00:02:37.551 --> 00:02:40.052 line:86%
+Everything that happens later stays hidden.
+
+00:02:41.500 --> 00:02:43.332 line:86%
+Three methods suggest swaps.
+
+00:02:43.332 --> 00:02:47.586 line:86%
+They are a simple rule, a standard optimizer, and a Gemini agent.
+
+00:02:47.586 --> 00:02:51.971 line:86%
+Each swap needs two aircraft of the same type, at the same airport,
+
+00:02:51.971 --> 00:02:54.523 line:86%
+with at least thirty minutes of notice.
+
+00:02:54.523 --> 00:02:55.963 line:86%
+Code checks every one.
+
+00:02:57.400 --> 00:02:59.754 line:86%
+In the demo, a person approves each swap.
+
+00:02:59.754 --> 00:03:03.888 line:86%
+At Minneapolis, flight twenty-one oh two is waiting for a late aircraft.
+
+00:03:03.888 --> 00:03:06.816 line:86%
+Another aircraft of the same type takes the flight,
+
+00:03:06.816 --> 00:03:09.055 line:86%
+and it leaves almost two hours earlier.
+
+00:03:10.500 --> 00:03:11.359 line:86%
+Some swaps fail.
+
+00:03:11.359 --> 00:03:14.578 line:86%
+This one was expected to save more than five hours of delay.
+
+00:03:14.578 --> 00:03:18.066 line:86%
+It saved nothing, because the delay only moved to another flight.
+
+00:03:19.500 --> 00:03:23.416 line:86%
+The full test ran once, on twenty storm days that were kept aside.
+
+00:03:23.416 --> 00:03:25.967 line:86%
+The optimizer cut delay on all twenty days,
+
+00:03:25.967 --> 00:03:28.399 line:86%
+but only by about two and a half percent.
+
+00:03:28.399 --> 00:03:32.078 line:86%
+Perfect knowledge of the future would save about five percent.
+
+00:03:33.500 --> 00:03:35.854 line:86%
+The agent was not tested on those days.
+
+00:03:35.854 --> 00:03:40.260 line:86%
+On ten other days, it did about as well as the optimizer, and not better.
+
+00:03:40.260 --> 00:03:43.942 line:86%
+These numbers come from a simulator, and not from an airline.
+
+00:03:45.300 --> 00:03:47.117 line:86%
+Swaps help, but only a little.
+
+00:03:47.117 --> 00:03:51.054 line:86%
+You can replay this day yourself, and switch each swap on or off.
+
+00:03:51.054 --> 00:03:52.508 line:86%
 This is a research demo.

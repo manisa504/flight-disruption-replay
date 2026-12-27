@@ -67,7 +67,7 @@ A second, smaller model estimates the share of departures that will leave at lea
 | Google Cloud | Ran once, was checked and was then deleted. Signing in as the owner failed and was not fixed. | [gate6](reports/gate6.md) |
 | Public demo | Live | [gate7](reports/gate7.md) |
 | Project story | Built, not published yet | [gate8](reports/gate8.md) |
-| Two films | Finished | [gate9](reports/gate9.md) |
+| Film, 3:55 with sound | Finished | [gate9](reports/gate9.md) |
 
 A side study predicts the delays of the storm of December 20, 2026 at Portland and Seattle. It will be scored when the federal records for that month are published. See [reports/winter.md](reports/winter.md).
 
@@ -99,7 +99,7 @@ python -m disruption_replay.gate3
 
 Then `python -m disruption_replay.review 2026-07-10` lets you approve or reject each swap yourself. The Google Cloud setup and its teardown command are described in [infra/README.md](infra/README.md).
 
-The project story is a plain page in [site](site). Open `site/index.html` in a browser to read it and watch both films.
+The project story is a plain page in [site](site). Open `site/index.html` in a browser to read it and watch the film.
 
 ## Where to look
 1. [specs/spec.md](specs/spec.md) says what the project does and why.

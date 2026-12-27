@@ -2,7 +2,7 @@
 
 Note from 2026-12-26: the first video is now a generic two minute Blender film. Gate 9 in specs/tasks.md replaces the length and picture rules below. The rules on logos, voice, captions and invented numbers still apply.
 
-Note from 2026-12-27: a second film shows what was built. video/film.py makes it from the demo data, and video/shots.py makes its four illustrations.
+Note from 2026-12-27: the film is now one piece of 3:55 with music. Its second half shows what was built. video/film.py makes that half from the demo data, and video/shots.py makes its four illustrations.
 
 Use the installed brag skill with this brief. If the skill is not installed, follow this brief directly with Playwright and ffmpeg.
 

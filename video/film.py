@@ -1,10 +1,10 @@
-"""Render the second film: what was built, and what the tests found.
+"""Render the opening and the second half of the film: what was built, and what the tests found.
 
-Run: uv run --no-project --with playwright python video/film.py          every frame, then the silent film
+Run: uv run --no-project --with playwright python video/film.py          every frame, then two silent parts
      uv run --no-project --with playwright python video/film.py 12 45.5  only these seconds, as pictures to check
 
-It needs the four clips from video/shots.py and the built demo (npm run build in demo). The numbers come from
-demo/src and reports/gate4.md. Then "python video/narrate.py solution" adds the voice and the captions.
+It needs the four clips from video/shots.py, the Blender half and the built demo (npm run build in demo). The numbers
+come from demo/src and reports/gate4.md. Then "python video/narrate.py" joins all parts and adds voice, music and captions.
 """
 import base64
 import functools
@@ -20,6 +20,9 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).parent))
+from narrate import BLENDER, OPENING  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "video" / "out" / "solution"
@@ -49,6 +52,7 @@ def prepare():
         frames[name] = len(list(folder.glob("*.jpg")))
     (WORK / "clips.json").write_text(json.dumps({"fps": FPS, "frames": frames}))
     (WORK / "numbers.json").write_text(json.dumps({"came_true_pct": came_true()}))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", BLENDER, "-frames:v", "1", WORK / "first.png"], check=True)
     if (WORK / "app.json").exists():
         return
     (WORK / "app").mkdir(exist_ok=True)
@@ -84,8 +88,9 @@ def render(job):
         page.on("pageerror", lambda e: print("page error:", e))
         page.goto(server(ROOT) + "/video/solution.html")
         page.wait_for_function("window.ready", timeout=60000)
-        for name, t in seconds:
-            (folder / name).write_bytes(base64.b64decode(page.evaluate("t => draw(t)", t)))
+        for name, t in seconds:     # a time below zero belongs to the opening
+            code = "t => draw(t)" if t >= 0 else f"t => drawOpening(t + {OPENING}, {OPENING})"
+            (folder / name).write_bytes(base64.b64decode(page.evaluate(code, t)))
 
 
 def main():
@@ -96,14 +101,17 @@ def main():
         render(([(f"{float(s):06.2f}.jpg", float(s)) for s in sys.argv[1:]], WORK / "check"))
         return
     last = json.loads((ROOT / "video" / "solution.json").read_text())[-1]
-    frames = [(f"{i:05}.jpg", i / FPS) for i in range(round((last["start"] + last["room"] + 2) * FPS))]
+    first = OPENING * FPS
+    frames = [(f"{i:05}.jpg", (i - first) / FPS) for i in range(first + round((last["start"] + last["room"] + 2) * FPS))]
     (WORK / "frames").mkdir(exist_ok=True)
     for old in (WORK / "frames").glob("*.jpg"):
         old.unlink()
     size = -(-len(frames) // WORKERS)
     with ProcessPoolExecutor(WORKERS) as pool:
         list(pool.map(render, [(frames[i:i + size], WORK / "frames") for i in range(0, len(frames), size)]))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", WORK / "frames" / "%05d.jpg", "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p", WORK / "silent.mp4"], check=True)
+    for name, start, count in (("opening", 0, first), ("silent", first, len(frames) - first)):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(start), "-i", WORK / "frames" / "%05d.jpg", "-frames:v", str(count),
+                        "-vf", "scale=out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "15", "-preset", "medium", WORK / f"{name}.mp4"], check=True)
     print(f"Saved {len(frames)} frames, {len(frames) / FPS:.1f} seconds")
 
 

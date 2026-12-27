@@ -1,4 +1,4 @@
-"""Make the illustration shots of the second film with Higgsfield.
+"""Make the illustration shots of the film with Higgsfield.
 
 Run: python video/shots.py price            print what the shots cost, and create nothing
      python video/shots.py stills [name]    make one still image for each shot (cheap)

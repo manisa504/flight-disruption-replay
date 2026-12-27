@@ -1,0 +1,153 @@
+{
+  "chunks": [
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 16000,
+      "positive_styles": [
+        "instrumental",
+        "cinematic documentary score",
+        "soft felt piano",
+        "warm analog pad",
+        "calm",
+        "80 bpm",
+        "minimal",
+        "early morning"
+      ],
+      "negative_styles": [
+        "choir",
+        "epic trailer",
+        "loud drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 42000,
+      "positive_styles": [
+        "instrumental",
+        "low sustained strings",
+        "quiet ticking pulse",
+        "growing tension",
+        "dark storm mood"
+      ],
+      "negative_styles": [
+        "loud drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 8000,
+      "positive_styles": [
+        "instrumental",
+        "suspended",
+        "sparse",
+        "single held string note"
+      ],
+      "negative_styles": [
+        "drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 59000,
+      "positive_styles": [
+        "instrumental",
+        "felt piano",
+        "gentle steady electronic pulse",
+        "curious",
+        "clear",
+        "thoughtful"
+      ],
+      "negative_styles": [
+        "loud drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 74000,
+      "positive_styles": [
+        "instrumental",
+        "light plucked synth",
+        "soft bass",
+        "focused",
+        "steady",
+        "precise"
+      ],
+      "negative_styles": [
+        "loud drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 25000,
+      "positive_styles": [
+        "instrumental",
+        "warm strings",
+        "piano",
+        "restrained",
+        "reflective",
+        "honest"
+      ],
+      "negative_styles": [
+        "loud drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "triumphant",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Instrumental]",
+      "duration_ms": 12000,
+      "positive_styles": [
+        "instrumental",
+        "solo piano",
+        "peaceful",
+        "soft ending",
+        "slowing down",
+        "one soft final chord"
+      ],
+      "negative_styles": [
+        "drums",
+        "lyrics",
+        "singing",
+        "spoken word",
+        "vocals",
+        "whispering"
+      ],
+      "context_adherence": "high"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
-"""Add the narration and captions to a silent film.
+"""Join the parts of the film and add the narration, the music and the captions.
 
-Run: python video/narrate.py            film one, the problem. Use video/clips/01.mp3 to 13.mp3, and ask ElevenLabs for the missing ones
-     python video/narrate.py solution   film two, what was built. Run video/film.py first
-     python video/narrate.py --draft    use the voice of this Mac, only to test the timing
+Run: python video/narrate.py            make video/out/film.mp4. Ask ElevenLabs for each voice clip and the music that are missing
+     python video/narrate.py --draft    use the voice of this Mac and no music, only to test the timing
      python video/narrate.py --check    print the word count and the timing, and create nothing
 
-ElevenLabs needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env. The result goes in video/out.
-Each clip keeps its own start time from the script, so the voice cannot drift away from the picture.
+ElevenLabs needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env. Run video/film.py first.
+The film has three parts: an opening with music, the problem (Blender) and what was built (video/film.py).
+Each clip keeps its own start time from script.json or solution.json, so the voice cannot drift away from the picture.
 """
 import json
 import os
@@ -20,10 +20,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VIDEO = ROOT / "video"
 CLIPS, OUT = VIDEO / "clips", VIDEO / "out"
-# The silent film, its script, its clips, its results, and the height of the captions. Each film has its own text at the bottom edge.
-FILMS = {"problem": (VIDEO / "DisruptionReplay.mp4", "script.json", CLIPS, OUT, "replay", 74),
-         "solution": (OUT / "solution" / "silent.mp4", "solution.json", CLIPS / "solution", OUT / "solution", "solution", 86)}
+BLENDER, WORK = VIDEO / "DisruptionReplay.mp4", OUT / "solution"
+OPENING, PROBLEM = 5, 120      # seconds of the opening and of the Blender half
+DUCK = 0.28                    # the music drops to this share of its volume while the voice speaks
 URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128"
+MUSIC = "https://api.elevenlabs.io/v1/music?output_format=mp3_48000_192"
 MAX_SPEED = 1.1        # a larger change is easy to hear
 CAPTION = 84           # characters in one caption, shown on two lines
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
@@ -34,22 +35,48 @@ def setting(name):
     return os.getenv(name) or (found[1].strip().strip("\"'") if found else "")
 
 
-def ask_elevenlabs(text, path):
-    key, voice = setting("ELEVENLABS_API_KEY"), setting("ELEVENLABS_VOICE_ID")
-    if not key or not voice:
-        raise SystemExit(f"{path.name} is missing. Put ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env, or save the clip in video/clips.")
-    body = {"text": text, "model_id": setting("ELEVENLABS_MODEL") or "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.6, "similarity_boost": 0.75}}
-    request = urllib.request.Request(URL.format(voice=voice), json.dumps(body).encode(), {"xi-api-key": key, "Content-Type": "application/json"})
+def send(url, body, path):
+    request = urllib.request.Request(url, json.dumps(body).encode(), {"xi-api-key": setting("ELEVENLABS_API_KEY"), "Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with urllib.request.urlopen(request, timeout=600) as response:
             path.write_bytes(response.read())
     except urllib.error.HTTPError as error:
-        raise SystemExit(f"ElevenLabs answered {error.code}: {error.read().decode(errors='replace')[:300]}")
+        raise SystemExit(f"ElevenLabs answered {error.code}: {error.read().decode(errors='replace')[:600]}")
+
+
+def ask_elevenlabs(text, path):
+    voice = setting("ELEVENLABS_VOICE_ID")
+    if not setting("ELEVENLABS_API_KEY") or not voice:
+        raise SystemExit(f"{path.name} is missing. Put ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env, or save the clip in video/clips.")
+    send(URL.format(voice=voice), {"text": text, "model_id": setting("ELEVENLABS_MODEL") or "eleven_multilingual_v2",
+                                   "voice_settings": {"stability": 0.6, "similarity_boost": 0.75}}, path)
+
+
+def whole_script():
+    """Every spoken clip with its time in the joined film, its sound file, and the height of its caption.
+    Each half has its own text at the bottom edge, so the captions sit just above it."""
+    halves = (("script.json", CLIPS, "a", OPENING, 74), ("solution.json", CLIPS / "solution", "b", OPENING + PROBLEM, 86))
+    return [{**c, "start": round(c["start"] + shift, 2), "source": folder / f"{c['clip']}.mp3", "id": part + c["clip"], "height": height}
+            for name, folder, part, shift, height in halves for c in json.loads((VIDEO / name).read_text())]
+
+
+def ducking(script, lengths):
+    """The volume of the music over time. It falls before the voice starts and rises again in longer pauses."""
+    spans = []
+    for c, length in zip(script, lengths):
+        if spans and c["start"] - spans[-1][1] < 3:
+            spans[-1][1] = c["start"] + length
+        else:
+            spans.append([c["start"], c["start"] + length])
+    voice = "+".join(f"min(clip((t-{a - .8:.2f})/.8,0,1),clip(({b + 1.2:.2f}-t)/1.2,0,1))" for a, b in spans)
+    return f"1-{1 - DUCK}*min(1,{voice})"
 
 
 def run(*args):
-    return subprocess.run([str(a) for a in args], check=True, capture_output=True, text=True).stdout
+    done = subprocess.run([str(a) for a in args], capture_output=True, text=True)
+    if done.returncode:
+        raise SystemExit(f"{args[0]} failed: {done.stderr[-800:]}")
+    return done.stdout
 
 
 def seconds(path):
@@ -91,40 +118,49 @@ def stamp(s, mark):
 
 
 def main():
-    film, words, clips, out, name, height = FILMS["solution" if "solution" in sys.argv else "problem"]
-    script = json.loads((VIDEO / words).read_text())
+    script, draft = whole_script(), "--draft" in sys.argv
     if "--check" in sys.argv:
         print(f"{len(script)} clips, {sum(len(c['text'].split()) for c in script)} words, {sum(len(c['text']) for c in script)} characters")
         return
-    draft = "--draft" in sys.argv
-    folder = out / "draft" if draft else clips
-    for f in (folder, out):
-        f.mkdir(parents=True, exist_ok=True)
+    (OUT / "voice").mkdir(parents=True, exist_ok=True)
     lengths, factors, late = [], [], []
     for c in script:
-        source = folder / f"{c['clip']}.{'aiff' if draft else 'mp3'}"
+        source = OUT / "voice" / f"{c['id']}.aiff" if draft else c["source"]
         if draft:
             run("say", "-r", "165", "-o", source, c["text"])
         elif not source.exists():
+            source.parent.mkdir(parents=True, exist_ok=True)
             ask_elevenlabs(c["text"], source)
-        clean = out / f"{c['clip']}.wav"
+        clean = OUT / "voice" / f"{c['id']}.wav"
         run("ffmpeg", "-v", "error", "-y", "-i", source, "-af", TRIM, "-ar", "48000", "-ac", "1", clean)
         length, factor = seconds(clean), speed(seconds(clean), c["room"])
-        print(f"{c['clip']}  {length:5.2f} s of {c['room']} s" + ("" if factor == 1 else "  too long" if factor is None else f"  played {factor} times faster"))
-        late += [c["clip"]] if factor is None else []
+        print(f"{c['id']}  {length:5.2f} s of {c['room']} s" + ("" if factor == 1 else "  too long" if factor is None else f"  played {factor} times faster"))
+        late += [c["id"]] if factor is None else []
         factors.append(factor)
         lengths.append(length / (factor or 1))
     if late:
         raise SystemExit(f"Generate these clips again with a faster voice: {', '.join(late)}")
-    inputs = [x for c in script for x in ("-i", out / f"{c['clip']}.wav")]
-    steps = [f"[{i + 1}]atempo={f},adelay={round(c['start'] * 1000)}[a{i}]" for i, (c, f) in enumerate(zip(script, factors))]
-    mix = "".join(f"[a{i}]" for i in range(len(script))) + f"amix=inputs={len(script)}:normalize=0,apad=whole_dur={seconds(film)},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[voice]"
-    result = out / ("draft.mp4" if draft else f"{name}.mp4")
-    run("ffmpeg", "-v", "error", "-y", "-i", film, *inputs, "-filter_complex", ";".join([*steps, mix]), "-map", "0:v", "-map", "[voice]",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", seconds(film), "-movflags", "+faststart", result)
-    shown = cues(script, lengths)
-    (out / "captions.vtt").write_text("WEBVTT\n\n" + "\n".join(f"{stamp(a, '.')} --> {stamp(b, '.')} line:{height}%\n{t}\n" for a, b, t in shown))
-    (out / "captions.srt").write_text("\n".join(f"{i}\n{stamp(a, ',')} --> {stamp(b, ',')}\n{t}\n" for i, (a, b, t) in enumerate(shown, 1)))
+    music = CLIPS / "music.mp3"
+    if not draft and not music.exists():
+        send(MUSIC, {"composition_plan": json.loads((VIDEO / "music.json").read_text()), "model_id": "music_v2_5"}, music)
+    pieces = [WORK / "opening.mp4", BLENDER, WORK / "silent.mp4"]
+    total = sum(map(seconds, pieces))
+    n = len(script)
+    steps = [f"[{i}]setsar=1,format=yuv420p[p{i}]" for i in (0, 2)] + [f"[1]setsar=1,format=yuv420p,fade=out:st={PROBLEM - .5}:d=0.5:color=0x0b141e[p1]", "[p0][p1][p2]concat=n=3:v=1:a=0[picture]"]
+    steps += [f"[{i + 3}]atempo={f},adelay={round(c['start'] * 1000)}[a{i}]" for i, (c, f) in enumerate(zip(script, factors))]
+    steps += ["".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0,apad=whole_dur={total},loudnorm=I=-16.5:TP=-2:LRA=11,aresample=48000,aformat=channel_layouts=stereo[voice]"]
+    if draft:
+        steps += ["[voice]anull[sound]"]
+    else:
+        steps += [f"[{n + 3}]loudnorm=I=-19:TP=-3:LRA=11,aresample=48000,aformat=channel_layouts=stereo,volume='{ducking(script, lengths)}':eval=frame,afade=in:d=0.4,afade=out:st={total - 3.5:.2f}:d=3.5,apad=whole_dur={total}[music]",
+                  "[voice][music]amix=inputs=2:normalize=0,volume=1.6dB,alimiter=limit=0.84:level=false[sound]"]
+    result = OUT / ("draft.mp4" if draft else "film.mp4")
+    inputs = [x for f in [*pieces, *(OUT / "voice" / f"{c['id']}.wav" for c in script), *([] if draft else [music])] for x in ("-i", f)]
+    run("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(steps), "-map", "[picture]", "-map", "[sound]", "-c:v", "libx264", "-crf", "20", "-preset", "slow",
+        "-c:a", "aac", "-b:a", "192k", "-t", total, "-movflags", "+faststart", result)
+    shown = [(a, b, t, c["height"]) for c, length in zip(script, lengths) for a, b, t in cues([c], [length])]
+    (OUT / "captions.vtt").write_text("WEBVTT\n\n" + "\n".join(f"{stamp(a, '.')} --> {stamp(b, '.')} line:{h}%\n{t}\n" for a, b, t, h in shown))
+    (OUT / "captions.srt").write_text("\n".join(f"{i}\n{stamp(a, ',')} --> {stamp(b, ',')}\n{t}\n" for i, (a, b, t, _) in enumerate(shown, 1)))
     print(f"Saved {result.relative_to(ROOT)}, {seconds(result):.1f} seconds")
 
 

@@ -16,7 +16,7 @@
     <p class="name">Disruption Replay</p>
     <h1>The flight is due to leave. Its aircraft is still in the air.</h1>
     <p>On July 10, 2026, flight 2102 was due to leave Minneapolis for Los Angeles at 10:20 AM Eastern time. Its aircraft was still flying in from Boston. The flight left at 12:33 PM, and the same aircraft then ran late on its way back.</p>
-    <p class="actions"><a class="button" href="https://disruption-replay.vercel.app">Replay that day</a> <a href="#films">Watch the films</a></p>
+    <p class="actions"><a class="button" href="https://disruption-replay.vercel.app">Replay that day</a> <a href="#film">Watch the film</a></p>
   </div>
   <p class="credit">Background: illustration made with AI</p>
   <button type="button" id="motion" aria-pressed="false">Pause motion</button>
@@ -40,15 +40,10 @@
   <p class="limit"><strong>Read this with the numbers.</strong> The savings come from a simulator and not from an airline. The recorded day already includes the airline's own swaps, so this does not show that software beats its controllers. When both aircraft had to end the night at the same airport, the optimizer's saving fell to 0.38%.</p>
 </section>
 
-<section id="films">
-  <h2>Two short films</h2>
-  <div class="films">
-    <figure><video controls preload="none" poster="media/poster.jpg" playsinline><source src="media/film.mp4" type="video/mp4"><track kind="captions" src="media/captions.vtt" srclang="en" label="English" default></video>
-      <figcaption><strong>1. The problem</strong> (2:00). One storm spreads delay across the country. This film uses invented sample data.</figcaption></figure>
-    <figure><video controls preload="none" poster="media/solution.jpg" playsinline><source src="media/solution.mp4" type="video/mp4"><track kind="captions" src="media/solution.vtt" srclang="en" label="English" default></video>
-      <figcaption><strong>2. What was built</strong> (1:50). The map, the app and the results are real. Four short scenes are illustrations made with AI, and each one is labelled.</figcaption></figure>
-  </div>
-  <p>The voice in both films is synthetic.</p>
+<section id="film">
+  <h2>The film</h2>
+  <figure class="film"><video controls preload="none" poster="media/poster.jpg" playsinline><source src="media/film.mp4" type="video/mp4"><track kind="captions" src="media/captions.vtt" srclang="en" label="English" default></video>
+    <figcaption><strong>The problem, and what was built</strong> (3:55). The first half shows how one storm spreads delay, with invented sample data. From 2:05, the map, the app and the results are real. Four short scenes are illustrations made with AI, and each one is labelled. The voice and the music are also made with AI.</figcaption></figure>
 </section>
 
 <section>
@@ -63,7 +58,7 @@
     <li><video class="loop" autoplay muted loop playsinline preload="none" poster="media/compare.jpg" aria-hidden="true" tabindex="-1"><source src="media/compare.mp4" type="video/mp4"></video>
       <h3>Count the minutes</h3><p>The simulator plays the rest of the day with and without the swaps. The difference in delay minutes is the score.</p></li>
   </ol>
-  <p class="small">These four clips come from the first film and show sample data.</p>
+  <p class="small">These four clips come from the film and show sample data.</p>
 </section>
 
 <section>
@@ -114,13 +109,14 @@
   <h2>What the data cannot show</h2>
   <p>Public records have no crew, passenger, seat, gate or maintenance information. A swap that looks legal here could be impossible for a real airline. All test days come from one airline, Delta, and one summer.</p>
   <p><a class="button" href="https://disruption-replay.vercel.app">Open the demo and switch the swaps on or off</a></p>
+  <p>The code, the tests and a report for each part are in the <a href="https://github.com/manisa504/flight-disruption-replay">project repository</a>.</p>
 </section>
 </main>
 
 <footer>
   <p><strong>Built by Manisha Shah.</strong> This is a research demo and not an operational aviation tool. No airline, agency or employer endorses it.</p>
   <p>Flight records: <a href="https://www.transtats.bts.gov/">Bureau of Transportation Statistics</a>. Aircraft types: <a href="https://registry.faa.gov/">FAA registry</a>. Observed weather and past airport forecasts: <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>. Outlook weather: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Map: US Census Bureau.</p>
-  <p>First film: Blender. Illustrations: Higgsfield. Voice: ElevenLabs.</p>
+  <p>First half of the film: Blender. Illustrations: Higgsfield. Voice and music: ElevenLabs.</p>
 </footer>
 <script>
 const loops = [...document.querySelectorAll("video.loop")], button = document.getElementById("motion");

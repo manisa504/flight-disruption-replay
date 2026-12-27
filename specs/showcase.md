@@ -2,7 +2,7 @@
 
 1. Open with the airline operations controller's problem in plain words.
 2. Show the main measured result and its limit together.
-3. Embed the two minute film with captions.
+3. Embed the film with captions.
 4. Link to the Vercel demo.
 5. Show the system, decision and delivery diagrams, exported from architecture/replay.drawio.
 6. Show the comparison with the baselines, including any that won.

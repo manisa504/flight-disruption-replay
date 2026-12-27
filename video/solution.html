@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- The second film. video/film.py calls draw(t) for each frame. All numbers come from the demo's data files. -->
+<!-- The opening and the second half of the film. video/film.py calls draw(t) for each frame. All numbers come from the demo's data files. -->
 <html lang="en"><meta charset="utf-8"><title>Disruption Replay, film two</title><style>body{margin:0;background:#0b141e}canvas{display:block}</style>
 <canvas id="c" width="1920" height="1080"></canvas>
 <script type="module">
@@ -153,7 +153,7 @@ function limits(t) {
 }
 
 const SCENES = [
-  ["storm", 0, S.day - .5, async t => { const p = await shot("storm", t); cover(p, 1 + t * .004); shade(.35, .45); fade(ease((t - .6) / .5), () => { sign("Disruption Replay: what was built", 960, 200, 52); }); tag("Illustration made with AI"); }],
+  ["storm", 0, S.day - .5, async t => { const p = await shot("storm", t); cover(p, 1 + t * .004); shade(.35, .45); fade(ease((t - .6) / .5), () => { sign("What was built", 960, 200, 52); }); tag("Illustration made with AI"); }],
   ["day", S.day - .5, S.hidden - .5, async t => theDay(t)],
   ["hidden", S.hidden - .5, S.check - .5, async t => hidden(t)],
   ["methods", S.check - .5, S.check + 7, async t => methods(t)],
@@ -172,6 +172,13 @@ window.draw = async t => {
     await f(t);
     const dark = Math.max(1 - (t - a) / .25, 1 - (b - t) / (b === END ? .8 : .25), 0); if (dark > 0) { c.fillStyle = C.bg; c.globalAlpha = clamp(dark); c.fillRect(0, 0, 1920, 1080); c.globalAlpha = 1; }
   }
+  return document.getElementById("c").toDataURL("image/jpeg", .94).slice(23);
+};
+// The opening: the first picture of the Blender half appears slowly while the music starts.
+window.drawOpening = async (t, length) => {
+  c.globalAlpha = 1; c.drawImage(await picture("/video/out/solution/first.png"), 0, 0, 1920, 1080);
+  c.fillStyle = C.bg; c.globalAlpha = clamp(1 - ease(t / 2.2)); c.fillRect(0, 0, 1920, 1080); c.globalAlpha = 1;
+  fade(Math.min(ease((t - .8) / 1), ease((length - .3 - t) / .6)), () => sign("Disruption Replay", 960, 200, 64));
   return document.getElementById("c").toDataURL("image/jpeg", .94).slice(23);
 };
 window.ready = true;
