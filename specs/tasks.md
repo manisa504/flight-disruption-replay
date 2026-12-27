@@ -72,7 +72,7 @@ Pass when: The Vercel URL opens in a private window with no login and no console
 1. [x] T801 Replace the starter in site with the project story from specs/showcase.md.
 2. [x] T802 Lead with the user's problem, then the main result, then the three diagrams.
 3. [x] T803 Link to the Vercel demo and the repository. Both links are on the page.
-4. [ ] T804 Publish through .github/workflows/pages.yml.
+4. [x] T804 Publish through .github/workflows/pages.yml.
 
 Pass when: The Pages URL opens in a private window and every link works.
 

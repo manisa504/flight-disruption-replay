@@ -1,8 +1,8 @@
 {
   "date": "2026-12-27",
   "built": true,
-  "published": false,
-  "gate_condition_met": false,
+  "published": true,
+  "gate_condition_met": true,
   "browser_checks": {
     "passed": 10,
     "total": 10,
@@ -12,15 +12,13 @@
     ]
   },
   "links": {
-    "answered": 4,
-    "total": 5,
-    "no_answer": [
-      "mesonet.agron.iastate.edu"
+    "opened": 6,
+    "total": 6,
+    "needed_more_than_one_attempt": [
+      "mesonet.agron.iastate.edu",
+      "github.com/manisa504/flight-disruption-replay"
     ]
   },
-  "open": [
-    "public repository",
-    "repository link",
-    "publish through GitHub Pages"
-  ]
+  "open": [],
+  "address": "https://manisa504.github.io/flight-disruption-replay/"
 }

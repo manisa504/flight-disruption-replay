@@ -2,7 +2,7 @@
 
 **When a storm hits an airline hub, one late aircraft makes the next flight late, and then the one after that. This project measures how much of that delay aircraft swaps could remove, on real storm days.**
 
-[Try the demo](https://disruption-replay.vercel.app). It needs no login.
+[Try the demo](https://disruption-replay.vercel.app), or [read the story and watch the film](https://manisa504.github.io/flight-disruption-replay/). Neither needs a login.
 
 [![The demo at 8:15 PM on July 10, 2026, with a map of flights, two delay totals and three swaps](docs/demo.png)](https://disruption-replay.vercel.app)
 
@@ -66,7 +66,7 @@ A second, smaller model estimates the share of departures that will leave at lea
 | Weather outlook | Finished | [gate5](reports/gate5.md) |
 | Google Cloud | Ran once, was checked and was then deleted. Signing in as the owner failed and was not fixed. | [gate6](reports/gate6.md) |
 | Public demo | Live | [gate7](reports/gate7.md) |
-| Project story | Built, not published yet | [gate8](reports/gate8.md) |
+| Project story | Live | [gate8](reports/gate8.md) |
 | Film, 3:55 with sound | Finished | [gate9](reports/gate9.md) |
 
 A side study predicts the delays of the storm of December 20, 2026 at Portland and Seattle. It will be scored when the federal records for that month are published. See [reports/winter.md](reports/winter.md).
@@ -99,7 +99,7 @@ python -m disruption_replay.gate3
 
 Then `python -m disruption_replay.review 2026-07-10` lets you approve or reject each swap yourself. The Google Cloud setup and its teardown command are described in [infra/README.md](infra/README.md).
 
-The project story is a plain page in [site](site). Open `site/index.html` in a browser to read it and watch the film.
+The project story is a plain page in [site](site). It is published at https://manisa504.github.io/flight-disruption-replay/.
 
 ## Where to look
 1. [specs/spec.md](specs/spec.md) says what the project does and why.
