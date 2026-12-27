@@ -81,7 +81,7 @@ The model proposes, code checks and calculates, and a person approves. In the sc
 ![Decision flow across Python code, Gemini and the controller](docs/diagrams/decision.png)
 
 ### Planning one hour
-The agent has four tools: `get_state`, `list_swaps`, `test_plan` and `submit_plan`. It has at most six steps for each hour. Code rejects a plan with an unknown swap, too many swaps, or a number in its reasons that no tool returned.
+The agent has four tools: `get_state`, `list_swaps`, `test_plan` and `submit_plan`. It has at most six steps for each hour. Code rejects a proposed swap that is not on the checked list, that uses an aircraft twice, or that is over the hourly limit. When a reason has a number that no tool returned, code replaces it with its own reason.
 
 ![Sequence of twelve messages between the replay code, the agent code, the Gemini API, the swap rules and the saved plan](docs/diagrams/agent-sequence.png)
 
