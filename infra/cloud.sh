@@ -38,7 +38,7 @@ case "${1:-}" in
     prepare
     tf apply -target=google_artifact_registry_repository_iam_member.build_store \
       -target=google_storage_bucket_iam_member.build_read -target=google_project_iam_member.build_log "${@:2}"
-    cloud builds submit . --config=infra/cloudbuild.yaml --substitutions="_IMAGE=$REPO/app:latest" \
+    cloud builds submit . --region="$REGION" --config=infra/cloudbuild.yaml --substitutions="_IMAGE=$REPO/app:latest" \
       --gcs-source-staging-dir="gs://$(tf output -raw bucket)/source" \
       --service-account="projects/$TF_VAR_project/serviceAccounts/disruption-replay-build@$TF_VAR_project.iam.gserviceaccount.com"
     current_image

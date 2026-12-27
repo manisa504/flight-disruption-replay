@@ -1,0 +1,98 @@
+{
+  "checked_utc": "2026-12-27T01:40:28+00:00",
+  "region": "us-central1",
+  "checks": [
+    {
+      "check": "a visitor without a login cannot open /",
+      "passed": true,
+      "detail": "status 302, accounts.google.com"
+    },
+    {
+      "check": "a visitor without a login cannot open /api/summary",
+      "passed": true,
+      "detail": "status 302, accounts.google.com"
+    },
+    {
+      "check": "a visitor without a login cannot open /api/outlook",
+      "passed": true,
+      "detail": "status 302, accounts.google.com"
+    },
+    {
+      "check": "the check job finished without an error",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "a query above the cost cap is refused",
+      "passed": true,
+      "detail": "500 Query exceeded limit for bytes billed: 52428800. 190840832 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 52428800. 190840832 or higher requ"
+    },
+    {
+      "check": "a query without a date is refused",
+      "passed": true,
+      "detail": "400 Cannot query over table 'PROJECT.disruption_replay.flights' without a filter over column(s) 'flight_date' that can be used for partition elimination; reason: invalidQuery, l"
+    },
+    {
+      "check": "replay of 2026-06-23 equals the published result",
+      "passed": true,
+      "detail": "38049 minutes"
+    },
+    {
+      "check": "replay of 2026-06-28 equals the published result",
+      "passed": true,
+      "detail": "22941 minutes"
+    },
+    {
+      "check": "replay of 2026-07-05 equals the published result",
+      "passed": true,
+      "detail": "93392 minutes"
+    },
+    {
+      "check": "replay of 2026-07-09 equals the published result",
+      "passed": true,
+      "detail": "86283 minutes"
+    },
+    {
+      "check": "replay of 2026-07-10 equals the published result",
+      "passed": true,
+      "detail": "94781 minutes"
+    },
+    {
+      "check": "replay of 2026-07-13 equals the published result",
+      "passed": true,
+      "detail": "69145 minutes"
+    },
+    {
+      "check": "replay of 2026-07-17 equals the published result",
+      "passed": true,
+      "detail": "101281 minutes"
+    },
+    {
+      "check": "replay of 2026-08-05 equals the published result",
+      "passed": true,
+      "detail": "47444 minutes"
+    },
+    {
+      "check": "replay of 2026-08-14 equals the published result",
+      "passed": true,
+      "detail": "56004 minutes"
+    },
+    {
+      "check": "replay of 2026-09-11 equals the published result",
+      "passed": true,
+      "detail": "100010 minutes"
+    },
+    {
+      "check": "the app account cannot delete rows",
+      "passed": true,
+      "detail": "403 Access Denied: Table PROJECT:disruption_replay.fleet: Permission bigquery.tables.updateData denied on table PROJECT:disruption_replay.fleet (or it may"
+    },
+    {
+      "check": "the live outlook answers",
+      "passed": true,
+      "detail": "53 hours"
+    }
+  ],
+  "queries": 30,
+  "megabytes_billed": 210
+}
