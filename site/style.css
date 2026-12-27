@@ -36,8 +36,10 @@ figcaption { color: var(--soft); font-size: .95rem; margin-top: .6rem; max-width
 table { width: 100%; min-width: 38rem; border-collapse: collapse; margin: .5rem 0 1rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .8rem 1rem .8rem 0; border-top: 1px solid var(--line); } thead th { border: 0; font-size: .95rem; color: var(--soft); font-weight: 400; }
 td i { display: inline-block; height: .9em; width: calc(var(--v) * 1.7rem); margin-right: .7rem; vertical-align: -.08em; background: #6d86a0; } .best { color: var(--mark); } .best i { background: var(--mark); } .limit-row i { background: none; border: 2px solid var(--soft); }
-.diagram { margin: 1.8rem 0 2.6rem; } .diagram .scroll { border: 1px solid var(--line); } .diagram img { width: 100%; min-width: 56rem; }
+.diagram { margin: 1.8rem 0 2.6rem; } .diagram .scroll { background: #fff; border-radius: 6px; padding: .8rem; } .diagram img { width: 100%; min-width: 56rem; }
 dl { margin: 0; } dt { font-weight: 700; font-size: 1.15rem; padding-top: 1.2rem; border-top: 1px solid var(--line); } dd { margin: .3rem 0 1.4rem; max-width: 72ch; color: var(--soft); }
 .failed { padding: 0; margin: 0; list-style: none; } .failed li { padding: .9rem 0 .9rem 1.2rem; border-left: 4px solid var(--late); margin-bottom: .8rem; max-width: 74ch; color: var(--soft); } .failed strong { color: var(--ink); }
 footer { max-width: 76rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 3rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--soft); } footer p { max-width: 90ch; }
+nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 0 1.5rem; overflow-x: auto; padding: 0 clamp(1rem, 4vw, 3rem); background: var(--bg); border-bottom: 1px solid var(--line); } nav a { flex: none; padding: .7rem 0; color: var(--soft); font-size: .95rem; text-decoration: none; } nav a:hover { color: var(--mark); } [id] { scroll-margin-top: 4rem; }
+section > h3 { margin-top: 1.8rem; } .plain { padding-left: 1.2rem; max-width: 72ch; color: var(--soft); } .plain strong { color: var(--ink); } .plain li { margin-bottom: .5rem; }
 @media (max-width: 46rem) { :root { font-size: 17px; } .hero::after { background: linear-gradient(0deg, var(--bg), rgb(11 20 30 / .72) 40%); } .hero-text { padding-bottom: 8rem; } }

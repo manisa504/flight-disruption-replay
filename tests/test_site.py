@@ -26,9 +26,26 @@ def test_t801_table_equals_the_results_of_the_demo():
 
 
 def test_t802_order_is_problem_then_result_with_limit_then_diagrams():
-    places = [PAGE.index(s) for s in ("The controller's problem", "2.45%", "Read this with the numbers", "0.38%", 'id="film"', "system.svg", "decision.svg", "delivery.svg")]
+    places = [PAGE.index(s) for s in ('id="why"', "25.9%", 'id="day"', "chain.svg", "2.45%", "Read this with the numbers", "0.38%", 'id="film"', "data-flow.svg", "agent-sequence.svg", "evaluation.svg", "system.svg", "delivery.svg")]
     assert places == sorted(places)
     assert "not an operational aviation tool" in TEXT and "No airline, agency or employer endorses it" in TEXT
+
+
+def test_t802_business_numbers_equal_the_measured_ones():
+    case = json.loads((ROOT / "reports" / "business_case.json").read_text())["all_reporting_airlines"]
+    readme = (ROOT / "README.md").read_text()
+    assert case["flown_flights"] // 100_000 == 23 and 24 < case["late_arrivals_pct"] < 27
+    for text in (f"{case['late_aircraft_pct']}%", f"{case['late_arrivals_pct']}%", "$98.41"):
+        assert text in TEXT and text in readme, text
+
+
+def test_t804_ten_diagrams_are_on_the_page_and_in_the_readme():
+    pages = re.findall(r'<diagram id="([^"]+)"', (ROOT / "architecture" / "replay.drawio").read_text())
+    readme = (ROOT / "README.md").read_text()
+    assert len(pages) == 10
+    for name in pages:
+        assert f'src="media/{name}.svg"' in PAGE and f"docs/diagrams/{name}.png" in readme, name
+        assert (ROOT / "docs" / "diagrams" / f"{name}.png").exists()
 
 
 def test_t803_every_local_file_exists_and_the_demo_is_linked():

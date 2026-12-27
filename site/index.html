@@ -9,28 +9,47 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#story">Skip to the story</a>
+<a class="skip" href="#why">Skip to the story</a>
 <header class="hero">
   <video class="loop" autoplay muted loop playsinline poster="media/apron.jpg" aria-hidden="true" tabindex="-1"><source src="media/apron.mp4" type="video/mp4"></video>
   <div class="hero-text">
     <p class="name">Disruption Replay</p>
-    <h1>The flight is due to leave. Its aircraft is still in the air.</h1>
-    <p>On July 10, 2026, flight 2102 was due to leave Minneapolis for Los Angeles at 10:20 AM Eastern time. Its aircraft was still flying in from Boston. The flight left at 12:33 PM, and the same aircraft then ran late on its way back.</p>
-    <p class="actions"><a class="button" href="https://disruption-replay.vercel.app">Replay that day</a> <a href="#film">Watch the film</a></p>
+    <h1>One late aircraft delays the next flight.</h1>
+    <p>From June to September 2026, 41.6% of the delay minutes that US airlines reported came from an aircraft that was late from its previous flight. This project measures how much of that chain an airline could break by swapping aircraft.</p>
+    <p class="actions"><a class="button" href="https://disruption-replay.vercel.app">Replay a storm day</a> <a href="#film">Watch the film</a></p>
   </div>
   <p class="credit">Background: illustration made with AI</p>
   <button type="button" id="motion" aria-pressed="false">Pause motion</button>
 </header>
 
-<main id="story">
-<section class="text">
-  <h2>The controller's problem</h2>
-  <p>An airline operations controller had one more option for flight 2102. Another aircraft of the same type stood at the same airport, and its own flight was not due until 1:45 PM. The two aircraft could trade routes.</p>
-  <p>In the simulator, that swap lets flight 2102 leave 118 minutes earlier, and the other flight is not delayed. The controller cannot be sure of that in the morning. The storm in Atlanta, the next delays and the later cancellations have not happened yet.</p>
-  <p>Many software agents now claim to make this choice. I found nine public ones. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome. This project replays real days and counts the minutes.</p>
+<nav aria-label="Sections"><a href="#why">Business problem</a><a href="#day">One aircraft's day</a><a href="#result">Result</a><a href="#film">Film</a><a href="#method">Method</a><a href="#agent">Agent</a><a href="#test">Test</a><a href="#system">Architecture</a><a href="#limits">Limits</a></nav>
+
+<main>
+<section id="why">
+  <h2>Why this project exists</h2>
+  <p>An aircraft flies several flights in a day. When a storm makes it late in the morning, its later flights start late too, even in cities with clear skies.</p>
+  <div class="numbers">
+    <p><b>1 in 4</b> flights arrived at least 15 minutes late (25.9% of 2.4 million flown flights, June to September 2026)</p>
+    <p><b>41.6%</b> of the delay minutes on those late flights came from an aircraft that arrived late from its previous flight</p>
+    <p><b>$98.41</b> was the average cost to US passenger airlines of one minute of taxi and flight time in 2025</p>
+  </div>
+  <p class="limit"><strong>What these numbers cover.</strong> The first two are counted from federal records and cover flights that arrived at least 15 minutes late. The cost comes from <a href="https://www.airlines.org/dataset/u-s-passenger-carrier-delay-costs/">Airlines for America</a>. It does not cover waiting at a gate, so this project does not turn its saved minutes into dollars.</p>
+  <h3>The decision</h3>
+  <p>An airline operations controller has minutes to act when an aircraft runs late. One option is a swap: the late aircraft and a ready aircraft of the same type trade their remaining flights. A good swap stops the delay. A bad swap moves it to other passengers.</p>
+  <h3>The gap</h3>
+  <p>Many software agents now claim to make this choice. I found nine public ones. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome. An airline that wants to buy or build such an agent cannot tell from them whether swaps are worth the effort.</p>
+  <h3>The question</h3>
+  <p>This project replays real storm days and asks how many delay minutes each method would have removed, using only what was known at each hour.</p>
 </section>
 
-<section class="answer">
+<section id="day">
+  <h2>One aircraft's day</h2>
+  <p>On July 10, 2026, flight 2102 was due to leave Minneapolis for Los Angeles at 10:20 AM Eastern time. Its aircraft was still flying in from Boston. The flight left at 12:33 PM, and the same aircraft then ran late on its way back.</p>
+  <p>Another aircraft of the same type stood at the same airport, and its own flight was not due until 1:45 PM. The two aircraft could trade routes. In the simulator, flight 2102 then leaves 118 minutes earlier, and the other flight still leaves as it did that day.</p>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="The delay chain"><img src="media/chain.svg" width="1211" height="641" loading="lazy" alt="A timeline of two Boeing 757-200 aircraft. In the recorded day, one aircraft flies the Los Angeles flight 133 minutes late, the return 95 minutes late and the Boston flight 27 minutes late. After the swap, the second aircraft flies them 15, 6 and 12 minutes late."></div><figcaption><strong>The delay chain.</strong> The top half is the federal record. The bottom half is simulated. <a href="media/chain.svg">Open the full diagram</a></figcaption></figure>
+</section>
+
+<section class="answer" id="result">
   <h2>Swaps help, but only a little</h2>
   <div class="numbers">
     <p><b>2.45%</b> less delay with a standard optimizer, on 20 storm days that were kept aside and scored once</p>
@@ -46,7 +65,7 @@
     <figcaption><strong>The problem, and what was built</strong> (3:55). The first half shows how one storm spreads delay, with invented sample data. From 2:05, the map, the app and the results are real. Four short scenes are illustrations made with AI, and each one is labelled. The voice and the music are also made with AI.</figcaption></figure>
 </section>
 
-<section>
+<section id="method">
   <h2>How a replay works</h2>
   <ol class="steps">
     <li><video class="loop" autoplay muted loop playsinline preload="none" poster="media/storm.jpg" aria-hidden="true" tabindex="-1"><source src="media/storm.mp4" type="video/mp4"></video>
@@ -59,10 +78,21 @@
       <h3>Count the minutes</h3><p>The simulator plays the rest of the day with and without the swaps. The difference in delay minutes is the score.</p></li>
   </ol>
   <p class="small">These four clips come from the film and show sample data.</p>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Data flow"><img src="media/data-flow.svg" width="1201" height="736" loading="lazy" alt="Four public sources become prepared tables. The replay builds aircraft chains, hides later facts, runs a planner and the simulator, and writes reports. A copy of three tables went to Cloud Storage, BigQuery and Cloud Run and was later deleted."></div><figcaption><strong>Data flow.</strong> 2,418,202 flight records become one score for each method. <a href="media/data-flow.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Data lifecycle"><img src="media/data-lifecycle.svg" width="1201" height="613" loading="lazy" alt="Eight stages: collect, check, clean, store, reveal, use, publish and remove. Each stage names the file that controls it."></div><figcaption><strong>Data lifecycle.</strong> Each stage names the file or test that controls it. Raw files never enter the repository. <a href="media/data-lifecycle.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Simulator"><img src="media/simulator.svg" width="1202" height="591" loading="lazy" alt="A departure takes the latest of three times: the schedule, the time when the aircraft is ready, and the swap notice. The flight adds its own delay and its flight time. The arrival sets when the same aircraft is ready again."></div><figcaption><strong>Simulator.</strong> A swap changes only which aircraft flies, so the comparison is about that choice alone. <a href="media/simulator.svg">Open the full diagram</a></figcaption></figure>
 </section>
 
-<section>
-  <h2>The comparison</h2>
+<section id="agent">
+  <h2>What the Gemini agent may and may not do</h2>
+  <p>The agent reads the situation and picks swaps through four tools. It cannot calculate a delay or invent a swap, because code does both. On the 10 development days it made 150 hourly decisions. In 135 of them a legal swap existed, and the agent returned a valid plan every time. In 60 of those it chose the same swaps as the optimizer.</p>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Decision flow"><img src="media/decision.svg" width="1201" height="661" loading="lazy" alt="Python code hides later data. Gemini proposes swaps. Code checks the type, airport and notice, rejects or simulates each swap, and the controller approves or rejects it."></div><figcaption><strong>Decision flow.</strong> In the scored tests, code approved every legal swap so that the test could be repeated. <a href="media/decision.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Agent sequence"><img src="media/agent-sequence.svg" width="1201" height="911" loading="lazy" alt="Twelve messages between the replay code, the agent code, the Gemini API, the swap rules and the saved plan. The model asks for tools at most six times for each hour, and code checks its plan before any swap is applied."></div><figcaption><strong>Agent sequence.</strong> Every number that the model sees comes from code. <a href="media/agent-sequence.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Approval sequence"><img src="media/approval-sequence.svg" width="1201" height="881" loading="lazy" alt="Fourteen messages between the controller, the app page, the Cloud Run app, BigQuery and the simulator, from choosing an hour to seeing the effect of an approved swap."></div><figcaption><strong>Approval sequence.</strong> The server checks a swap again after the person approves it. <a href="media/approval-sequence.svg">Open the full diagram</a></figcaption></figure>
+</section>
+
+<section id="test">
+  <h2>How the methods were tested</h2>
   <p>Every method had the same information and the same limits. The optimizer won, and the Gemini agent did not beat it.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Results table">
   <table>
@@ -75,14 +105,20 @@
     </tbody>
   </table></div>
   <p class="small">Each figure is the share of all delay minutes that the swaps removed. On the development days, the agent and the optimizer are too close to separate. The agent has no held out result because the model budget was closed before that test.</p>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Evaluation design"><img src="media/evaluation.svg" width="1201" height="623" loading="lazy" alt="122 days are sorted by a weather rule into 33 normal, 34 storm and 55 other days. The storm days split into 10 development days, 20 held out days and 4 spare days."></div><figcaption><strong>Evaluation design.</strong> The held out days were frozen in a file before the test and scored once. <a href="media/evaluation.svg">Open the full diagram</a></figcaption></figure>
 </section>
 
-<section>
-  <h2>What ran, and where</h2>
-  <p>The tests ran on one computer. The app also ran on Google Cloud for about 15 minutes, passed 18 of 19 checks and was then deleted. The public demo uses stored results and calls no model.</p>
-  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="System diagram"><img src="media/system.svg" width="1460" height="850" loading="lazy" alt="Federal flight files, weather and the FAA registry feed Python and DuckDB on a local computer. The simulator and the methods save plans and results. Those results feed the public demo on Vercel. Prepared tables were also loaded into BigQuery for a Cloud Run app on Google Cloud, which was later deleted."></div><figcaption>The system. <a href="media/system.svg">Open the full diagram</a></figcaption></figure>
-  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Decision diagram"><img src="media/decision.svg" width="1500" height="570" loading="lazy" alt="Python code hides later data. The model proposes swaps. Code checks the type, airport and time, and simulates the delay. The controller approves or rejects each swap. Code then moves the clock and compares the day with no action."></div><figcaption>Who decides at each step. In the scored tests, code approved every legal swap so that the test could be repeated. <a href="media/decision.svg">Open the full diagram</a></figcaption></figure>
-  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Delivery diagram"><img src="media/delivery.svg" width="1490" height="590" loading="lazy" alt="Claude Code built the project one gate at a time from written specifications. Manisha approved each gate before anything was deployed, published or pushed."></div><figcaption>How the project was built. <a href="media/delivery.svg">Open the full diagram</a></figcaption></figure>
+<section id="system">
+  <h2>Architecture and delivery</h2>
+  <p>The study ran on one computer, which kept its cost low. The app also ran on Google Cloud for about 15 minutes with Cloud Run, BigQuery, Cloud Storage and Identity Aware Proxy. Terraform created 33 resources, 18 of 19 checks passed, and Terraform then deleted everything. The public demo uses stored results and calls no model.</p>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="System architecture"><img src="media/system.svg" width="1201" height="831" loading="lazy" alt="Public data feeds DuckDB, the replay and the planners on a local computer. The agent calls the Gemini API. Saved results feed the public demo. A Google Cloud project held Cloud Storage, BigQuery, Cloud Run, Identity Aware Proxy, Cloud Build, Artifact Registry and Cloud Logging."></div><figcaption><strong>System architecture.</strong> Colour icons mark Google services. Grey icons mark everything else. <a href="media/system.svg">Open the full diagram</a></figcaption></figure>
+  <figure class="diagram"><div class="scroll" tabindex="0" role="region" aria-label="Delivery"><img src="media/delivery.svg" width="1201" height="641" loading="lazy" alt="Claude Code builds one gate from a written specification and reports the tests. Manisha Shah approves each gate before anything goes to Google Cloud, GitHub or Vercel."></div><figcaption><strong>Delivery.</strong> I approved each gate before anything was deployed, published or pushed. <a href="media/delivery.svg">Open the full diagram</a></figcaption></figure>
+  <h3>How the work was kept under control</h3>
+  <ul class="plain">
+    <li><strong>Tests:</strong> each requirement has a test that names it, and GitHub runs the tests on every push.</li>
+    <li><strong>Cost:</strong> a budget alert came before any other cloud resource. BigQuery refused queries above 50 MB. The agent runs cost about $6.</li>
+    <li><strong>Security:</strong> the app's account could read the tables but could not delete rows. No key or raw data is in the repository.</li>
+  </ul>
 </section>
 
 <section>
@@ -105,7 +141,7 @@
   </ul>
 </section>
 
-<section class="text">
+<section class="text" id="limits">
   <h2>What the data cannot show</h2>
   <p>Public records have no crew, passenger, seat, gate or maintenance information. A swap that looks legal here could be impossible for a real airline. All test days come from one airline, Delta, and one summer.</p>
   <p><a class="button" href="https://disruption-replay.vercel.app">Open the demo and switch the swaps on or off</a></p>
@@ -115,8 +151,8 @@
 
 <footer>
   <p><strong>Built by Manisha Shah.</strong> This is a research demo and not an operational aviation tool. No airline, agency or employer endorses it.</p>
-  <p>Flight records: <a href="https://www.transtats.bts.gov/">Bureau of Transportation Statistics</a>. Aircraft types: <a href="https://registry.faa.gov/">FAA registry</a>. Observed weather and past airport forecasts: <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>. Outlook weather: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Map: US Census Bureau.</p>
-  <p>First half of the film: Blender. Illustrations: Higgsfield. Voice and music: ElevenLabs.</p>
+  <p>Flight records: <a href="https://www.transtats.bts.gov/">Bureau of Transportation Statistics</a>. Aircraft types: <a href="https://registry.faa.gov/">FAA registry</a>. Observed weather and past airport forecasts: <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>. Outlook weather: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Cost of delay: <a href="https://www.airlines.org/dataset/u-s-passenger-carrier-delay-costs/">Airlines for America</a>. Map: US Census Bureau.</p>
+  <p>First half of the film: Blender. Illustrations: Higgsfield. Voice and music: ElevenLabs. Diagram icons: Google Cloud icons and Material Symbols.</p>
 </footer>
 <script>
 const loops = [...document.querySelectorAll("video.loop")], button = document.getElementById("motion");

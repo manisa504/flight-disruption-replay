@@ -15,5 +15,8 @@ It opens with flight 2102 on July 10, 2026, which left 133 minutes late because 
 ## What was corrected
 The system diagram showed services that never ran on Google Cloud: an agent service, an optimizer service, Firestore and Secret Manager. It now shows what ran on the local computer and what ran on Google Cloud. The delivery diagram had the same kind of error and is also corrected.
 
+## Change after the first release
+The page now opens with the business problem, measured in reports/business_case.json, and then tells the story of flight 2102. It shows ten diagrams in place of three. They were redrawn with official Google Cloud icons, and architecture/build_diagrams.py writes them. The README has the same order and the same diagrams.
+
 ## Limits
 1. It was not tested in Safari or Firefox, or with a screen reader.

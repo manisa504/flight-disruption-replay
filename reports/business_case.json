@@ -1,0 +1,27 @@
+{
+  "source": "Bureau of Transportation Statistics, Reporting Carrier On Time Performance",
+  "from": "2026-06-01",
+  "to": "2026-09-30",
+  "all_reporting_airlines": {
+    "flown_flights": 2375476,
+    "cancelled_flights": 42726,
+    "late_arrivals": 614967,
+    "late_arrivals_pct": 25.9,
+    "delay_minutes_with_a_cause": 46652545,
+    "late_aircraft_minutes": 19387100,
+    "late_aircraft_pct": 41.6,
+    "weather_pct": 6.1,
+    "flights_delayed_by_late_aircraft": 340132
+  },
+  "DL": {
+    "flown_flights": 356389,
+    "cancelled_flights": 4654,
+    "late_arrivals": 74180,
+    "late_arrivals_pct": 20.8,
+    "delay_minutes_with_a_cause": 5431862,
+    "late_aircraft_minutes": 1603256,
+    "late_aircraft_pct": 29.5,
+    "weather_pct": 4.8,
+    "flights_delayed_by_late_aircraft": 31436
+  }
+}

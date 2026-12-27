@@ -7,7 +7,7 @@ Replays a real storm day and measures whether an agent's aircraft swaps would ha
 2. specs/plan.md says how to build it on Google Cloud.
 3. specs/data.md lists the data and its limits.
 4. specs/tasks.md lists the gates in order.
-5. architecture/replay.drawio holds the system, decision and delivery diagrams.
+5. architecture/replay.drawio holds the ten architecture diagrams. architecture/build_diagrams.py writes it.
 
 ## Way of working
 1. The specification comes first. If code and specification disagree, stop and ask which one is right.

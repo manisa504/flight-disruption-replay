@@ -1,27 +1,52 @@
 # Disruption Replay
 
-**When a storm hits an airline hub, one late aircraft makes the next flight late, and then the one after that. This project measures how much of that delay aircraft swaps could remove, on real storm days.**
+**One late aircraft delays the next flight, and then the one after that. This project replays real storm days from federal flight records and measures how much of that delay aircraft swaps could remove.**
 
-[Try the demo](https://disruption-replay.vercel.app), or [read the story and watch the film](https://manisa504.github.io/flight-disruption-replay/). Neither needs a login.
+[Try the demo](https://disruption-replay.vercel.app) | [Read the story and watch the film](https://manisa504.github.io/flight-disruption-replay/) | [See the results](#the-result) | [See the architecture](#architecture)
 
 [![The demo at 8:15 PM on July 10, 2026, with a map of flights, two delay totals and three swaps](docs/demo.png)](https://disruption-replay.vercel.app)
 
 This is a research demo by Manisha Shah. It is not an operational aviation tool, and no airline or agency endorses it.
 
-## The problem
-An airline operations controller has minutes to decide what to do when an aircraft runs late. One option is a swap: a late aircraft and a ready aircraft of the same type trade their remaining flights.
+## Summary
 
-I found nine public airline recovery agents that propose such decisions. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome. This project replays real days from federal flight records, gives each method only what was known at that hour, and counts the delay minutes.
+| Question | Answer |
+|---|---|
+| What is the business problem? | 41.6% of the delay minutes that US airlines reported from June to September 2026 came from an aircraft that was late from its previous flight. |
+| What was built? | A replay of real storm days, a delay simulator, three planners (a simple rule, an optimizer and a Gemini agent), an approval app and a public demo. |
+| What was found? | On 20 storm days that were scored once, the optimizer removed 2.45% of the delay. Perfect knowledge of the future would have removed 5.06%. |
+| Did the AI agent win? | No. On 10 development days it saved 3.33%, and the optimizer saved 3.41%. |
+| What is the main limit? | The savings are simulated. They do not show that software beats an airline's own controllers. |
+| What was used? | Python, DuckDB, OR Tools, Gemini, BigQuery, Cloud Run, Terraform, React and GitHub Actions. |
+
+## Why this project exists
+
+**The problem.** An aircraft flies several flights in a day. When a storm makes it late in the morning, its later flights start late too, even in cities with clear skies. In the federal records for June to September 2026, 25.9% of 2.4 million flown flights arrived at least 15 minutes late. On those late flights, 41.6% of the delay minutes came from an aircraft that arrived late from its previous flight.
+
+**The cost.** Airlines for America puts the average cost of one minute of taxi and flight time at [$98.41 in 2025](https://www.airlines.org/dataset/u-s-passenger-carrier-delay-costs/) for US passenger airlines. That figure does not cover waiting at a gate, so this project does not turn its saved minutes into dollars.
+
+**The decision.** An airline operations controller has minutes to act. One option is a swap: the late aircraft and a ready aircraft of the same type trade their remaining flights. A good swap stops the delay. A bad swap moves it to other passengers.
+
+**The gap.** I found nine public airline recovery agents that propose such decisions. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome.
+
+**The question.** How many delay minutes would each method have removed on real storm days, using only what was known at each hour?
+
+### One aircraft's day
+Flight 2102 was due to leave Minneapolis at 10:20 AM Eastern time on July 10, 2026. Its aircraft was still flying in from Boston, so it left 133 minutes late. A second aircraft of the same type stood at the same airport. In the simulator, one swap cuts the delay of that departure to 15 minutes.
+
+![Timeline of two Boeing 757-200 aircraft on July 10, 2026, as recorded and with one simulated swap](docs/diagrams/chain.png)
 
 ## The result
-**Swaps help, but only a little. A Gemini agent was not better than a standard optimizer.**
+**Swaps help, but only a little. A Gemini agent was not better than a standard optimizer.** Each figure is the share of all delay minutes that the swaps removed in the simulator.
 
 | Method | 20 held out storm days, scored once | 10 development storm days |
 |---|---|---|
-| Simple rule | 2.09% less delay | 2.85% |
+| Simple rule | 2.09% | 2.85% |
 | Optimizer (OR Tools) | **2.45%** | 3.41% |
 | Gemini agent | not tested | 3.33% |
 | Perfect foresight, which is not possible in real life | 5.06% | 5.75% |
+
+The optimizer reduced delay on all 20 held out days. It removed 35,655 of 1,452,526 delay minutes with 848 swaps.
 
 Read these limits with the table:
 1. **The agent has no held out result.** The model budget was closed before that test. On the development days, the agent and the optimizer were too close to separate.
@@ -30,31 +55,82 @@ Read these limits with the table:
 4. **This does not beat the airline.** The recorded day already includes the airline's own swaps, and every method is compared inside one simulator.
 5. **The public data is incomplete.** It has no crew, passenger, seat, gate or maintenance information. All test days come from one airline, Delta, and one summer.
 
-## How it works
+## Architecture
+Colour icons mark Google services that this project used. Grey icons mark everything else. The study ran on one computer. The app also ran on Google Cloud for about 15 minutes, where 18 of 19 checks passed, and was then deleted.
 
-```mermaid
-flowchart LR
-  A[Federal flight records<br/>FAA registry<br/>past airport forecasts] --> B[View at one hour<br/>later facts are hidden]
-  B --> C[Simple rule]
-  B --> D[Optimizer]
-  B --> E[Gemini agent<br/>uses four tools]
-  C --> F[Code checks each swap]
-  D --> F
-  E --> F
-  F --> G[Approval<br/>a person in the app,<br/>code in the scored test]
-  G --> H[Simulator counts<br/>the delay minutes]
-```
+![System architecture with public data, a local computer, the Gemini API, a Google Cloud project and the public web](docs/diagrams/system.png)
 
-1. **The view hides the future.** At each hour, a method sees only departures, arrivals and forecasts that already exist. A test checks this.
-2. **Code decides what is legal.** A swap needs two aircraft of the same type at the same airport, with 30 minutes of notice.
-3. **The simulator does the arithmetic.** The language model never calculates a delay. When a late aircraft delays the next flight, the simulator's median error is 7.2 minutes on storm days.
-4. **Plans are saved and replayed.** Every score can be rebuilt without calling a model.
-5. **The rules were fixed first.** The metrics and the 20 held out days were committed before the test, and the code refuses to run it twice.
+### How the data moves
+Four public sources become prepared tables. The replay then builds each aircraft's day, hides everything that comes later, runs a planner and scores the result.
+
+![Data flow from public sources to prepared tables, replay, results and a temporary Google Cloud copy](docs/diagrams/data-flow.png)
+
+### How the data is controlled
+Each stage has a control that you can open in this repository. Raw files never enter Git, and owner names from the FAA registry are never stored.
+
+![Data lifecycle in eight stages: collect, check, clean, store, reveal, use, publish and remove](docs/diagrams/data-lifecycle.png)
+
+### How a delay is calculated
+A flight leaves at the latest of three times: its schedule, the time when its aircraft is ready, and the swap notice. Its own delay is then added. When an aircraft arrives too late for its next flight on a storm day, the simulator's median error for that departure is 7.2 minutes and the mean is 20.4 minutes.
+
+![Simulator steps from the scheduled departure to the arrival, which sets when the aircraft is ready again](docs/diagrams/simulator.png)
+
+## How the Gemini agent works
+The model proposes, code checks and calculates, and a person approves. In the scored tests, code approved every legal swap so that the test could be repeated.
+
+![Decision flow across Python code, Gemini and the controller](docs/diagrams/decision.png)
+
+### Planning one hour
+The agent has four tools: `get_state`, `list_swaps`, `test_plan` and `submit_plan`. It has at most six steps for each hour. Code rejects a plan with an unknown swap, too many swaps, or a number in its reasons that no tool returned.
+
+![Sequence of twelve messages between the replay code, the agent code, the Gemini API, the swap rules and the saved plan](docs/diagrams/agent-sequence.png)
+
+On the development days the agent made 150 hourly decisions. A legal swap existed in 135 of them, and the agent returned a valid plan every time. It chose the same swaps as the optimizer in 60. The runs used 2.4 million tokens and cost about $6.
+
+### Approving one swap
+
+![Sequence of fourteen messages between a controller, the app page, Cloud Run, BigQuery and the simulator](docs/diagrams/approval-sequence.png)
+
+## How the test stays honest
+The metrics and the 20 held out days were committed before the test, and the code refuses to run it twice. Every method has the same facts, forecasts and limits. A leakage test checks that no planner sees a fact before its time.
+
+![Evaluation design: 122 days sorted into normal, storm and other days, with 20 held out storm days](docs/diagrams/evaluation.png)
+
+## Design decisions and their cost
+
+| Decision | Reason | Cost |
+|---|---|---|
+| Code calculates every number. | The model cannot invent a saving. | The agent cannot suggest any fix other than a listed swap. |
+| All methods run in one simulator. | The swaps are the only difference between methods. | The project cannot say how a swap would have ended in real life. |
+| The final test ran once. | Repeated tuning cannot improve the final score. | The agent was not ready within the budget and has no result there. |
+| The study runs locally in DuckDB. | It costs nothing and is easy to repeat. | BigQuery and Cloud Run were proven only in one short run. |
+| The public demo uses stored results. | It needs no server, login or model. | A visitor sees one day and cannot start a new plan. |
+
+## How it was built
+Claude Code built the project one gate at a time from a written specification. I approved each gate before anything was deployed, published or pushed.
+
+![Delivery from the specification to tests, approval, Google Cloud, GitHub and Vercel](docs/diagrams/delivery.png)
+
+| Practice | Evidence |
+|---|---|
+| Requirements first | [specs/spec.md](specs/spec.md) and [specs/tasks.md](specs/tasks.md) |
+| Tests that name their requirement | [tests](tests), run by GitHub Actions on every push |
+| Infrastructure as code | [infra](infra): Terraform created 33 resources and deleted the same 33 |
+| Cost control | A budget alert came first. BigQuery refused queries above 50 MB. [Model spending](src/disruption_replay/spend.py) had a hard limit. |
+| Least access | The app's account could read the tables and was refused when it tried to delete rows. |
+| Accessible page | Captions, text for each diagram, keyboard focus and a button that stops all motion |
+
+## What did not work
+1. **The agent was not better than the optimizer.** The result is published as it was measured.
+2. **One promising swap saved nothing.** It was predicted to save 336 minutes. One flight left 170 minutes earlier, and another left 170 minutes later.
+3. **The first results were wrong.** The simulator let an overdue flight leave before its swap was decided. Those figures were withdrawn, and a test now covers the error.
+4. **The Google Cloud login refused the owner.** Google's managed login admits only accounts inside the project's organization. This was not fixed, so no person used the app there.
+5. **The weather outlook improved little.** See the next section.
 
 ## The weather outlook
 A second, smaller model estimates the share of departures that will leave at least 15 minutes late in the next 24 hours at Atlanta, Minneapolis and Detroit. On a full test year it missed the hourly share by 10.07 points on average, against 10.69 for the usual rate. It is more useful for spotting bad hours: when it said 40 percent or more, 47.8 percent of flights left late, against a usual 27.6 percent.
 
-## Status
+## What was finished
 
 | Part | Status | Report |
 |---|---|---|
@@ -102,10 +178,13 @@ Then `python -m disruption_replay.review 2026-07-10` lets you approve or reject 
 The project story is a plain page in [site](site). It is published at https://manisa504.github.io/flight-disruption-replay/.
 
 ## Where to look
-1. [specs/spec.md](specs/spec.md) says what the project does and why.
-2. [specs/evaluation.md](specs/evaluation.md) holds the metrics and test days that were fixed in advance.
-3. [reports](reports) holds one report for each part, with what failed.
-4. [src/disruption_replay](src/disruption_replay) holds the code, and [demo](demo) holds the public demo.
+1. [specs/evaluation.md](specs/evaluation.md) holds the metrics and test days that were fixed in advance.
+2. [src/disruption_replay/simulator.py](src/disruption_replay/simulator.py), [planners.py](src/disruption_replay/planners.py) and [agent.py](src/disruption_replay/agent.py) hold the core of the project.
+3. [reports](reports) holds one report for each part, with what failed. [business_case.json](reports/business_case.json) holds the delay figures at the top of this page.
+4. [architecture/replay.drawio](architecture/replay.drawio) holds all ten diagrams. Run `python architecture/build_diagrams.py` to draw them again.
+5. [demo](demo) holds the public demo, and [site](site) holds the story page.
 
 ## Data sources
-Flight records come from the Bureau of Transportation Statistics. Aircraft types come from the FAA registry. Observed weather and past airport forecasts come from the Iowa Environmental Mesonet. Forecasts for the weather outlook come from [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0). [specs/data.md](specs/data.md) lists the terms and limits of each source.
+Flight records come from the Bureau of Transportation Statistics. Aircraft types come from the FAA registry. Observed weather and past airport forecasts come from the Iowa Environmental Mesonet. Forecasts for the weather outlook come from [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0). The cost of a delay minute comes from Airlines for America. [specs/data.md](specs/data.md) lists the terms and limits of each source.
+
+The diagrams use the official Google Cloud icons and Google's Material Symbols (Apache License 2.0).

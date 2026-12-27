@@ -70,7 +70,7 @@ Pass when: The Vercel URL opens in a private window with no login and no console
 
 ## Gate 8: GitHub Pages story
 1. [x] T801 Replace the starter in site with the project story from specs/showcase.md.
-2. [x] T802 Lead with the user's problem, then the main result, then the three diagrams.
+2. [x] T802 Lead with the user's problem, then the main result, then the diagrams.
 3. [x] T803 Link to the Vercel demo and the repository. Both links are on the page.
 4. [x] T804 Publish through .github/workflows/pages.yml.
 
