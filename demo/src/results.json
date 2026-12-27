@@ -1,0 +1,68 @@
+{
+ "held_out": {
+  "days": 20,
+  "methods": {
+   "simple_rule": {
+    "saved_pct_of_all": 2.09,
+    "daily_saved_pct_interval": [
+     1.76,
+     3.05
+    ],
+    "days_better": 19
+   },
+   "optimizer": {
+    "saved_pct_of_all": 2.45,
+    "daily_saved_pct_interval": [
+     2.05,
+     3.42
+    ],
+    "days_better": 20
+   },
+   "perfect_foresight": {
+    "saved_pct_of_all": 5.06,
+    "daily_saved_pct_interval": [
+     4.08,
+     5.65
+    ],
+    "days_better": 20
+   }
+  }
+ },
+ "development": {
+  "days": 10,
+  "methods": {
+   "simple_rule": {
+    "saved_pct_of_all": 2.85,
+    "daily_saved_pct_interval": [
+     2.27,
+     4.38
+    ],
+    "days_better": 10
+   },
+   "optimizer": {
+    "saved_pct_of_all": 3.41,
+    "daily_saved_pct_interval": [
+     2.8,
+     4.95
+    ],
+    "days_better": 10
+   },
+   "perfect_foresight": {
+    "saved_pct_of_all": 5.75,
+    "daily_saved_pct_interval": [
+     5.18,
+     6.58
+    ],
+    "days_better": 10
+   },
+   "agent": {
+    "saved_pct_of_all": 3.33,
+    "daily_saved_pct_interval": [
+     2.8,
+     4.84
+    ],
+    "days_better": 10
+   }
+  }
+ }
+}

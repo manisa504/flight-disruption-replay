@@ -1,6 +1,18 @@
 {
-  "checked_utc": "2026-12-27T01:40:28+00:00",
-  "region": "us-central1",
+  "deployed": "2026-12-26 local time",
+  "deleted": "2026-12-26 local time",
+  "resources_created": 33,
+  "resources_destroyed": 33,
+  "left_after_teardown": 0,
+  "checks_passed": 18,
+  "checks_failed": 1,
+  "queries": 30,
+  "megabytes_billed": 210,
+  "rows_loaded": {
+    "flights": 2418202,
+    "fleet": 5930,
+    "taf": 17668
+  },
   "checks": [
     {
       "check": "a visitor without a login cannot open /",
@@ -91,8 +103,11 @@
       "check": "the live outlook answers",
       "passed": true,
       "detail": "53 hours"
+    },
+    {
+      "check": "the owner signs in and opens the app",
+      "passed": false,
+      "detail": "Google refused the account after sign in, because it is outside the project's organization. Not fixed."
     }
-  ],
-  "queries": 30,
-  "megabytes_billed": 210
+  ]
 }

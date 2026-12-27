@@ -52,17 +52,17 @@ Pass when: The results table is committed with no changes after the run.
 Pass when: The accuracy comparison is committed and the failure test passes.
 
 ## Gate 6: Google Cloud deployment
-1. [ ] T601 Write Terraform with a separate service account for each service, and load BigQuery with partitions and a query cost cap.
-2. [ ] T602 Add Identity Aware Proxy, logging and a budget alert.
-3. [ ] T603 Run live checks and save the evidence.
-4. [ ] T604 Provide one teardown command and run it after capture.
+1. [x] T601 Write Terraform with a separate service account for each service, and load BigQuery with partitions and a query cost cap.
+2. [ ] T602 Add Identity Aware Proxy, logging and a budget alert. Not finished: visitors without a login are blocked, but the owner's signed in visit failed. Manisha chose to skip it.
+3. [x] T603 Run live checks and save the evidence.
+4. [x] T604 Provide one teardown command and run it after capture.
 
 Pass when: Live checks pass, evidence is saved, and teardown is confirmed.
 
 ## Gate 7: Public demo on Vercel
-1. [ ] T701 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
-2. [ ] T702 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
-3. [ ] T703 Test it at phone width and by keyboard.
+1. [x] T701 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
+2. [x] T702 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
+3. [x] T703 Test it at phone width and by keyboard.
 4. [ ] T704 Ask Manisha before running the production deploy.
 5. [ ] T705 Record the live URL in README.md.
 

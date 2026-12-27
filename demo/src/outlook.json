@@ -1,0 +1,544 @@
+{
+ "asked_utc": "2026-12-26T21:10:47+00:00",
+ "accuracy": {
+  "tested_on": [
+   "2025-10-01",
+   "2026-09-30"
+  ],
+  "mean_miss_points": 10.07,
+  "average_rate_miss_points": 10.69,
+  "error_removed_pct": {
+   "value": 1.75,
+   "interval": [
+    0.95,
+    2.56
+   ]
+  }
+ },
+ "source": "Weather data by Open-Meteo.com (CC BY 4.0)",
+ "notice": "Research demo. Not for operational use.",
+ "available": true,
+ "retrieved_utc": "2026-12-26T21:10:26+00:00",
+ "hours": [
+  {
+   "hub": "ATL",
+   "utc": "2026-12-26T21:00:00",
+   "local": "2026-12-26 16:00",
+   "late_pct": 22,
+   "usual_pct": 27,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-26T22:00:00",
+   "local": "2026-12-26 17:00",
+   "late_pct": 22,
+   "usual_pct": 27,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-26T23:00:00",
+   "local": "2026-12-26 18:00",
+   "late_pct": 24,
+   "usual_pct": 29,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T00:00:00",
+   "local": "2026-12-26 19:00",
+   "late_pct": 25,
+   "usual_pct": 30,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T01:00:00",
+   "local": "2026-12-26 20:00",
+   "late_pct": 26,
+   "usual_pct": 31,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T02:00:00",
+   "local": "2026-12-26 21:00",
+   "late_pct": 23,
+   "usual_pct": 28,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T03:00:00",
+   "local": "2026-12-26 22:00",
+   "late_pct": 22,
+   "usual_pct": 27,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T04:00:00",
+   "local": "2026-12-26 23:00",
+   "late_pct": 25,
+   "usual_pct": 31,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T10:00:00",
+   "local": "2026-12-27 05:00",
+   "late_pct": 12,
+   "usual_pct": 13,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T11:00:00",
+   "local": "2026-12-27 06:00",
+   "late_pct": 10,
+   "usual_pct": 10,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T12:00:00",
+   "local": "2026-12-27 07:00",
+   "late_pct": 10,
+   "usual_pct": 11,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T13:00:00",
+   "local": "2026-12-27 08:00",
+   "late_pct": 12,
+   "usual_pct": 11,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.4
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T14:00:00",
+   "local": "2026-12-27 09:00",
+   "late_pct": 19,
+   "usual_pct": 15,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 3.6
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T15:00:00",
+   "local": "2026-12-27 10:00",
+   "late_pct": 24,
+   "usual_pct": 16,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 2.5
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T16:00:00",
+   "local": "2026-12-27 11:00",
+   "late_pct": 26,
+   "usual_pct": 16,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 3.6
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T17:00:00",
+   "local": "2026-12-27 12:00",
+   "late_pct": 28,
+   "usual_pct": 18,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 2.5
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T18:00:00",
+   "local": "2026-12-27 13:00",
+   "late_pct": 28,
+   "usual_pct": 19,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.4
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T19:00:00",
+   "local": "2026-12-27 14:00",
+   "late_pct": 30,
+   "usual_pct": 22,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "ATL",
+   "utc": "2026-12-27T20:00:00",
+   "local": "2026-12-27 15:00",
+   "late_pct": 35,
+   "usual_pct": 24,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-26T21:00:00",
+   "local": "2026-12-26 15:00",
+   "late_pct": 18,
+   "usual_pct": 22,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-26T22:00:00",
+   "local": "2026-12-26 16:00",
+   "late_pct": 19,
+   "usual_pct": 24,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T00:00:00",
+   "local": "2026-12-26 18:00",
+   "late_pct": 21,
+   "usual_pct": 26,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T01:00:00",
+   "local": "2026-12-26 19:00",
+   "late_pct": 20,
+   "usual_pct": 25,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T02:00:00",
+   "local": "2026-12-26 20:00",
+   "late_pct": 17,
+   "usual_pct": 22,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T03:00:00",
+   "local": "2026-12-26 21:00",
+   "late_pct": 19,
+   "usual_pct": 24,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T11:00:00",
+   "local": "2026-12-27 05:00",
+   "late_pct": 7,
+   "usual_pct": 7,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T12:00:00",
+   "local": "2026-12-27 06:00",
+   "late_pct": 8,
+   "usual_pct": 7,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T13:00:00",
+   "local": "2026-12-27 07:00",
+   "late_pct": 11,
+   "usual_pct": 9,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T14:00:00",
+   "local": "2026-12-27 08:00",
+   "late_pct": 13,
+   "usual_pct": 11,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T15:00:00",
+   "local": "2026-12-27 09:00",
+   "late_pct": 13,
+   "usual_pct": 11,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T16:00:00",
+   "local": "2026-12-27 10:00",
+   "late_pct": 14,
+   "usual_pct": 14,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T17:00:00",
+   "local": "2026-12-27 11:00",
+   "late_pct": 14,
+   "usual_pct": 14,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T18:00:00",
+   "local": "2026-12-27 12:00",
+   "late_pct": 14,
+   "usual_pct": 15,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T19:00:00",
+   "local": "2026-12-27 13:00",
+   "late_pct": 16,
+   "usual_pct": 17,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "MSP",
+   "utc": "2026-12-27T20:00:00",
+   "local": "2026-12-27 14:00",
+   "late_pct": 22,
+   "usual_pct": 23,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-26T21:00:00",
+   "local": "2026-12-26 16:00",
+   "late_pct": 18,
+   "usual_pct": 22,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-26T22:00:00",
+   "local": "2026-12-26 17:00",
+   "late_pct": 23,
+   "usual_pct": 27,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-26T23:00:00",
+   "local": "2026-12-26 18:00",
+   "late_pct": 24,
+   "usual_pct": 27,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.4
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T00:00:00",
+   "local": "2026-12-26 19:00",
+   "late_pct": 26,
+   "usual_pct": 30,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T01:00:00",
+   "local": "2026-12-26 20:00",
+   "late_pct": 23,
+   "usual_pct": 26,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T02:00:00",
+   "local": "2026-12-26 21:00",
+   "late_pct": 19,
+   "usual_pct": 21,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T10:00:00",
+   "local": "2026-12-27 05:00",
+   "late_pct": 8,
+   "usual_pct": 8,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T11:00:00",
+   "local": "2026-12-27 06:00",
+   "late_pct": 10,
+   "usual_pct": 10,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T12:00:00",
+   "local": "2026-12-27 07:00",
+   "late_pct": 10,
+   "usual_pct": 10,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T13:00:00",
+   "local": "2026-12-27 08:00",
+   "late_pct": 12,
+   "usual_pct": 11,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T14:00:00",
+   "local": "2026-12-27 09:00",
+   "late_pct": 14,
+   "usual_pct": 13,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T15:00:00",
+   "local": "2026-12-27 10:00",
+   "late_pct": 14,
+   "usual_pct": 14,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T16:00:00",
+   "local": "2026-12-27 11:00",
+   "late_pct": 15,
+   "usual_pct": 15,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T17:00:00",
+   "local": "2026-12-27 12:00",
+   "late_pct": 17,
+   "usual_pct": 17,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T18:00:00",
+   "local": "2026-12-27 13:00",
+   "late_pct": 21,
+   "usual_pct": 21,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T19:00:00",
+   "local": "2026-12-27 14:00",
+   "late_pct": 22,
+   "usual_pct": 21,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  },
+  {
+   "hub": "DTW",
+   "utc": "2026-12-27T20:00:00",
+   "local": "2026-12-27 15:00",
+   "late_pct": 23,
+   "usual_pct": 22,
+   "thunder": false,
+   "snow_cm": 0.0,
+   "rain_mm": 0.0
+  }
+ ]
+}

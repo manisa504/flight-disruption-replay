@@ -1,0 +1,129 @@
+{
+  "status": "built and checked on a local computer, not deployed",
+  "live_url": null,
+  "day": "2026-07-10",
+  "checks_passed": 24,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "1280 px: the first screen shows the clock and the map",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "1280 px: the clock is reached by keyboard",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "1280 px: end total with no swap",
+      "passed": true,
+      "detail": "[98037, 98037]"
+    },
+    {
+      "check": "1280 px: total with swaps 100",
+      "passed": true,
+      "detail": "[98037, 97836]"
+    },
+    {
+      "check": "1280 px: total with swaps 110",
+      "passed": true,
+      "detail": "[98037, 97655]"
+    },
+    {
+      "check": "1280 px: total with swaps 111",
+      "passed": true,
+      "detail": "[98037, 97655]"
+    },
+    {
+      "check": "1280 px: swaps are locked before their time",
+      "passed": true,
+      "detail": "[0, 0]"
+    },
+    {
+      "check": "1280 px: Full test fits the screen",
+      "passed": true,
+      "detail": "1280 px"
+    },
+    {
+      "check": "1280 px: Weather outlook fits the screen",
+      "passed": true,
+      "detail": "1280 px"
+    },
+    {
+      "check": "1280 px: Replay fits the screen",
+      "passed": true,
+      "detail": "1280 px"
+    },
+    {
+      "check": "1280 px: every button is at least 44 px high",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "360 px: the first screen shows the clock and the map",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "360 px: the clock is reached by keyboard",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "360 px: end total with no swap",
+      "passed": true,
+      "detail": "[98037, 98037]"
+    },
+    {
+      "check": "360 px: total with swaps 100",
+      "passed": true,
+      "detail": "[98037, 97836]"
+    },
+    {
+      "check": "360 px: total with swaps 110",
+      "passed": true,
+      "detail": "[98037, 97655]"
+    },
+    {
+      "check": "360 px: total with swaps 111",
+      "passed": true,
+      "detail": "[98037, 97655]"
+    },
+    {
+      "check": "360 px: swaps are locked before their time",
+      "passed": true,
+      "detail": "[0, 0]"
+    },
+    {
+      "check": "360 px: Full test fits the screen",
+      "passed": true,
+      "detail": "360 px"
+    },
+    {
+      "check": "360 px: Weather outlook fits the screen",
+      "passed": true,
+      "detail": "360 px"
+    },
+    {
+      "check": "360 px: Replay fits the screen",
+      "passed": true,
+      "detail": "360 px"
+    },
+    {
+      "check": "360 px: every button is at least 44 px high",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "no console error or warning",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no network call after load",
+      "passed": true,
+      "detail": "[]"
+    }
+  ]
+}
