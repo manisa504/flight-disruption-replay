@@ -1,92 +1,128 @@
-"""Make the narration, captions and scene timing with ElevenLabs.
+"""Add the narration and captions to the silent film.
 
-Needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in the environment.
-Run: python video/narrate.py          (add --check to test the script without calling the API)
+Run: python video/narrate.py            use video/clips/01.mp3 to 13.mp3, and ask ElevenLabs for the missing ones
+     python video/narrate.py --draft    use the voice of this Mac, only to test the timing
+     python video/narrate.py --check    print the word count and the timing, and create nothing
+
+ElevenLabs needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env. The result goes in video/out.
+Each clip keeps its own start time from script.json, so the voice cannot drift away from the picture.
 """
-import base64
 import json
 import os
 import re
+import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "video" / "out"
-URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
+VIDEO = ROOT / "video"
+FILM = VIDEO / "DisruptionReplay.mp4"
+CLIPS, OUT = VIDEO / "clips", VIDEO / "out"
+URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128"
+MAX_SPEED = 1.1        # a larger change is easy to hear
+CAPTION = 84           # characters in one caption, shown on two lines
+TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
 
 
-def fill(text, facts):
-    """Replace {{name}} with a measured value. Stop if the value or its source is missing."""
-
-    def value(match):
-        fact = facts.get(match[1])
-        if not fact or fact.get("value") is None or not fact.get("source"):
-            raise SystemExit(f"Missing measured value or source in reports/facts.json: {match[1]}")
-        if not (ROOT / fact["source"]).exists():
-            raise SystemExit(f"Source file not found: {fact['source']}")
-        return str(fact["value"])
-
-    return re.sub(r"\{\{(\w+)\}\}", value, text)
+def setting(name):
+    found = re.search(rf"^{name}=(.*)$", (ROOT / ".env").read_text(), re.M) if (ROOT / ".env").exists() else None
+    return os.getenv(name) or (found[1].strip().strip("\"'") if found else "")
 
 
-def speak(text, voice, key):
-    body = json.dumps({"text": text, "model_id": os.getenv("ELEVENLABS_MODEL", "eleven_multilingual_v2")})
-    request = urllib.request.Request(
-        URL.format(voice=voice), body.encode(), {"xi-api-key": key, "Content-Type": "application/json"}
-    )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return json.load(response)
+def ask_elevenlabs(text, path):
+    key, voice = setting("ELEVENLABS_API_KEY"), setting("ELEVENLABS_VOICE_ID")
+    if not key or not voice:
+        raise SystemExit(f"{path.name} is missing. Put ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env, or save the clip in video/clips.")
+    body = {"text": text, "model_id": setting("ELEVENLABS_MODEL") or "eleven_multilingual_v2",
+            "voice_settings": {"stability": 0.6, "similarity_boost": 0.75}}
+    request = urllib.request.Request(URL.format(voice=voice), json.dumps(body).encode(), {"xi-api-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            path.write_bytes(response.read())
+    except urllib.error.HTTPError as error:
+        raise SystemExit(f"ElevenLabs answered {error.code}: {error.read().decode(errors='replace')[:300]}")
 
 
-def stamp(seconds):
-    ms = round(seconds * 1000)
-    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+def run(*args):
+    return subprocess.run([str(a) for a in args], check=True, capture_output=True, text=True).stdout
 
 
-def lines(alignment, offset, width=42):
-    """Turn character timing into caption lines."""
-    chars = alignment["characters"]
-    starts = alignment["character_start_times_seconds"]
-    ends = alignment["character_end_times_seconds"]
-    result, text, first = [], "", 0
-    for i, char in enumerate(chars):
-        if not text:
-            first = i
-        text += char
-        last = i == len(chars) - 1
-        if last or (char == " " and len(text) >= width) or (char == " " and text.rstrip()[-1:] in ".?!"):
-            if text.strip():
-                result.append((offset + starts[first], offset + ends[i], text.strip()))
-            text = ""
-    return result
+def seconds(path):
+    return float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path))
+
+
+def speed(length, room):
+    """How much faster a clip must play to fit. None means that it is far too long."""
+    return 1.0 if length <= room else round(length / room + 0.005, 3) if length / room + 0.005 <= MAX_SPEED else None
+
+
+def parts(text):
+    """Split a clip into sentences, and split a long sentence at a comma or a space."""
+    out = []
+    for sentence in re.split(r"(?<=[.?!]) ", text):
+        while len(sentence) > CAPTION:
+            cut = sentence.rfind(", ", 0, CAPTION) + 1 or sentence.rfind(" ", 0, CAPTION)
+            out.append(sentence[:cut].strip())
+            sentence = sentence[cut:].strip()
+        out.append(sentence)
+    return out
+
+
+def cues(script, lengths):
+    """Caption times. Inside a clip, each part gets time in proportion to its letters."""
+    out = []
+    for clip, length in zip(script, lengths):
+        pieces, at = parts(clip["text"]), clip["start"]
+        for piece in pieces:
+            end = at + length * len(piece) / sum(map(len, pieces))
+            out.append((at, end, piece))
+            at = end
+    return out
+
+
+def stamp(s, mark):
+    ms = round(s * 1000)
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02}{mark}{ms % 1000:03}"
 
 
 def main():
-    scenes = json.loads((ROOT / "video" / "script.json").read_text())
-    facts = json.loads((ROOT / "reports" / "facts.json").read_text())
-    texts = [fill(scene["text"], facts) for scene in scenes]
+    script = json.loads((VIDEO / "script.json").read_text())
     if "--check" in sys.argv:
-        print(f"{len(texts)} scenes, {sum(len(t.split()) for t in texts)} words")
+        print(f"{len(script)} clips, {sum(len(c['text'].split()) for c in script)} words, {sum(len(c['text']) for c in script)} characters")
         return
-    key, voice = os.getenv("ELEVENLABS_API_KEY"), os.getenv("ELEVENLABS_VOICE_ID")
-    if not key or not voice:
-        raise SystemExit("Set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID first.")
-    OUT.mkdir(parents=True, exist_ok=True)
-    offset, captions, timing = 0.0, [], []
-    for number, text in enumerate(texts, 1):
-        result = speak(text, voice, key)
-        name = f"scene{number}.mp3"
-        (OUT / name).write_bytes(base64.b64decode(result["audio_base64"]))
-        spoken = result["alignment"]["character_end_times_seconds"][-1] + 0.35
-        length = max(spoken, scenes[number - 1]["seconds"])
-        captions += lines(result["alignment"], offset)
-        timing.append({"scene": number, "file": name, "start": round(offset, 2), "seconds": round(length, 2)})
-        offset += length
-    srt = "\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(captions, 1))
-    (OUT / "captions.srt").write_text(srt)
-    (OUT / "timing.json").write_text(json.dumps(timing, indent=2))
-    print(f"Narration runs {offset:.1f} seconds. The target is 55 to 62.")
+    draft = "--draft" in sys.argv
+    folder = OUT / "draft" if draft else CLIPS
+    for f in (folder, OUT):
+        f.mkdir(parents=True, exist_ok=True)
+    lengths, factors, late = [], [], []
+    for c in script:
+        source = folder / f"{c['clip']}.{'aiff' if draft else 'mp3'}"
+        if draft:
+            run("say", "-r", "165", "-o", source, c["text"])
+        elif not source.exists():
+            ask_elevenlabs(c["text"], source)
+        clean = OUT / f"{c['clip']}.wav"
+        run("ffmpeg", "-v", "error", "-y", "-i", source, "-af", TRIM, "-ar", "48000", "-ac", "1", clean)
+        length, factor = seconds(clean), speed(seconds(clean), c["room"])
+        print(f"{c['clip']}  {length:5.2f} s of {c['room']} s" + ("" if factor == 1 else "  too long" if factor is None else f"  played {factor} times faster"))
+        late += [c["clip"]] if factor is None else []
+        factors.append(factor)
+        lengths.append(length / (factor or 1))
+    if late:
+        raise SystemExit(f"Generate these clips again with a faster voice: {', '.join(late)}")
+    inputs = [x for c in script for x in ("-i", OUT / f"{c['clip']}.wav")]
+    steps = [f"[{i + 1}]atempo={f},adelay={round(c['start'] * 1000)}[a{i}]" for i, (c, f) in enumerate(zip(script, factors))]
+    mix = "".join(f"[a{i}]" for i in range(len(script))) + f"amix=inputs={len(script)}:normalize=0,apad=whole_dur={seconds(FILM)},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[voice]"
+    result = OUT / ("draft.mp4" if draft else "replay.mp4")
+    run("ffmpeg", "-v", "error", "-y", "-i", FILM, *inputs, "-filter_complex", ";".join([*steps, mix]), "-map", "0:v", "-map", "[voice]",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", seconds(FILM), "-movflags", "+faststart", result)
+    shown = cues(script, lengths)
+    # The film has its own text at the bottom edge, so web captions sit just above it.
+    (OUT / "captions.vtt").write_text("WEBVTT\n\n" + "\n".join(f"{stamp(a, '.')} --> {stamp(b, '.')} line:74%\n{t}\n" for a, b, t in shown))
+    (OUT / "captions.srt").write_text("\n".join(f"{i}\n{stamp(a, ',')} --> {stamp(b, ',')}\n{t}\n" for i, (a, b, t) in enumerate(shown, 1)))
+    print(f"Saved {result.relative_to(ROOT)}, {seconds(result):.1f} seconds")
 
 
 if __name__ == "__main__":

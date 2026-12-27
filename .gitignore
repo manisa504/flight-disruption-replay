@@ -18,3 +18,5 @@ video/out/
 *.egg-info/
 *.tfvars
 *.tfplan
+video/clips/
+video/DisruptionReplay.mp4
