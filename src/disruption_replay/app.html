@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disruption Replay</title>
+<style>
+:root { --ink:#17212b; --soft:#55626f; --line:#d5dce2; --page:#f4f6f8; --card:#fff; --act:#0b5cad; --good:#17703f; --warn:#94420a; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#e8edf2; --soft:#a5b1bd; --line:#33404c; --page:#11181f; --card:#1a232c; --act:#7cb8f5; --good:#76d3a0; --warn:#f2ab75; }
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui, sans-serif }
+main { max-width:60rem; margin:auto; padding:1rem }
+h1 { font-size:1.5rem; margin:.5rem 0 0 } h2 { font-size:1.15rem; margin:0 0 .5rem }
+.notice { color:var(--warn); margin:.25rem 0 1rem } .soft { color:var(--soft) }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem; margin-bottom:1rem }
+.controls { display:flex; flex-wrap:wrap; gap:1rem; align-items:end } label { display:block; font-size:.9rem; color:var(--soft) }
+select { font:inherit; padding:.45rem; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--ink) }
+.clock { flex:1 1 14rem } input[type=range] { width:100%; accent-color:var(--act); min-height:2rem }
+button { font:inherit; padding:.5rem .8rem; min-height:44px; border-radius:6px; border:1px solid var(--act); background:none; color:var(--act); cursor:pointer }
+button[aria-pressed=true] { background:var(--act); color:var(--card) }
+:focus-visible { outline:3px solid var(--act); outline-offset:2px }
+.totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:1rem; margin:1rem 0 0 }
+.totals b { display:block; font-size:1.5rem; font-variant-numeric:tabular-nums } .good { color:var(--good) } .warn { color:var(--warn) }
+ul { list-style:none; margin:0; padding:0 } li { border-top:1px solid var(--line); padding:.75rem 0 }
+.swap { display:flex; gap:1rem; justify-content:space-between; align-items:center; flex-wrap:wrap } .swap > div { flex:1 1 16rem }
+.table { overflow-x:auto } table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums }
+th, td { text-align:left; padding:.4rem .6rem .4rem 0; border-top:1px solid var(--line); vertical-align:top } th { font-size:.9rem; color:var(--soft) }
+</style>
+</head>
+<body>
+<main>
+<h1>Disruption Replay</h1>
+<p class="notice">This is a research demo and not an operational aviation tool.</p>
+
+<section aria-labelledby="h-replay">
+  <h2 id="h-replay">Replay a storm day</h2>
+  <p class="soft">These are real Delta flights from federal records. Move the clock to see what a controller could know at each hour. Approve or undo each aircraft swap that the agent proposed, and see the effect on later flights.</p>
+  <div class="controls">
+    <div><label for="day">Day</label><select id="day"></select></div>
+    <div class="clock"><label for="hour">Clock: <span id="clock"></span></label><input id="hour" type="range"></div>
+  </div>
+  <div aria-live="polite">
+    <div class="totals" id="totals"></div>
+    <p id="status" class="soft">Loading the first day.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-swaps">
+  <h2 id="h-swaps">Swaps that wait for a person</h2>
+  <p class="soft" id="limits"></p>
+  <button id="all" type="button">Approve all swaps shown</button> <button id="none" type="button">Undo all</button>
+  <ul id="swaps"></ul>
+</section>
+
+<section aria-labelledby="h-behind">
+  <h2 id="h-behind">Flights expected to fall behind next</h2>
+  <div class="table" id="behind"></div>
+</section>
+
+<section aria-labelledby="h-results">
+  <h2 id="h-results">Measured result</h2>
+  <div id="results"></div>
+</section>
+
+<section aria-labelledby="h-outlook">
+  <h2 id="h-outlook">Live weather outlook</h2>
+  <p class="soft">The table shows the expected share of departures that leave 15 minutes late or more. It covers all reporting airlines and never proposes a swap.</p>
+  <div class="table" id="outlook">Loading the outlook.</div>
+</section>
+<p class="soft">Flight data comes from the Bureau of Transportation Statistics. Aircraft types come from the FAA registry. Past airport forecasts come from the Iowa Environmental Mesonet. The live weather data comes from Open-Meteo.com (CC BY 4.0).</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), n = v => v.toLocaleString("en-US");
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const time = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(Math.round(m % 60)).padStart(2, "0");
+let approved = new Set(), shown = [], end = 0, asked = 0;
+
+function table(head, rows) {
+  const t = make("table"), h = make("tr");
+  head.forEach(x => { const c = make("th", x); c.scope = "col"; h.append(c); });
+  t.append(h);
+  rows.forEach(r => { const row = make("tr"); r.forEach(x => row.append(make("td", x))); t.append(row); });
+  return t;
+}
+async function ask(path, body) {
+  const r = await fetch(path, body && { method: "POST", body: JSON.stringify(body) });
+  const out = await r.json().catch(() => ({ error: "The page could not read the answer. Reload the page." }));
+  if (!r.ok) throw new Error(out.error || "The request failed.");
+  return out;
+}
+function total(label, value, cls) { const d = make("div", label, "soft"); d.append(make("b", value, cls)); return d; }
+
+async function update() {
+  const hour = +$("hour").value, mine = ++asked;
+  const label = hour === end ? "End of the day" : time(hour * 60) + " UTC" + (hour >= 24 ? " on the next date" : "");
+  $("clock").textContent = label;
+  $("hour").setAttribute("aria-valuetext", label);
+  $("status").textContent = "Calculating.";
+  try {
+    const r = await ask("/api/replay", { date: $("day").value, hour, approved: [...approved] });
+    if (mine !== asked) return;
+    const saved = r.no_action - r.with_swaps, word = r.final ? "Simulated delay" : "Expected delay";
+    $("totals").replaceChildren(total(word + " with no action", n(r.no_action) + " min"), total(word + " with approved swaps", n(r.with_swaps) + " min"),
+      total(saved < 0 ? "Added by the swaps" : "Saved by the swaps", n(Math.abs(saved)) + " min", saved > 0 ? "good" : saved < 0 ? "warn" : ""));
+    $("status").textContent = r.final
+      ? "The day is over. These totals come from the simulator with the recorded delays. On the test days, less than a third of the predicted saving came true."
+      : "These totals are estimates from what was known at this hour. Later delays are hidden. Move the clock to the end to see what happened.";
+    $("limits").textContent = r.limits;
+    shown = r.swaps.filter(s => s.state !== "not possible").map(s => s.id);
+    $("swaps").replaceChildren(...r.swaps.slice().reverse().map(s => {
+      const li = make("li"), row = make("div", null, "swap"), text = make("div");
+      text.append(make("div", `${time(s.hour * 60)} UTC at ${s.airport}: flight ${s.late_flight} to ${s.late_flight_to} trades aircraft with flight ${s.other_flight} to ${s.other_flight_to}.`));
+      text.append(make("div", s.state === "not possible" ? `This swap is not possible now, because of this check: ${s.why_not}.` : `Predicted to save ${n(s.predicted_minutes_saved)} minutes. The aircraft of flight ${s.late_flight} is expected to be ready ${s.aircraft_ready_minutes_after_due} minutes after departure time.`, s.state === "not possible" ? "warn" : "soft"));
+      row.append(text);
+      if (s.state !== "not possible") {
+        const on = approved.has(s.id), b = make("button", on ? "Approved" : "Approve");
+        b.type = "button"; b.dataset.id = s.id; b.setAttribute("aria-pressed", on);
+        b.setAttribute("aria-label", `Approve the swap of flights ${s.late_flight} and ${s.other_flight}`);
+        b.onclick = async () => { on ? approved.delete(s.id) : approved.add(s.id); await update(); document.querySelector(`[data-id="${s.id}"]`)?.focus(); };
+        row.append(b);
+      }
+      li.append(row); return li;
+    }));
+    if (!r.swaps.length) $("swaps").append(make("li", "The agent has proposed no swap yet.", "soft"));
+    $("behind").replaceChildren(r.final ? make("p", "The day is over, so no flight is waiting.", "soft") : r.behind.length
+      ? table(["Flight", "Route", "Due (UTC)", "Expected late"], r.behind.map(f => [f.flight, `${f.origin} to ${f.dest}`, time(f.due), `${f.late} min`]))
+      : make("p", "No waiting flight is expected to be 15 minutes late.", "soft"));
+    if (r.behind_count > r.behind.length) $("behind").append(make("p", `${n(r.behind_count)} waiting flights are expected to be 15 minutes late or more. The table shows the latest ones.`, "soft"));
+  } catch (e) { if (mine === asked) $("status").textContent = e.message; }
+}
+const NAMES = { no_action: "No action", simple_rule: "Simple rule", optimizer: "Optimizer", agent: "Gemini agent", perfect_foresight: "Perfect foresight (not possible in real life)" };
+function results(part, title) {
+  const box = make("div"), rows = Object.entries(part.methods).filter(([k]) => k !== "no_action")
+    .map(([k, m]) => [NAMES[k], m.saved_pct_of_all.toFixed(2) + "%", m.daily_saved_pct_interval.map(x => x.toFixed(2)).join(" to ") + "%", `${m.days_better} of ${part.days}`]);
+  const t = make("div", null, "table"); t.append(table(["Method", "Delay saved", "Likely range for the daily average", "Days with less delay"], rows));
+  box.append(make("h3", title), t); return box;
+}
+async function start() {
+  try {
+    const s = await ask("/api/summary");
+    end = s.hours.at(-1);
+    s.days.forEach(d => $("day").append(new Option(d, d)));
+    Object.assign($("hour"), { min: s.hours[0], max: end, step: 1, value: 18 });
+    $("results").append(results(s.held_out, `Held out test, ${s.held_out.days} storm days, scored once`), results(s.development, `Development days, ${s.development.days} storm days`),
+      make("p", s.agent_note), make("p", "Code approved every legal swap in these tests. All methods are compared inside the simulator, because the recorded day already includes the airline's own swaps.", "soft"));
+    $("day").onchange = () => { approved.clear(); update(); };
+    $("hour").oninput = update;
+    $("all").onclick = () => { shown.forEach(x => approved.add(x)); update(); };
+    $("none").onclick = () => { approved.clear(); update(); };
+    await update();
+  } catch (e) { $("status").textContent = e.message; }
+}
+async function outlook() {
+  const box = $("outlook");
+  try {
+    const o = await ask("/api/outlook");
+    if (!o.available) return box.replaceChildren(make("p", o.message, "warn"));
+    const hubs = [...new Set(o.hours.map(h => h.hub))];
+    const a = o.accuracy;
+    box.replaceChildren(make("p", `The forecast was retrieved at ${o.retrieved_utc.slice(0, 16).replace("T", " ")} UTC. On past days the outlook missed the hourly share by ${a.mean_miss_points} points on average. The average rate for the same hub and hour missed by ${a.average_rate_miss_points} points. The table shows the five highest hours for each hub.`, "soft"),
+      table(["Hub", "Local time", "Expected late", "Usual"], hubs.flatMap(h => o.hours.filter(x => x.hub === h).sort((x, y) => y.late_pct - x.late_pct).slice(0, 5).map(x => [h, x.local, x.late_pct + "%", x.usual_pct + "%"]))));
+  } catch (e) { box.replaceChildren(make("p", "The weather outlook is unavailable now.", "warn")); }
+}
+start(); outlook();
+</script>
+</body>
+</html>

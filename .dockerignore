@@ -1,0 +1,6 @@
+*
+!infra/requirements.txt
+!src
+!reports
+**/__pycache__
+**/*.egg-info

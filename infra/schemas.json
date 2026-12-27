@@ -1,0 +1,33 @@
+{
+  "flights": [
+    {"name": "flight_id", "type": "INT64", "mode": "NULLABLE"},
+    {"name": "flight_date", "type": "DATE", "mode": "NULLABLE"},
+    {"name": "carrier", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "tail", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "flight_number", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "origin", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "dest", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "crs_dep_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "crs_arr_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "dep_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "arr_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "div_arr_delay", "type": "FLOAT64", "mode": "NULLABLE"},
+    {"name": "cancelled", "type": "BOOL", "mode": "NULLABLE"},
+    {"name": "diverted", "type": "BOOL", "mode": "NULLABLE"},
+    {"name": "div_reached", "type": "BOOL", "mode": "NULLABLE"}
+  ],
+  "fleet": [
+    {"name": "tail", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "model_group", "type": "STRING", "mode": "NULLABLE"}
+  ],
+  "taf": [
+    {"name": "hub", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "issued_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "from_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "end_utc", "type": "DATETIME", "mode": "NULLABLE"},
+    {"name": "is_tempo", "type": "BOOL", "mode": "NULLABLE"},
+    {"name": "wx", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "visibility", "type": "FLOAT64", "mode": "NULLABLE"},
+    {"name": "gust", "type": "FLOAT64", "mode": "NULLABLE"}
+  ]
+}

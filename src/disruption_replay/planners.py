@@ -4,8 +4,6 @@ The limits were written before any result was seen.
 """
 import time as clock
 
-from ortools.sat.python import cp_model
-
 from .days import HUBS
 from .simulator import MAX_IDLE, NOTICE, WIDE_BODY, InvalidSwap, Swap, apply_swap, simulate
 from .view import project_line, view_at
@@ -93,6 +91,8 @@ def choose(options):
     """Pick the set of swaps with the largest saving. Each aircraft appears at most once."""
     if not options:
         return []
+    from ortools.sat.python import cp_model   # only the optimizer needs this large library
+
     model = cp_model.CpModel()
     use = [model.new_bool_var(str(i)) for i in range(len(options))]
     for tail in sorted({c[s]["tail"] for c in options for s in "ab"}):

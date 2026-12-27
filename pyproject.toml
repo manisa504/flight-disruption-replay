@@ -7,6 +7,7 @@ dependencies = ["duckdb>=1.1", "airportsdata", "tzdata", "ortools>=9.10"]
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 agent = ["google-genai>=1.0"]
+cloud = ["google-cloud-bigquery>=3.25"]
 
 [build-system]
 requires = ["setuptools>=69"]

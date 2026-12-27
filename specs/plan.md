@@ -1,10 +1,12 @@
 # Technical plan: Disruption Replay on Google Cloud
 
 ## Services
-Cloud Storage, Cloud Run services and jobs, BigQuery, Firestore, Secret Manager, Identity Aware Proxy, Artifact Registry, Cloud Logging, Terraform.
+Cloud Run (one web app and one check job), BigQuery, Cloud Storage, Identity Aware Proxy, Cloud Build, Artifact Registry, Cloud Logging, Terraform.
+
+Proposed on 2026-12-26, waiting for Manisha's approval: Firestore and Secret Manager are removed. The app replays saved plans and calls no model, so it holds no secret. Approved swaps stay in the visitor's browser, so it needs no database for them.
 
 ## Local work
-Gates 0 to 5 run on a local computer and need no cloud project. Google Cloud is used for deployment only. The agent calls Gemini through the Gemini API with a key from .env, and the deployed app reads that key from Secret Manager. The Google Cloud gate loads the same tables into BigQuery with date partitions and a query cost cap.
+Gates 0 to 5 run on a local computer and need no cloud project. Google Cloud is used for deployment only. In Gate 3 the agent called Gemini through the Gemini API with a key from .env. The deployed app never calls it. The Google Cloud gate loads the flights, the aircraft types and the past airport forecasts into BigQuery with date partitions. Every query has a cost cap of 50 MB.
 
 ## Weather outlook
 The live outlook reads the Open-Meteo forecast API. It uses caching, a timeout and a clear failure state. The public Vercel demo shows a saved outlook with its date.

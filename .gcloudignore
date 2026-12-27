@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!.dockerignore
+!infra/
+infra/*
+!infra/requirements.txt
+!src/
+!src/**
+!reports/
+!reports/**
+**/__pycache__/
+**/*.egg-info/

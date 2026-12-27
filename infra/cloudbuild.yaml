@@ -1,0 +1,22 @@
+# Build the image, test it on the same kind of machine as Cloud Run, and store it only if the test passes.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, -t, $_IMAGE, .]
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - run
+      - --rm
+      - $_IMAGE
+      - -c
+      - |
+        import os, duckdb
+        from disruption_replay import cloud_data, live_checks, web
+        app = web.App(None)
+        assert len(app.days) == 10 and os.getuid() != 0
+        assert duckdb.connect().execute("select 1").fetchall() == [(1,)]
+        assert app.summary()["held_out"]["days"] == 20
+        print("image test passed")
+images: [$_IMAGE]
+timeout: 900s
+options:
+  logging: CLOUD_LOGGING_ONLY
