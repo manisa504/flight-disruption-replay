@@ -130,21 +130,6 @@ Claude Code built the project one gate at a time from a written specification. I
 ## The weather outlook
 A second, smaller model estimates the share of departures that will leave at least 15 minutes late in the next 24 hours at Atlanta, Minneapolis and Detroit. On a full test year it missed the hourly share by 10.07 points on average, against 10.69 for the usual rate. It is more useful for spotting bad hours: when it said 40 percent or more, 47.8 percent of flights left late, against a usual 27.6 percent.
 
-## What was finished
-
-| Part | Status | Report |
-|---|---|---|
-| Data audit of 2.4 million flights | Finished | [gate0](reports/gate0.md) |
-| Simulator and its error | Finished | [gate1](reports/gate1.md) |
-| Simple rule and optimizer | Finished | [gate2](reports/gate2.md) |
-| Gemini agent | Finished, development days only | [gate3](reports/gate3.md) |
-| Held out test | Finished, run once | [gate4](reports/gate4.md) |
-| Weather outlook | Finished | [gate5](reports/gate5.md) |
-| Google Cloud | Ran once, was checked and was then deleted. Signing in as the owner failed and was not fixed. | [gate6](reports/gate6.md) |
-| Public demo | Live | [gate7](reports/gate7.md) |
-| Project story | Live | [gate8](reports/gate8.md) |
-| Film, 3:55 with sound | Finished | [gate9](reports/gate9.md) |
-
 A side study predicts the delays of the storm of December 20, 2026 at Portland and Seattle. It will be scored when the federal records for that month are published. See [reports/winter.md](reports/winter.md).
 
 ## Run it yourself
