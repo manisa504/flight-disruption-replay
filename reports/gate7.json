@@ -1,6 +1,7 @@
 {
-  "status": "built and checked on a local computer, not deployed",
-  "live_url": null,
+  "status": "live",
+  "live_url": "https://disruption-replay.vercel.app",
+  "checked": "the public address, without a login",
   "day": "2026-07-10",
   "checks_passed": 24,
   "checks_failed": 0,

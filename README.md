@@ -4,6 +4,8 @@ This project replays real storm days from federal flight records and measures ho
 
 This is a research demo by Manisha Shah and not an operational aviation tool.
 
+Try the demo: https://disruption-replay.vercel.app
+
 ## The question
 I found nine public airline recovery agents. Several say they run on synthetic data, and the most complete one says it has measured no airline outcome. This project asks one question on real days: would the agent's plan have cut the delay minutes that were recorded?
 
@@ -25,7 +27,7 @@ Swaps help, but only a little. The agent was not better than a standard optimize
 ## Where to look
 1. specs/spec.md says what the project does and why.
 2. reports holds one report for each gate, with the failures.
-3. demo holds the public demo. It is not deployed yet.
+3. demo holds the code of the public demo.
 4. infra holds the Google Cloud setup. It ran once, was checked and was then deleted. See reports/gate6.md.
 
 ## Run it
