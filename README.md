@@ -1,23 +1,42 @@
+<p align="center"><a href="https://disruption-replay.vercel.app"><img src="docs/media/banner.jpg" width="100%" alt="Disruption Replay. One late aircraft delays the next flight. 41.6% of US delay minutes from June to September 2026 came from late aircraft. 20 real storm days were held out and scored once. The optimizer removed 2.45% of simulated delay."></a></p>
+
+<p align="center">
+<a href="https://disruption-replay.vercel.app"><img src="docs/media/button-app.png" height="46" alt="Open the live app"></a>&nbsp;
+<a href="https://manisa504.github.io/flight-disruption-replay/"><img src="docs/media/button-story.png" height="46" alt="Read the story"></a>&nbsp;
+<a href="https://manisa504.github.io/flight-disruption-replay/#film"><img src="docs/media/button-film.png" height="46" alt="Watch the film"></a>
+</p>
+
+<p align="center"><a href="https://github.com/manisa504/flight-disruption-replay/actions/workflows/ci.yml"><img src="https://github.com/manisa504/flight-disruption-replay/actions/workflows/ci.yml/badge.svg" alt="Status of the tests"></a></p>
+
 # Disruption Replay
 
-**One late aircraft delays the next flight, and then the one after that. This project replays real storm days from federal flight records and measures how much of that delay aircraft swaps could remove.**
+**This project replays real storm days from federal flight records. It measures how much delay an airline could remove by swapping aircraft, and it tests whether an AI agent chooses those swaps better than a standard optimizer.**
 
-[Try the demo](https://disruption-replay.vercel.app) | [Read the story and watch the film](https://manisa504.github.io/flight-disruption-replay/) | [See the results](#the-result) | [See the architecture](#architecture)
+*Research demo by Manisha Shah. It is not an operational aviation tool, and no airline or agency endorses it.*
 
-[![The demo at 8:15 PM on July 10, 2026, with a map of flights, two delay totals and three swaps](docs/demo.png)](https://disruption-replay.vercel.app)
+## The live app
+**Try it here: [https://disruption-replay.vercel.app](https://disruption-replay.vercel.app).** It is public and needs no login.
 
-This is a research demo by Manisha Shah. It is not an operational aviation tool, and no airline or agency endorses it.
+<p align="center"><a href="https://disruption-replay.vercel.app"><img src="docs/media/app.gif" width="100%" alt="Recording of the live app. The clock moves through July 10, 2026 while aircraft cross a map of the United States. Three swaps are switched on, and the delay total with swaps falls below the total with no action."></a></p>
 
-## Summary
+The recording shows Delta's real flights on July 10, 2026. Each time the agent proposes a swap, the visitor switches it on, and the simulator counts the minutes. The results were calculated in advance, so the app calls no model.
 
-| Question | Answer |
-|---|---|
-| What is the business problem? | 41.6% of the delay minutes that US airlines reported from June to September 2026 came from an aircraft that was late from its previous flight. |
-| What was built? | A replay of real storm days, a delay simulator, three planners (a simple rule, an optimizer and a Gemini agent), an approval app and a public demo. |
-| What was found? | On 20 storm days that were scored once, the optimizer removed 2.45% of the delay. Perfect knowledge of the future would have removed 5.06%. |
-| Did the AI agent win? | No. On 10 development days it saved 3.33%, and the optimizer saved 3.41%. |
-| What is the main limit? | The savings are simulated. They do not show that software beats an airline's own controllers. |
-| What was used? | Python, DuckDB, OR Tools, Gemini, BigQuery, Cloud Run, Terraform, React and GitHub Actions. |
+<table>
+<tr>
+<td width="50%"><a href="https://disruption-replay.vercel.app"><img src="docs/media/app-test.png" alt="The Full test tab of the app, with the results of every method"></a></td>
+<td width="50%"><a href="https://disruption-replay.vercel.app"><img src="docs/media/app-outlook.png" alt="The Weather outlook tab of the app, with the expected share of late departures at three hubs"></a></td>
+</tr>
+<tr>
+<td><b>Full test.</b> It compares every method and shows the agent's missing result.</td>
+<td><b>Weather outlook.</b> It shows a saved forecast of late departures at three hubs.</td>
+</tr>
+<tr>
+<td colspan="2"><a href="https://disruption-replay.vercel.app"><img src="docs/media/app-aircraft.png" alt="The timeline of the six aircraft in the three swaps, with late flights in orange and swapped flights outlined in blue"></a></td>
+</tr>
+<tr>
+<td colspan="2"><b>Aircraft timeline.</b> Orange flights left late. A blue outline marks a flight that a swap moved to another aircraft.</td>
+</tr>
+</table>
 
 ## Why this project exists
 
@@ -37,7 +56,10 @@ Flight 2102 was due to leave Minneapolis at 10:20 AM Eastern time on July 10, 20
 ![Timeline of two Boeing 757-200 aircraft on July 10, 2026, as recorded and with one simulated swap](docs/diagrams/chain.png)
 
 ## The result
-**Swaps help, but only a little. A Gemini agent was not better than a standard optimizer.** Each figure is the share of all delay minutes that the swaps removed in the simulator.
+
+> **Swaps help, but only a little. The Gemini agent was not better than a standard optimizer.**
+
+Each figure is the share of all delay minutes that the swaps removed in the simulator.
 
 | Method | 20 held out storm days, scored once | 10 development storm days |
 |---|---|---|
@@ -48,15 +70,45 @@ Flight 2102 was due to leave Minneapolis at 10:20 AM Eastern time on July 10, 20
 
 The optimizer reduced delay on all 20 held out days. It removed 35,655 of 1,452,526 delay minutes with 848 swaps.
 
-Read these limits with the table:
+**Read these limits with the table:**
 1. **The agent has no held out result.** The model budget was closed before that test. On the development days, the agent and the optimizer were too close to separate.
 2. **Predictions were too optimistic.** On the held out days, only 29 percent of the saving that the optimizer predicted came true.
 3. **The result depends on where aircraft end the night.** When both aircraft had to end the night at the same airport, the optimizer's saving fell to 0.38 percent.
 4. **This does not beat the airline.** The recorded day already includes the airline's own swaps, and every method is compared inside one simulator.
 5. **The public data is incomplete.** It has no crew, passenger, seat, gate or maintenance information. All test days come from one airline, Delta, and one summer.
 
+
+## How a replay works
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/storm.gif" width="100%" alt="A storm forms over a hub airport"><br><b>1. Start with a real storm day.</b> The code rebuilds the day of every aircraft from federal records.</td>
+<td width="50%"><img src="docs/media/chain.gif" width="100%" alt="Late flights spread from one airport to others"><br><b>2. Hide everything that comes later.</b> At each hour, a method sees only what was known then.</td>
+</tr>
+<tr>
+<td><img src="docs/media/swap.gif" width="100%" alt="Two aircraft trade their next flights"><br><b>3. Check each proposed swap.</b> Both aircraft need the same type, the same airport and 30 minutes of notice.</td>
+<td><img src="docs/media/compare.gif" width="100%" alt="Two maps show the day without and with swaps"><br><b>4. Count the minutes.</b> The simulator plays the day with and without the swaps.</td>
+</tr>
+</table>
+
+These four clips come from the project film and show sample data. [Watch the whole film with sound](https://manisa504.github.io/flight-disruption-replay/#film), which lasts 3 minutes and 55 seconds:
+
+<p align="center"><a href="https://manisa504.github.io/flight-disruption-replay/#film"><img src="docs/media/film.jpg" width="80%" alt="Play the project film"></a></p>
+
 ## Architecture
-Colour icons mark Google services that this project used. Grey icons mark everything else. The study ran on one computer. The app also ran on Google Cloud for about 15 minutes, where 18 of 19 checks passed, and was then deleted.
+
+<table><tr>
+<td align="center" width="12%"><img src="architecture/icons/google/bigquery.svg" width="40" alt=""><br><sub>BigQuery</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/run.svg" width="40" alt=""><br><sub>Cloud Run</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/storage.svg" width="40" alt=""><br><sub>Cloud Storage</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/ai.svg" width="40" alt=""><br><sub>Gemini API</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/iap.svg" width="40" alt=""><br><sub>Identity Aware Proxy</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/build.svg" width="40" alt=""><br><sub>Cloud Build</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/registry.svg" width="40" alt=""><br><sub>Artifact Registry</sub></td>
+<td align="center" width="12%"><img src="architecture/icons/google/logging.svg" width="40" alt=""><br><sub>Cloud Logging</sub></td>
+</tr></table>
+
+The study ran on one computer with Python, DuckDB and OR Tools. The app also ran on Google Cloud for about 15 minutes, where 18 of 19 checks passed, and was then deleted. The public app is built with React and runs on Vercel. In the diagrams, colour icons mark Google services and grey icons mark everything else.
 
 ![System architecture with public data, a local computer, the Gemini API, a Google Cloud project and the public web](docs/diagrams/system.png)
 
@@ -65,15 +117,26 @@ Four public sources become prepared tables. The replay then builds each aircraft
 
 ![Data flow from public sources to prepared tables, replay, results and a temporary Google Cloud copy](docs/diagrams/data-flow.png)
 
-### How the data is controlled
+
+<details>
+<summary><b>Data lifecycle: how the data is controlled</b></summary>
+<br>
+
 Each stage has a control that you can open in this repository. Raw files never enter Git, and owner names from the FAA registry are never stored.
 
 ![Data lifecycle in eight stages: collect, check, clean, store, reveal, use, publish and remove](docs/diagrams/data-lifecycle.png)
 
-### How a delay is calculated
+</details>
+
+<details>
+<summary><b>Simulator: how a delay is calculated</b></summary>
+<br>
+
 A flight leaves at the latest of three times: its schedule, the time when its aircraft is ready, and the swap notice. Its own delay is then added. When an aircraft arrives too late for its next flight on a storm day, the simulator's median error for that departure is 7.2 minutes and the mean is 20.4 minutes.
 
 ![Simulator steps from the scheduled departure to the arrival, which sets when the aircraft is ready again](docs/diagrams/simulator.png)
+
+</details>
 
 ## How the Gemini agent works
 The model proposes, code checks and calculates, and a person approves. In the scored tests, code approved every legal swap so that the test could be repeated.
@@ -87,9 +150,14 @@ The agent has four tools: `get_state`, `list_swaps`, `test_plan` and `submit_pla
 
 On the development days the agent made 150 hourly decisions. A legal swap existed in 135 of them, and the agent returned a valid plan every time. It chose the same swaps as the optimizer in 60. The runs used 2.4 million tokens and cost about $6.
 
-### Approving one swap
+
+<details>
+<summary><b>Approval sequence: how a person approves one swap</b></summary>
+<br>
 
 ![Sequence of fourteen messages between a controller, the app page, Cloud Run, BigQuery and the simulator](docs/diagrams/approval-sequence.png)
+
+</details>
 
 ## How the test stays honest
 The metrics and the 20 held out days were committed before the test, and the code refuses to run it twice. Every method has the same facts, forecasts and limits. A leakage test checks that no planner sees a fact before its time.
@@ -127,12 +195,20 @@ Claude Code built the project one gate at a time from a written specification. I
 4. **The Google Cloud login refused the owner.** Google's managed login admits only accounts inside the project's organization. This was not fixed, so no person used the app there.
 5. **The weather outlook improved little.** See the next section.
 
-## The weather outlook
+<details>
+<summary><b>The weather outlook and the winter side study</b></summary>
+<br>
+
 A second, smaller model estimates the share of departures that will leave at least 15 minutes late in the next 24 hours at Atlanta, Minneapolis and Detroit. On a full test year it missed the hourly share by 10.07 points on average, against 10.69 for the usual rate. It is more useful for spotting bad hours: when it said 40 percent or more, 47.8 percent of flights left late, against a usual 27.6 percent.
 
 A side study predicts the delays of the storm of December 20, 2026 at Portland and Seattle. It will be scored when the federal records for that month are published. See [reports/winter.md](reports/winter.md).
 
-## Run it yourself
+</details>
+
+<details>
+<summary><b>Run it yourself</b></summary>
+<br>
+
 The tests need Python 3.11 or later. Tests that need the federal data are skipped when it is missing.
 
 ```
@@ -160,16 +236,16 @@ python -m disruption_replay.gate3
 
 Then `python -m disruption_replay.review 2026-07-10` lets you approve or reject each swap yourself. The Google Cloud setup and its teardown command are described in [infra/README.md](infra/README.md).
 
-The project story is a plain page in [site](site). It is published at https://manisa504.github.io/flight-disruption-replay/.
+</details>
 
 ## Where to look
 1. [specs/evaluation.md](specs/evaluation.md) holds the metrics and test days that were fixed in advance.
 2. [src/disruption_replay/simulator.py](src/disruption_replay/simulator.py), [planners.py](src/disruption_replay/planners.py) and [agent.py](src/disruption_replay/agent.py) hold the core of the project.
 3. [reports](reports) holds one report for each part, with what failed. [business_case.json](reports/business_case.json) holds the delay figures at the top of this page.
-4. [architecture/replay.drawio](architecture/replay.drawio) holds all ten diagrams. Run `python architecture/build_diagrams.py` to draw them again.
+4. [docs/make_media.py](docs/make_media.py) records the app for this page, and [architecture/replay.drawio](architecture/replay.drawio) holds all ten diagrams. Run `python architecture/build_diagrams.py` to draw them again.
 5. [demo](demo) holds the public demo, and [site](site) holds the story page.
 
 ## Data sources
 Flight records come from the Bureau of Transportation Statistics. Aircraft types come from the FAA registry. Observed weather and past airport forecasts come from the Iowa Environmental Mesonet. Forecasts for the weather outlook come from [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0). The cost of a delay minute comes from Airlines for America. [specs/data.md](specs/data.md) lists the terms and limits of each source.
 
-The diagrams use the official Google Cloud icons and Google's Material Symbols (Apache License 2.0).
+The banner background is an illustration made with AI. The diagrams use the official Google Cloud icons and Google's Material Symbols (Apache License 2.0).
